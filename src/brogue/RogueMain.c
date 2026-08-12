@@ -438,15 +438,92 @@ void initializeRogue(uint64_t seed) {
     identify(theItem);
     theItem = addItemToPack(theItem);
 
-    theItem = generateItem(ARMOR, LEATHER_ARMOR);
-    theItem->enchant1 = 0;
-    theItem->flags &= ~(ITEM_CURSED | ITEM_RUNIC);
-    identify(theItem);
-    theItem = addItemToPack(theItem);
-    equipItem(theItem, false, NULL);
-    player.status[STATUS_DONNING] = 0;
-
+    if (rogue.mode == GAME_MODE_EASY) {
+        theItem = generateItem(ARMOR, SCALE_MAIL);
+        theItem->enchant1 = 0;
+        theItem->flags &= ~(ITEM_CURSED | ITEM_RUNIC);
+        identify(theItem);
+        theItem = addItemToPack(theItem);
+        equipItem(theItem, false, NULL);
+        player.status[STATUS_DONNING] = 0;
+    } else {
+        theItem = generateItem(ARMOR, LEATHER_ARMOR);
+        theItem->enchant1 = 0;
+        theItem->flags &= ~(ITEM_CURSED | ITEM_RUNIC);
+        identify(theItem);
+        theItem = addItemToPack(theItem);
+        equipItem(theItem, false, NULL);
+        player.status[STATUS_DONNING] = 0;
+    }
+      
     recalculateEquipmentBonuses();
+
+    if (rogue.mode == GAME_MODE_EASY) {
+        rogue.strength = 13;
+
+        theItem = generateItem(WEAPON, SWORD);
+        theItem->enchant1 = (clamp(theItem->enchant1, -1, 1));
+        theItem->enchant2 = 0;
+        theItem->flags &= ~ITEM_RUNIC;
+        strcpy(theItem->inscription, "Tutorial sword");
+        theItem = addItemToPack(theItem);
+
+        // Identify ALL knowledge consumables and progression consumables
+        theItem = generateItem(POTION, POTION_DETECT_MAGIC);
+        identify(theItem);
+	    theItem = generateItem(SCROLL, SCROLL_REMOVE_CURSE);
+	    identify(theItem);
+        theItem = generateItem(SCROLL, SCROLL_IDENTIFY);
+	    identify(theItem);
+	    theItem = generateItem(SCROLL, SCROLL_PROTECT_WEAPON);
+	    identify(theItem);
+        theItem = generateItem(SCROLL, SCROLL_PROTECT_ARMOR);
+	    identify(theItem);
+        theItem = generateItem(SCROLL, SCROLL_NEGATION);
+        identify(theItem);
+        theItem = generateItem(POTION, POTION_STRENGTH);
+        identify(theItem);
+	    deleteItem(theItem);
+
+        // Bail out items (enchanting, life)
+        theItem = generateItem(SCROLL, SCROLL_ENCHANTING);
+        identify(theItem);
+        theItem = addItemToPack(theItem);
+        strcpy(theItem->inscription, "Also uncurses an item");
+
+        theItem = generateItem(POTION, POTION_LIFE);
+        identify(theItem);
+        theItem = addItemToPack(theItem);
+        
+    /*  // 1 identification item only
+        switch(rand_range(0,4)) {
+            case 0:
+                theItem = generateItem(POTION, POTION_DETECT_MAGIC);
+                theItem = addItemToPack(theItem);
+                break;
+            case 1:
+                theItem = generateItem(SCROLL, SCROLL_REMOVE_CURSE);
+                theItem = addItemToPack(theItem);
+                break;
+            case 2:
+	            theItem = generateItem(SCROLL, SCROLL_IDENTIFY);
+	            theItem = addItemToPack(theItem);
+                break;
+            case 3:
+    	        theItem = generateItem(SCROLL, SCROLL_PROTECT_WEAPON);
+	            theItem = addItemToPack(theItem);
+	            strcpy(theItem->inscription, "Also uncurses equipped weapon");
+                break;
+            case 4:
+    	        theItem = generateItem(SCROLL, SCROLL_NEGATION);
+	            theItem = addItemToPack(theItem);
+                break;
+            default:
+                break;
+        }
+    */
+
+    }
 
     if (D_OMNISCENCE) {
         rogue.playbackOmniscience = 1;
