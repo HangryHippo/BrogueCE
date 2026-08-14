@@ -1041,6 +1041,9 @@ const gameConstants rapidBrogueGameConst = {
     .ringDelayToAutoID = 250,
 
     .cursedItemDuration = 250,
+    // Hold-ID reward rate measured in turns. Feel free to adjust.
+    // 0 = disable Hold-ID locally for the variant and difficulty.
+    .itemDelayToAutoDetectMagic = 500,
 
     .fallDamageMin = 8,
     .fallDamageMax = 10,

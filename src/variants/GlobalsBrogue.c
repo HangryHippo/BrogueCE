@@ -1037,6 +1037,9 @@ const gameConstants brogueGameConst = {
     .ringDelayToAutoID = 1500,
 
     .cursedItemDuration = 1000,
+    // Hold-ID reward rate measured in turns.
+    // 0 = disable Hold-ID locally for the variant and difficulty.
+    .itemDelayToAutoDetectMagic = 2000,
 
     .fallDamageMin = 8,
     .fallDamageMax = 10,

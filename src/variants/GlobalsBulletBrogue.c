@@ -1052,6 +1052,9 @@ const gameConstants bulletBrogueGameConst = {
     .ringDelayToAutoID = 120,
 
     .cursedItemDuration = 125,
+    // Hold-ID reward rate measured in turns.
+    // 0 = disable Hold-ID locally for the variant and difficulty.
+    .itemDelayToAutoDetectMagic = 250,
 
     .fallDamageMin = 8,
     .fallDamageMax = 10,

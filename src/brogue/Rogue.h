@@ -2408,6 +2408,7 @@ typedef struct gameConstants {
     const int armorDelayToAutoID;                   // number of turns until unknown armor is IDed
     const int ringDelayToAutoID;                    // number of turns until unknown ring is IDed
     const int cursedItemDuration;                   // number of turns that the cursed debuff lasts
+	const int itemDelayToAutoDetectMagic;		    // number of turns until unknown item is DMed
 
     const int numberAutogenerators;                 // size of autoGeneratorCatalog table
     const int numberBoltKinds;                      // size of boltKinds table
