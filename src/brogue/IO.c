@@ -4651,6 +4651,9 @@ short printMonsterInfo(const creature *monst, short y, boolean dim, boolean high
                             monst->poisonAmount);
                     printProgressBar(0, y++, buf2, monst->status[i], monst->maxStatus[i], &redBar, dim);
                 }
+            } else if (i == STATUS_INSUBSTANTIAL && monst->status[i] > 0) { // in wall
+                printProgressBar(0, y++, ((cellHasTerrainFlag((pos){ monst->loc.x, monst->loc.y }, (T_OBSTRUCTS_PASSABILITY | T_ENTANGLES))) ? "Insubstantial" : "Substantial"),
+                monst->status[i], monst->maxStatus[i], &redBar, dim);
             } else if (statusEffectCatalog[i].name[0] && monst->status[i] > 0) {
                 printProgressBar(0, y++, statusEffectCatalog[i].name, monst->status[i], monst->maxStatus[i], &redBar, dim);
             }
