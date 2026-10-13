@@ -298,6 +298,8 @@ void describeLocation(char buf[DCOLS], short x, short y) {
         } else if (monst->status[STATUS_STUCK]) {
             strcat(verb, " entangled");
             subjectMoving = false;
+        } else if (monst->status[STATUS_INSUBSTANTIAL]) {
+            strcat(verb, " phasing");
         } else if (monst->status[STATUS_LEVITATING]) {
             strcat(verb, (monsterIsPlayer ? " hovering" : (subjectMoving ? " flying" : " hovering")));
             strcpy(preposition, "over");
@@ -477,8 +479,13 @@ short randValidDirectionFrom(creature *monst, short x, short y, boolean respectA
         newX = x + nbDirs[i][0];
         newY = y + nbDirs[i][1];
         if (coordinatesAreInMap(newX, newY)
-            && !cellHasTerrainFlag((pos){ newX, newY }, T_OBSTRUCTS_PASSABILITY)
-            && !diagonalBlocked(x, y, newX, newY, false)
+            && (!cellHasTerrainFlag((pos){ newX, newY }, T_OBSTRUCTS_PASSABILITY)
+                || (cellHasTerrainFlag((pos){ newX, newY}, T_OBSTRUCTS_PASSABILITY) // confused insubstantial players stumble into walls
+                    && !(pmap[newX][newY].flags & IMPREGNABLE)
+                    && player.status[STATUS_INSUBSTANTIAL]))
+            && (!diagonalBlocked(x, y, newX, newY, false)
+                || (diagonalBlocked(x, y, newX, newY, false) 
+                    && player.status[STATUS_INSUBSTANTIAL]))
             && (!respectAvoidancePreferences
                 || (!monsterAvoids(monst, (pos){newX, newY}))
                 || ((pmap[newX][newY].flags & HAS_PLAYER) && monst->creatureState != MONSTER_ALLY))) {
@@ -937,9 +944,13 @@ boolean playerMoves(short direction) {
 
     }
 
-    if (((!cellHasTerrainFlag((pos){ newX, newY }, T_OBSTRUCTS_PASSABILITY) || (cellHasTMFlag((pos){ newX, newY }, TM_PROMOTES_WITH_KEY) && keyInPackFor((pos){ newX, newY })))
-         && !diagonalBlocked(x, y, newX, newY, false)
-         && (!cellHasTerrainFlag((pos){ x, y }, T_OBSTRUCTS_PASSABILITY) || (cellHasTMFlag((pos){ x, y }, TM_PROMOTES_WITH_KEY) && keyInPackFor((pos){ x, y }))))
+    if (((!cellHasTerrainFlag((pos){ newX, newY }, T_OBSTRUCTS_PASSABILITY) 
+        || (cellHasTerrainFlag((pos){ newX, newY}, T_OBSTRUCTS_PASSABILITY) && !(pmap[newX][newY].flags & IMPREGNABLE) && player.status[STATUS_INSUBSTANTIAL]) 
+        || (cellHasTMFlag((pos){ newX, newY }, TM_PROMOTES_WITH_KEY) && keyInPackFor((pos){ newX, newY })))
+         && (!diagonalBlocked(x, y, newX, newY, false) || (diagonalBlocked(x, y, newX, newY, false) && player.status[STATUS_INSUBSTANTIAL]))
+         && ((!cellHasTerrainFlag((pos){ x, y }, T_OBSTRUCTS_PASSABILITY))
+            || (cellHasTerrainFlag((pos){ x, y}, T_OBSTRUCTS_PASSABILITY) && player.status[STATUS_INSUBSTANTIAL])
+            || (cellHasTMFlag((pos){ x, y }, TM_PROMOTES_WITH_KEY) && keyInPackFor((pos){ x, y }))))
         || (defender && defender->info.flags & MONST_ATTACKABLE_THRU_WALLS)) {
         // if the move is not blocked
 
@@ -1212,6 +1223,12 @@ boolean playerMoves(short direction) {
                 pickUpItemAt(player.loc);
                 rogue.disturbed = true;
             }
+            if ((cellHasTerrainFlag((pos){ player.loc.x, player.loc.y }, T_OBSTRUCTS_PASSABILITY))) { // insubstantial status
+                player.info.flags |= MONST_ATTACKABLE_THRU_WALLS;
+            } else {
+                player.info.flags &= ~MONST_ATTACKABLE_THRU_WALLS;
+            }
+
             refreshDungeonCell((pos){ x, y });
             refreshDungeonCell(player.loc);
             playerMoved = true;
