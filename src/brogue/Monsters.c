@@ -1211,6 +1211,27 @@ void teleport(creature *monst, pos destination, boolean respectTerrainAvoidanceP
     }
 }
 
+void ejectCreatureFromWalls(creature *monst) {
+    short dir;
+    boolean placedCreature;
+    pos loc;
+
+    getQualifyingLocNear(&loc, monst->loc, true, 0, (T_PATHING_BLOCKER), (HAS_MONSTER | HAS_STAIRS | IS_IN_MACHINE), false, false);
+
+    placedCreature = false;
+    for (dir=0; dir<4 && !placedCreature; dir++) {
+        loc = posNeighborInDirection(monst->loc, dir);
+        if (!cellHasTerrainFlag(loc, T_PATHING_BLOCKER) && !(pmapAt(loc)->flags & (HAS_MONSTER | HAS_STAIRS | IS_IN_MACHINE))) {
+            placedCreature = true;
+        }
+    }
+    if (!placedCreature) {
+        loc = getQualifyingPathLocNear(monst->loc, true, T_DIVIDES_LEVEL, 0, T_PATHING_BLOCKER, (HAS_MONSTER | HAS_STAIRS | IS_IN_MACHINE), false);
+    }
+
+    setMonsterLocation(monst, loc);
+}
+
 static boolean isValidWanderDestination(creature *monst, short wpIndex) {
     return (wpIndex >= 0
             && wpIndex < rogue.wpCount
@@ -3462,7 +3483,8 @@ void monstersTurn(creature *monst) {
         }
 
         if ((monst->status[STATUS_LEVITATING] || (monst->info.flags & MONST_RESTRICTED_TO_LIQUID) || (monst->bookkeepingFlags & MB_SUBMERGED)
-             || ((monst->info.flags & (MONST_IMMUNE_TO_WEBS | MONST_INVULNERABLE) && monsterCanShootWebs(monst))))
+             || ((monst->info.flags & (MONST_IMMUNE_TO_WEBS | MONST_INVULNERABLE) && monsterCanShootWebs(monst)))
+             || (player.status[STATUS_INSUBSTANTIAL] && cellHasTerrainFlag((pos){ player.loc.x, player.loc.y }, T_OBSTRUCTS_PASSABILITY)))
             && pmap[x][y].flags & IN_FIELD_OF_VIEW) {
             moveMonsterPassivelyTowards(monst, player.loc, true); // attack
             return;
