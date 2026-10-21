@@ -874,8 +874,8 @@ enum armorEnchants {
     A_RESPIRATION,
     A_DAMPENING,
     A_TIMESLIPPING,
+    NUMBER_GOOD_ARMOR_ENCHANT_KINDS = A_TIMESLIPPING,
     A_BURDEN,
-    NUMBER_GOOD_ARMOR_ENCHANT_KINDS = A_BURDEN,
     A_VULNERABILITY,
     A_IMMOLATION,
     NUMBER_ARMOR_ENCHANT_KINDS,
@@ -1141,6 +1141,10 @@ enum tileFlags {
 #define STARVE_DAMAGE_TURNS_TO_RAMP         150 // average of the monster spawn fuse (125-175)
 #define STARVE_DAMAGE_DERAMP_FREQUENCY      1   // increase to make starvation damage decay slower
 #define STARVE_DAMAGE_RAMP_AMOUNT           1
+
+// timeslipping
+#define TIMESLIPPING_MONSTER_COOLDOWN       101 // actually 1 less, the extra 1 serves as a boolean switch
+#define TIMESLIPPING_MONSTER_DURATION       5   // any more is troublesome
 
 #define XPXP_NEEDED_FOR_TELEPATHIC_BOND     1400 // XPXP required to enable telepathic awareness with the ally
 
@@ -3504,11 +3508,15 @@ extern "C" {
     short weaponConfusionDuration(fixpt enchant);
     short weaponForceDistance(fixpt enchant);
     short weaponSlowDuration(fixpt enchant);
+    short weaponTimeslippingDuration(fixpt enchant);
     short weaponImageCount(fixpt enchant);
     short weaponImageDuration(fixpt enchant);
     short armorReprisalPercent(fixpt enchant);
     short armorAbsorptionMax(fixpt enchant);
     short armorImageCount(fixpt enchant);
+    short armorTimeslippingDuration(fixpt enchant);
+    short armorTimeslippingCooldown(fixpt enchant);
+    short armorTimeslippingLives(fixpt enchant);
     short reflectionChance(fixpt enchant);
     long turnsForFullRegenInThousandths(fixpt bonus);
     fixpt damageFraction(fixpt netEnchant);

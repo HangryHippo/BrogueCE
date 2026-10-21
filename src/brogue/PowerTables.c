@@ -100,12 +100,16 @@ short weaponParalysisDuration(fixpt enchant)   {return (max(2, (int) (2 + ((ench
 short weaponConfusionDuration(fixpt enchant)   {return (max(3, (int) ((enchant) * 3/2 / FP_FACTOR)));}
 short weaponForceDistance(fixpt enchant)       {return (max(4, (int) (((enchant) * 2 / FP_FACTOR) + 2)));} // Depends on definition of staffBlinkDistance() above.
 short weaponSlowDuration(fixpt enchant)        {return (max(3, (int) ((((enchant) / FP_FACTOR) + 2) * ((enchant) + (2 * FP_FACTOR))) / 3 / FP_FACTOR));}
+short weaponTimeslippingDuration(fixpt enchant){return (clamp((int) (1 + ((enchant / 3) / FP_FACTOR)), 1, 5));}
 short weaponImageCount(fixpt enchant)          {return (clamp((int) ((enchant) / 3 / FP_FACTOR), 1, 7));}
 short weaponImageDuration(fixpt enchant)       {return 3;}
 
 short armorReprisalPercent(fixpt enchant)      {return (max(5, (int) ((enchant) * 5 / FP_FACTOR)));}
 short armorAbsorptionMax(fixpt enchant)        {return (max(1, (int) ((enchant) / FP_FACTOR)));}
 short armorImageCount(fixpt enchant)           {return (clamp((int) ((enchant) / 3 / FP_FACTOR), 1, 5));}
+short armorTimeslippingDuration(fixpt enchant) {return 24;}
+short armorTimeslippingCooldown(fixpt enchant) {return 1000;}
+short armorTimeslippingLives(fixpt enchant)    {return 3;}
 short reflectionChance(fixpt enchant) {
     const fixpt POW_REFLECT[] = {
         // 0.85^x fixed point, with x from 0.25 to 50 in increments of 0.25:

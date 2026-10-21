@@ -737,7 +737,7 @@ const charmEffectTableEntry charmEffectTable_Brogue[] = {
     { .kind = CHARM_SHATTERING, .effectDurationBase = 0, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 2500, .rechargeDelayBase = FP_FACTOR * 60 / 100, .rechargeDelayMinTurns = 1, .effectMagnitudeConstant = 4 },
     { .kind = CHARM_GUARDIAN, .effectDurationBase = 18, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 700, .rechargeDelayBase = FP_FACTOR * 70 / 100, .rechargeDelayMinTurns = 1, .effectMagnitudeConstant = 4, .effectMagnitudeMultiplier = 2 },
     { .kind = CHARM_TELEPORTATION, .effectDurationBase = 0, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 920, .rechargeDelayBase = FP_FACTOR * 60 / 100, .rechargeDelayMinTurns = 1 },
-    { .kind = CHARM_TIMESLIPPING, .effectDurationBase = 5, .effectDurationIncrement = POW_120_CHARM_INCREMENT, .rechargeDelayDuration = 800, .rechargeDelayBase = FP_FACTOR * 65 / 100, .rechargeDelayMinTurns = 1},
+    { .kind = CHARM_TIMESLIPPING, .effectDurationBase = 5, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 2500, .rechargeDelayBase = FP_FACTOR * 70 / 100, .rechargeDelayMinTurns = 60 },
     { .kind = CHARM_RECHARGING, .effectDurationBase = 0, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 10000, .rechargeDelayBase = FP_FACTOR * 55 / 100, .rechargeDelayMinTurns = 1 },
     { .kind = CHARM_NEGATION, .effectDurationBase = 0, .effectDurationIncrement = POW_0_CHARM_INCREMENT, .rechargeDelayDuration = 2500, .rechargeDelayBase = FP_FACTOR * 60 / 100, .rechargeDelayMinTurns = 1, .effectMagnitudeConstant = 1, .effectMagnitudeMultiplier = 3 }
 };
@@ -1047,7 +1047,7 @@ const gameConstants brogueGameConst = {
     .numberBoltKinds = sizeof(boltCatalog_Brogue) / sizeof(bolt),
     .numberBlueprints = sizeof(blueprintCatalog_Brogue) / sizeof(blueprint),
     .numberPotionKinds = sizeof(potionTable_Brogue) / sizeof(itemTable),
-    .numberGoodPotionKinds = 8,
+    .numberGoodPotionKinds = 9,
     .numberScrollKinds = sizeof(scrollTable_Brogue) / sizeof(itemTable),
     .numberGoodScrollKinds = 12,
     .numberWandKinds = sizeof(wandTable_Brogue) / sizeof(itemTable),
