@@ -291,11 +291,16 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
                     theItem->enchant1 *= -1;
                     theItem->flags |= ITEM_CURSED;
                     if (rand_percent(33)) { // give it a bad runic
-                        theItem->enchant2 = rand_range(NUMBER_GOOD_ARMOR_ENCHANT_KINDS, NUMBER_ARMOR_ENCHANT_KINDS - 1);
+                        theItem->enchant2 = rand_range(NUMBER_GOOD_ARMOR_ENCHANT_KINDS + 1, NUMBER_ARMOR_ENCHANT_KINDS - 1);
                         theItem->flags |= ITEM_RUNIC;
                     }
                 } else if (rand_range(0, 95) > theItem->armor) { // give it a good runic
-                    theItem->enchant2 = rand_range(0, NUMBER_GOOD_ARMOR_ENCHANT_KINDS - 1);
+                    // easy mode gets the cheat death timeslipping armor runic
+                    if (rogue.mode == GAME_MODE_EASY) {
+                        theItem->enchant2 = rand_range(0, NUMBER_GOOD_ARMOR_ENCHANT_KINDS);
+                    } else {
+                        theItem->enchant2 = rand_range(0, NUMBER_GOOD_ARMOR_ENCHANT_KINDS - 1);
+                    }
                     theItem->flags |= ITEM_RUNIC;
                     if (theItem->enchant2 == A_IMMUNITY) {
                         theItem->vorpalEnemy = chooseVorpalEnemy();
@@ -1903,7 +1908,7 @@ void itemDetails(char *buf, const item *theItem) {
     short nextLevelState = 0, new, current, accuracyChange, damageChange;
     unsigned long turnsSinceLatestUse;
     const char weaponRunicEffectDescriptions[NUMBER_WEAPON_RUNIC_KINDS][DCOLS] = {
-        "time will stop while you take an extra turn",
+        "time will stop",
         "the enemy will die instantly",
         "the enemy will be paralyzed",
         "[multiplicity]", // never used
@@ -2270,8 +2275,11 @@ void itemDetails(char *buf, const item *theItem) {
                             if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
                                 switch (theItem->enchant2) {
                                     case W_TIMESLIPPING:
-                                        strcat(buf, ". ");
-                                        nextLevelState = 1 + (((enchant + enchantMagnitude() * enchantIncrement(theItem)) / 3) / FP_FACTOR);
+                                        sprintf(buf2, " for %i %s. ",
+                                                weaponTimeslippingDuration(enchant),
+                                                weaponTimeslippingDuration(enchant) == 1 ? "turn" : "turns");
+                                        strcat(buf, buf2);
+                                        nextLevelState = weaponTimeslippingDuration(enchant + enchantMagnitude() * enchantIncrement(theItem));
                                         break;
                                     case W_PARALYSIS:
                                         sprintf(buf2, " for %i turns. ",
@@ -2319,7 +2327,7 @@ void itemDetails(char *buf, const item *theItem) {
                                                     nextLevelState);
                                         } else if (theItem->enchant2 == W_TIMESLIPPING) {
                                             sprintf(buf2, " and the number of turns will %s %i.)",
-                                                    nextLevelState > (1 + ((enchant) / 3) / FP_FACTOR) ? "increase to" : "remain at",
+                                                    nextLevelState > (weaponTimeslippingDuration(enchant)) ? "increase to" : "remain at",
                                                     nextLevelState);
                                         } else {
                                             sprintf(buf2, " and the duration will increase to %i turns.)",
@@ -2440,7 +2448,9 @@ void itemDetails(char *buf, const item *theItem) {
                                 strcpy(buf2, "When worn, it will safely absorb the concussive impact of any explosions (though you may still be burned). ");
                                 break;
                             case A_TIMESLIPPING:
-                                strcpy(buf2, "When worn, it will stop time for 12 turns when your health drops lower than 20% in combat, after which the runic will fade. ");
+                                sprintf(buf2, "When worn, it will stop time for 24 turns when you die, after which the runic will go dormant. Turns until timeslipping is available: %d. Lives remaining: %d. ",
+                                        (int) theItem->lastUsed[0],
+                                        (int) (armorTimeslippingLives(enchant) - theItem->lastUsed[1]));
                                 break;
                             case A_BURDEN:
                                 strcpy(buf2, "10% of the time it absorbs a blow, its strength requirement will permanently increase. ");

@@ -133,8 +133,8 @@ static void dialogCreateItemChooseRunic(item *theItem){
         }
     } else if (theItem->category == ARMOR) {
         if (theItem->kind == PLATE_MAIL) { //bad runics only
-            for (i=0; i<NUMBER_ARMOR_ENCHANT_KINDS - NUMBER_GOOD_ARMOR_ENCHANT_KINDS; i++) {
-                strcpy(buttonText, armorRunicNames[i + NUMBER_GOOD_ARMOR_ENCHANT_KINDS]);
+            for (i=0; i<NUMBER_ARMOR_ENCHANT_KINDS - (NUMBER_GOOD_ARMOR_ENCHANT_KINDS + 1); i++) {
+                strcpy(buttonText, armorRunicNames[i + (NUMBER_GOOD_ARMOR_ENCHANT_KINDS + 1)]);
                 initializeCreateItemButton(&(buttons[i]), buttonText);
             }
             runicOffset = NUMBER_GOOD_ARMOR_ENCHANT_KINDS;
@@ -216,7 +216,7 @@ static void dialogCreateItemChooseEnchantmentLevel(item *theItem) {
         if (!(theItem->flags & ITEM_RUNIC)) {
             minVal = -3;
         } else { // bad runics can only be negatively enchanted
-            if ((theItem->category == ARMOR && theItem->enchant2 >= NUMBER_GOOD_ARMOR_ENCHANT_KINDS)
+            if ((theItem->category == ARMOR && theItem->enchant2 > NUMBER_GOOD_ARMOR_ENCHANT_KINDS)
                 || (theItem->category == WEAPON && theItem->enchant2 >= NUMBER_GOOD_WEAPON_ENCHANT_KINDS)) {
                 minVal = -3;
                 maxVal = -1;

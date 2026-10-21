@@ -1,0 +1,1 @@
+Added the timeslipping potion, armor, weapon, charm, monster status. Any timeslipping creature gets a few free turns.
