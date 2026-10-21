@@ -643,7 +643,7 @@ void magicWeaponHit(creature *defender, item *theItem, boolean backstabbed) {
                     buf[DCOLS] = '\0';
                     combatMessage(buf, 0);
                 }
-                player.status[STATUS_TIMESLIPPING] = player.maxStatus[STATUS_TIMESLIPPING] = max(player.status[STATUS_TIMESLIPPING], 1 + ((enchant / 3) / FP_FACTOR));
+                player.status[STATUS_TIMESLIPPING] = player.maxStatus[STATUS_TIMESLIPPING] = max(player.status[STATUS_TIMESLIPPING], weaponTimeslippingDuration(enchant));
                 player.timeslippingGate = 1;
                 autoID = true;
                 break;
@@ -941,14 +941,6 @@ void applyArmorRunicEffect(char returnString[DCOLS], creature *attacker, short *
             if (monsterIsInClass(attacker, rogue.armor->vorpalEnemy)) {
                 *damage = 0;
                 runicDiscovered = true;
-            }
-            break;
-        case A_TIMESLIPPING:
-            if ((player.info.maxHP / 5) > (player.currentHP - *damage )) {
-                player.status[STATUS_TIMESLIPPING] = player.maxStatus[STATUS_TIMESLIPPING] = 12;
-                sprintf(returnString, "your %s explodes and stops the flow of time!", armorName);
-                runicDiscovered = true;
-                rogue.armor->flags &= ~ITEM_RUNIC; // temporary way to balance the runic, for now
             }
             break;
         case A_BURDEN:

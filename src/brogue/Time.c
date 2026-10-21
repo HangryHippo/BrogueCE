@@ -2509,12 +2509,12 @@ void playerTurnEnded() {
                         monst->ticksUntilTurn = monst->movementSpeed;
                     } else {
                         
-                        do {
+                        do { // normal monster turns and timeslipping monsters handled here
                             monstersTurn(monst);
-                                if (monst->status[STATUS_TIMESLIPPING] && (monst->timeslippingGate == 2)) {
-                                    decrementMonsterStatus(monst); // don't double decrementMonsterStatus on the 1st turn they are timeslipping
-                                } else if ((monst->status[STATUS_TIMESLIPPING]) && monst->timeslippingGate == 1) {
-                                    monst->timeslippingGate = 2;
+                                if (monst->status[STATUS_TIMESLIPPING] && monst->timeslippingGate == 101) {
+                                    monst->timeslippingGate = 100; // post-timeslipping cooldown set here
+                                } else if ((monst->status[STATUS_TIMESLIPPING]) && monst->timeslippingGate < 101) {
+                                    decrementMonsterStatus(monst); // don't double decrementMonsterStatus on the 1st turn monsters are timeslipping 
                                 }
                         } while (monst->status[STATUS_TIMESLIPPING]);
                     }
@@ -2686,6 +2686,14 @@ void playerTurnEnded() {
     
     if (player.status[STATUS_NUTRITION] <= 1) {
         forceEatFood();
+    }
+
+
+    if ((rogue.armor && rogue.armor->enchant2 == A_TIMESLIPPING) // must be worn
+        && !player.status[STATUS_TIMESLIPPING]) {
+            if (rogue.armor->lastUsed[0] > 0) {
+                rogue.armor->lastUsed[0]--;
+        }
     }
 
     // Because decrementPlayerStatus is called only if time is normal i.e. player.ticksUntilTurn > 0,

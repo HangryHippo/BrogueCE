@@ -1135,6 +1135,29 @@ void gameOver(char *killedBy, boolean useCustomPhrasing) {
 
     rogue.creaturesWillFlashThisTurn = false;
 
+    // Timeslipping armor here serves as a cheat death mechanic for easy mode
+    char armorName[DCOLS];
+    boolean runicKnown;
+    boolean runicDiscovered = false;
+    runicKnown = rogue.armor->flags & ITEM_RUNIC_IDENTIFIED;
+    itemName(rogue.armor, armorName, false, false, NULL);
+    if (rogue.armor && rogue.armor->enchant2 == A_TIMESLIPPING
+        && rogue.armor->lastUsed[0] == 0 && rogue.armor->lastUsed[1] < TIMESLIPPING_LIVES) {
+        player.currentHP = player.info.maxHP;
+        player.bookkeepingFlags &= ~MB_IS_DYING;
+        rogue.gameInProgress = true;
+        player.status[STATUS_TIMESLIPPING] = player.maxStatus[STATUS_TIMESLIPPING] = 24;
+        sprintf(buf, "your %s pulsates and stops the flow of time!", armorName);
+        runicDiscovered = true;
+        if (runicDiscovered && !runicKnown) {
+            autoIdentify(rogue.armor);
+        }
+        rogue.armor->lastUsed[0] = TIMESLIPPING_ARMOR_COOLDOWN;
+        rogue.armor->lastUsed[1]++; // extra lives limit
+        // rogue.armor->flags &= ~ITEM_RUNIC; // another way to balance the runic
+        return;
+    }
+
     if (D_IMMORTAL && !rogue.quit) {
         message("...but then you get better.", 0);
         player.currentHP = player.info.maxHP;
