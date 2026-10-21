@@ -902,6 +902,7 @@ enum staffKind {
     STAFF_DISCORD,
     STAFF_CONJURATION,
     STAFF_SUMMONING,
+    STAFF_DISTRACTION,
     STAFF_HEALING,
     NUMBER_GOOD_STAFF_KINDS = STAFF_HEALING,
     STAFF_HASTE,
@@ -931,6 +932,7 @@ enum boltType {
     BOLT_DISCORD,
     BOLT_CONJURATION,
     BOLT_SUMMONING,
+    BOLT_DISTRACTION,
     BOLT_HEALING,
     BOLT_HASTE,
     BOLT_SLOW_2,
@@ -1066,6 +1068,8 @@ enum monsterTypes {
     MK_PHOENIX,
     MK_PHOENIX_EGG,
     MK_ANCIENT_SPIRIT,
+
+    MK_DECOY,
 
     NUMBER_MONSTER_KINDS
 };
@@ -1843,6 +1847,7 @@ enum boltEffects {
     BE_DISCORD,
     BE_CONJURATION,
     BE_SUMMONING,
+    BE_DISTRACTION,
     BE_HEALING,
     BE_HASTE,
     BE_SHIELDING,
@@ -3500,6 +3505,8 @@ extern "C" {
     short staffBlinkDistance(fixpt enchant);
     short staffHasteDuration(fixpt enchant);
     short staffBladeCount(fixpt enchant);
+    short staffDecoyCount(fixpt enchant);
+    short staffDistractionDuration(fixpt enchant);
     short staffDiscordDuration(fixpt enchant);
     int staffProtection(fixpt enchant);
     short staffEntrancementDuration(fixpt enchant);
