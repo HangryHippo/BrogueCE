@@ -435,6 +435,86 @@ static void dialogCreateMonster(void) {
     refreshSideBar(-1, -1, false);
 }
 
+// Staff of summoning menu from a modified monster creation menu
+static short dialogCreateItemChooseStaffOfSummoningMinion(void) {
+    brogueButton buttons[DIALOG_CREATE_ITEM_MAX_BUTTONS];
+    char buttonText[COLS];
+    short i, j=0, selectedMonster, monsterOffset, buttonCount=0;
+    short k;
+    const short MONSTERS_PER_PAGE = 24;
+    const short CREATABLE_SUMMONING_STAFF_KINDS = gameConst->numberStaffMinions;
+    char monsterRangeText[COLS];
+    creatureType monsterKinds[NUMBER_MONSTER_KINDS];
+
+    // There are too many monsters to fit on a page so we break them into ranges. First we copy the monster catalog and
+    // sort it alphabetically by name. Also, we exclude creation of lich and phoenix as those are summoned by phylactery
+    // and phoenix egg respectively.
+    // Iterate over staff minions also. If they are in the list of summonables, include them.
+    for (i=0; i < NUMBER_MONSTER_KINDS; i++) {
+        if (!(monsterCatalog[i].monsterID == MK_LICH) && !(monsterCatalog[i].monsterID == MK_PHOENIX)) {
+            for (k = 0; k < gameConst->numberStaffMinions; k++) {
+                if (monsterCatalog[i].monsterID == staffMinionCatalog[k].minionID) {
+                    monsterKinds[j] = monsterCatalog[i];
+                    upperCase(monsterKinds[j].monsterName);
+                    j++;
+                }
+            }
+        }
+    }
+
+    qsort(monsterKinds,CREATABLE_SUMMONING_STAFF_KINDS,sizeof(creatureType),&creatureTypeCompareMonsterNames);
+
+    if (CREATABLE_SUMMONING_STAFF_KINDS > MONSTERS_PER_PAGE) {
+        for (i=0; i < CREATABLE_SUMMONING_STAFF_KINDS; i+=MONSTERS_PER_PAGE) {
+            if (i + MONSTERS_PER_PAGE < CREATABLE_SUMMONING_STAFF_KINDS) {
+                sprintf(monsterRangeText,"%s - %s",monsterKinds[i].monsterName, monsterKinds[i + MONSTERS_PER_PAGE-1].monsterName);
+            } else {
+                sprintf(monsterRangeText,"%s - %s",monsterKinds[i].monsterName, monsterKinds[CREATABLE_SUMMONING_STAFF_KINDS-1].monsterName);
+            }    
+            initializeCreateItemButton(&(buttons[buttonCount]), monsterRangeText);
+            buttonCount++;
+        }
+     
+        // choose a monster range
+        monsterOffset = dialogSelectEntryFromList(buttons, buttonCount, "Choose staff minion:");
+        if (monsterOffset == -1) {
+            return 0;
+        }
+    
+        monsterOffset*= MONSTERS_PER_PAGE;
+
+        // populate menu of monsters in the selected range
+        buttonCount = 0;
+        for (i=monsterOffset; i < monsterOffset + MONSTERS_PER_PAGE && i < CREATABLE_SUMMONING_STAFF_KINDS; i++) {
+            strncpy(buttonText, monsterKinds[i].monsterName, COLS);
+            initializeCreateItemButton(&(buttons[buttonCount]), buttonText);
+            buttonCount++;
+        }
+        // choose a monster
+        selectedMonster = dialogSelectEntryFromList(buttons, buttonCount, "Choose staff minion:");
+
+    selectedMonster+= monsterOffset; 
+    } else { // 1 page only? List the monsters directly without monster ranges
+        for (i = 0; i < gameConst->numberStaffMinions; i++) {
+            strcpy(buttonText,monsterCatalog[staffMinionCatalog[i].minionID].monsterName);
+            initializeCreateItemButton(&(buttons[i]), buttonText);
+        }
+        return staffMinionCatalog[dialogSelectEntryFromList(buttons, i, "Choose staff minion:")].minionID;
+    }
+
+    if (selectedMonster == -1) {
+        return 0;
+    }
+
+// Mutations as a future consideration?
+//    if (!(theMonster->info.flags & MONST_NEVER_MUTATED) && !(theMonster->info.abilityFlags & MA_NEVER_MUTATED)) {
+//         dialogCreateMonsterChooseMutation(theMonster);
+//  }
+
+    return monsterKinds[selectedMonster].monsterID;
+
+}
+
 // Display a series of dialog windows for creating an arbitrary item chosen by the user
 static void dialogCreateItem(void) {
     brogueButton buttons[DIALOG_CREATE_ITEM_MAX_BUTTONS];
@@ -471,6 +551,10 @@ static void dialogCreateItem(void) {
         return;
     }
 
+    if (Fl(selectedCategory) & (STAFF) && selectedKind == STAFF_SUMMONING) {
+        theItem->enchant3 = dialogCreateItemChooseStaffOfSummoningMinion();
+    }
+
     if (Fl(selectedCategory) == GEM) {
         theItem->originDepth = rogue.depthLevel;
     }
@@ -495,6 +579,9 @@ static void dialogCreateItem(void) {
     if (theItem->flags & ITEM_CAN_BE_IDENTIFIED && !(Fl(selectedCategory) & NEVER_IDENTIFIABLE)) {
         if (confirm("Identify the item?", false)) {
             identify(theItem);
+            if (Fl(selectedCategory) & STAFF && selectedKind == STAFF_SUMMONING) {
+                theItem->vorpalEnemy = 1;
+            }
         }
     }
 

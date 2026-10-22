@@ -901,6 +901,7 @@ enum staffKind {
     STAFF_OBSTRUCTION,
     STAFF_DISCORD,
     STAFF_CONJURATION,
+    STAFF_SUMMONING,
     STAFF_HEALING,
     NUMBER_GOOD_STAFF_KINDS = STAFF_HEALING,
     STAFF_HASTE,
@@ -929,6 +930,7 @@ enum boltType {
     BOLT_OBSTRUCTION,
     BOLT_DISCORD,
     BOLT_CONJURATION,
+    BOLT_SUMMONING,
     BOLT_HEALING,
     BOLT_HASTE,
     BOLT_SLOW_2,
@@ -1414,6 +1416,7 @@ typedef struct item {
     short charges;
     short enchant1;
     short enchant2;
+    short enchant3;
     short timesEnchanted;
     enum monsterTypes vorpalEnemy;
     short strengthRequired;
@@ -1839,6 +1842,7 @@ enum boltEffects {
     BE_OBSTRUCTION,
     BE_DISCORD,
     BE_CONJURATION,
+    BE_SUMMONING,
     BE_HEALING,
     BE_HASTE,
     BE_SHIELDING,
@@ -1865,12 +1869,20 @@ typedef struct bolt {
     const color *foreColor;
     const color *backColor;
     short boltEffect;
+    short boltMinion;
     short magnitude;
     short pathDF;
     short targetDF;
     unsigned long forbiddenMonsterFlags;
     unsigned long flags;
 } bolt;
+
+typedef struct staffMinionType {
+    enum monsterTypes minionID;
+    short minLevel;
+    short maxLevel;
+    short minionFrequency;
+} staffMinionType;
 
 // Level profiles, affecting what rooms get chosen and how they're connected:
 typedef struct dungeonProfile {
@@ -2409,6 +2421,7 @@ typedef struct gameConstants {
     const int numberBoltKinds;                      // size of boltKinds table
     const int numberBlueprints;                     // size of blueprintCatalog table
     const int numberHordes;                         // size of the horde table
+    const int numberStaffMinions;                   // size of the staff minions table
 
     const int numberMeteredItems;                   // size of the metered items table
     const int numberCharmKinds;                     // size of the charms table
@@ -3195,7 +3208,7 @@ extern "C" {
     void resolvePronounEscapes(char *text, const creature *monst);
     short pickHordeType(short depth, enum monsterTypes summonerType, unsigned long forbiddenFlags, unsigned long requiredFlags);
     creature *cloneMonster(creature *monst, boolean announce, boolean placeClone);
-    void empowerMonster(creature *monst);
+    void empowerMonster(creature *monst, boolean isSpectralAlly);
     unsigned long forbiddenFlagsForMonster(const creatureType *monsterType);
     unsigned long avoidedFlagsForMonster(const creatureType *monsterType);
     boolean monsterCanSubmergeNow(const creature *monst);
@@ -3392,6 +3405,7 @@ extern "C" {
     boolean itemCanBeCalled(const item *theItem);
     void call(item *theItem);
     short chooseVorpalEnemy(void);
+    short chooseSummoningStaffMinion(void);
     void describeMonsterClass(char *buf, const short classID, boolean conjunctionAnd);
     void identify(item *theItem);
     void updateIdentifiableItem(item *theItem);
@@ -3485,6 +3499,7 @@ extern "C" {
     short staffBlinkDistance(fixpt enchant);
     short staffHasteDuration(fixpt enchant);
     short staffBladeCount(fixpt enchant);
+    short staffSpectralAllyDuration(fixpt enchant);
     short staffDiscordDuration(fixpt enchant);
     int staffProtection(fixpt enchant);
     short staffEntrancementDuration(fixpt enchant);
