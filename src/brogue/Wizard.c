@@ -101,6 +101,20 @@ static short dialogCreateItemChooseVorpalEnemy(void) {
     return dialogSelectEntryFromList(buttons, i, "Choose a vorpal enemy:");
 }
 
+// Display a dialog window for the user to chose a staff of summoning minion.
+static short dialogCreateItemChooseStaffOfSummoningMinion() {
+    char buttonText[COLS];
+    short i;
+    brogueButton buttons[DIALOG_CREATE_ITEM_MAX_BUTTONS];
+
+    for (i = 0; i < gameConst->numberStaffMinions; i++) {
+        strcpy(buttonText,staffMinionCatalog[i].minionName);
+        initializeCreateItemButton(&(buttons[i]), buttonText);
+    }
+
+    return dialogSelectEntryFromList(buttons, i, "Choose a staff of summoning minion:");
+}
+
 // Display a dialog window for the user to select a runic for the given armor or weapon.
 // Assigns the selected runic and vorpal enemy (if applicable) to the item. No return value.
 static void dialogCreateItemChooseRunic(item *theItem){
@@ -471,6 +485,10 @@ static void dialogCreateItem(void) {
         return;
     }
 
+    if (Fl(selectedCategory) & (STAFF) && selectedKind == STAFF_SUMMONING) {
+        theItem->enchant3 = staffMinionCatalog[dialogCreateItemChooseStaffOfSummoningMinion()].minionID;
+    }
+
     if (Fl(selectedCategory) == GEM) {
         theItem->originDepth = rogue.depthLevel;
     }
@@ -495,6 +513,9 @@ static void dialogCreateItem(void) {
     if (theItem->flags & ITEM_CAN_BE_IDENTIFIED && !(Fl(selectedCategory) & NEVER_IDENTIFIABLE)) {
         if (confirm("Identify the item?", false)) {
             identify(theItem);
+            if (Fl(selectedCategory) & STAFF && selectedKind == STAFF_SUMMONING) {
+                theItem->vorpalEnemy = 1;
+            }
         }
     }
 

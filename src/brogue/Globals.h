@@ -129,6 +129,7 @@ extern const charmEffectTableEntry *charmEffectTable;
 extern const meteredItemGenerationTable *meteredItemsGenerationTable;
 
 extern const bolt *boltCatalog;
+extern const staffMinionType *staffMinionCatalog;
 
 extern const char weaponRunicNames[NUMBER_WEAPON_RUNIC_KINDS][30];
 
