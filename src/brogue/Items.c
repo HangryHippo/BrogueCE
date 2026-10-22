@@ -50,6 +50,7 @@ item *initializeItem(void) {
     theItem->strengthRequired = 0;
     theItem->enchant1 = 0;
     theItem->enchant2 = 0;
+    theItem->enchant3 = 0;
     theItem->timesEnchanted = 0;
     theItem->vorpalEnemy = 0;
     theItem->charges = 0;
@@ -337,6 +338,9 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
             }
             theItem->enchant1 = theItem->charges;
             theItem->enchant2 = (itemKind == STAFF_BLINKING || itemKind == STAFF_OBSTRUCTION ? 1000 : 500); // start with no recharging mojo
+            if (itemKind == STAFF_SUMMONING) {
+                theItem->enchant3 = chooseSummoningStaffMinion();
+            }
             break;
         case WAND:
             if (itemKind < 0) {
@@ -1614,9 +1618,13 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
                 }
             }
             break;
-        case STAFF:
+        case STAFF: // staff of summoning
             if (staffTable[theItem->kind].identified || rogue.playbackOmniscience) {
-                sprintf(root, "staff%s of %s", pluralization, staffTable[theItem->kind].name);
+                if (theItem->kind == STAFF_SUMMONING && theItem->vorpalEnemy) { // so that monster species isn't automatically revealed
+                    sprintf(root, "staff%s of %s %s", pluralization, monsterCatalog[theItem->enchant3].monsterName, staffTable[theItem->kind].name);
+                } else {
+                    sprintf(root, "staff%s of %s", pluralization, staffTable[theItem->kind].name);
+                }
             } else if (staffTable[theItem->kind].called) {
                 sprintf(root, "staff%s called %s%s%s",
                         pluralization,
@@ -2572,6 +2580,10 @@ void itemDetails(char *buf, const item *theItem) {
                         sprintf(buf2, "%i phantom blades will be called into service. (If the staff is enchanted, this will increase to %i blades.)",
                                 staffBladeCount(enchant),
                                 staffBladeCount(enchant + enchantMagnitude() * FP_FACTOR));
+                        break;
+                    case STAFF_SUMMONING:
+                        sprintf(buf2, "A %s will be called into service for [n] turns. (If the staff is enchanted, this will increase to [n+1] turns.)",
+                                monsterCatalog[theItem->enchant3].monsterName);
                         break;
                     case STAFF_PROTECTION:
                         sprintf(buf2, "This staff will shield a creature for up to 20 turns against up to %i damage. (If the staff is enchanted, this will increase to %i damage.)",
@@ -4795,6 +4807,35 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
                 *autoID = true;
             }
             break;
+        case BE_SUMMONING:
+            monst = generateMonster(theBolt->boltMinion, true, false);
+            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = 20; // arbitrary duration, for now
+            monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
+                                    T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
+                                    avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
+
+            // Invalid location (level is full)
+            if (posEq(monst->loc, INVALID_POS)) {
+                killCreature(monst, true); // Administrative death
+                break; // Don't conjure any more
+            }
+
+            monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER);
+            monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
+            monst->leader = &player;
+            monst->creatureState = MONSTER_ALLY;
+            monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
+            pmapAt(monst->loc)->flags |= HAS_MONSTER;
+            //refreshDungeonCell(monst->loc);
+            fadeInMonster(monst);
+
+            updateVision(true);
+            //refreshSideBar(-1, -1, false);
+            monst = NULL;
+            if (autoID) {
+                *autoID = true;
+            }
+            break;
         case BE_BLINKING:
             if (pmap[x][y].flags & HAS_MONSTER) {
                 // We're blinking onto an area already occupied by a submerged monster.
@@ -6612,6 +6653,12 @@ static boolean useStaffOrWand(item *theItem) {
         maxDistance = -1;
     }
 
+    if ((theItem->category & STAFF) && (theItem->kind == STAFF_SUMMONING)) {
+        theBolt.boltMinion = theItem->enchant3;
+    } else {
+        theBolt.boltMinion = 0;
+    }
+
     boolean boltKnown = tableForItemCategory(theItem->category)[theItem->kind].identified;
     pos originLoc = player.loc;
     pos zapTarget;
@@ -6653,6 +6700,12 @@ static boolean useStaffOrWand(item *theItem) {
                     itemName(theItem, buf2, false, true, NULL);
                     strcat(buf, buf2);
                     strcat(buf, ".)");
+                    messageWithColor(buf, &itemMessageColor, 0);
+                } else if (theItem->kind == STAFF_SUMMONING && theItem->vorpalEnemy == 0) {
+                    theItem->vorpalEnemy = 1; // "identifies" the monster species of the staff
+                    sprintf(buf, "(You summoned forth %s %s.)",
+                        (isVowelish(monsterCatalog[theItem->enchant3].monsterName) ? "an" : "a"),
+                        monsterCatalog[theItem->enchant3].monsterName);
                     messageWithColor(buf, &itemMessageColor, 0);
                 }
             }
@@ -6924,6 +6977,20 @@ short chooseVorpalEnemy(void) {
         }
     }
     return lotteryDraw(frequencies, MONSTER_CLASS_COUNT);
+}
+
+short chooseSummoningStaffMinion() {
+    short i, frequencies[gameConst->numberStaffMinions];
+    for (i = 0; i < gameConst->numberStaffMinions; i++) {
+        if (staffMinionCatalog[i].minLevel <= rogue.depthLevel 
+            && staffMinionCatalog[i].maxLevel >= rogue.depthLevel
+            && staffMinionCatalog[i].minionFrequency) {
+                frequencies[i] = staffMinionCatalog[i].minionFrequency;
+            } else {
+                frequencies[i] = 0;
+            }
+    }
+    return staffMinionCatalog[lotteryDraw(frequencies, gameConst->numberStaffMinions)].minionID;
 }
 
 void describeMonsterClass(char *buf, const short classID, boolean conjunctionAnd) {
