@@ -2740,6 +2740,7 @@ static boolean specificallyValidBoltTarget(creature *caster, creature *target, e
             break;
         case BE_TUNNELING:
         case BE_OBSTRUCTION:
+        case BE_SUMMONING:
             // Monsters will never cast these.
             return false;
             break;
