@@ -2552,6 +2552,9 @@ void itemDetails(char *buf, const item *theItem) {
                                 staffBladeCount(enchant),
                                 staffBladeCount(enchant + enchantMagnitude() * FP_FACTOR));
                         break;
+                    case STAFF_SUMMONING:
+                        sprintf(buf2, "[monster] will be called into service for [n] turns. (If the staff is enchanted, this will increase to [n+1] turns.)");
+                        break;
                     case STAFF_PROTECTION:
                         sprintf(buf2, "This staff will shield a creature for up to 20 turns against up to %i damage. (If the staff is enchanted, this will increase to %i damage.)",
                                 staffProtection(enchant) / 10,
@@ -4761,6 +4764,35 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
                 //refreshDungeonCell(monst->loc);
                 fadeInMonster(monst);
             }
+            updateVision(true);
+            //refreshSideBar(-1, -1, false);
+            monst = NULL;
+            if (autoID) {
+                *autoID = true;
+            }
+            break;
+        case BE_SUMMONING:
+            monst = generateMonster(MK_UNICORN, true, false);
+            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = 20; // arbitrary duration
+            monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
+                                    T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
+                                    avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
+
+            // Invalid location (level is full)
+            if (posEq(monst->loc, INVALID_POS)) {
+                killCreature(monst, true); // Administrative death
+                break; // Don't conjure any more
+            }
+
+            monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER);
+            monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
+            monst->leader = &player;
+            monst->creatureState = MONSTER_ALLY;
+            monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
+            pmapAt(monst->loc)->flags |= HAS_MONSTER;
+            //refreshDungeonCell(monst->loc);
+            fadeInMonster(monst);
+
             updateVision(true);
             //refreshSideBar(-1, -1, false);
             monst = NULL;
