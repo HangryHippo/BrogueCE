@@ -50,6 +50,7 @@ item *initializeItem(void) {
     theItem->strengthRequired = 0;
     theItem->enchant1 = 0;
     theItem->enchant2 = 0;
+    theItem->enchant3 = 0;
     theItem->timesEnchanted = 0;
     theItem->vorpalEnemy = 0;
     theItem->charges = 0;
@@ -337,6 +338,11 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
             }
             theItem->enchant1 = theItem->charges;
             theItem->enchant2 = (itemKind == STAFF_BLINKING || itemKind == STAFF_OBSTRUCTION ? 1000 : 500); // start with no recharging mojo
+            if (itemKind == STAFF_CONJURATION) {
+                theItem->enchant3 = MK_SPECTRAL_BLADE;
+            } else if (itemKind == STAFF_DISTRACTION) {
+                theItem->enchant3 = MK_DECOY;
+            }
             break;
         case WAND:
             if (itemKind < 0) {
@@ -1615,9 +1621,7 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
             }
             break;
         case STAFF:
-            if (staffTable[theItem->kind].identified || rogue.playbackOmniscience) {
-                sprintf(root, "staff%s of %s", pluralization, staffTable[theItem->kind].name);
-            } else if (staffTable[theItem->kind].called) {
+            if (staffTable[theItem->kind].called) {
                 sprintf(root, "staff%s called %s%s%s",
                         pluralization,
                         purpleEscapeSequence,
@@ -2573,6 +2577,16 @@ void itemDetails(char *buf, const item *theItem) {
                                 staffBladeCount(enchant),
                                 staffBladeCount(enchant + enchantMagnitude() * FP_FACTOR));
                         break;
+                    case STAFF_DISTRACTION:
+						sprintf(buf2, "%i decoy%s will be summoned for %i turns. (If the staff is enchanted, the number of decoys will %s %i and %s will last for %i turns.)",
+                                staffDecoyCount(enchant),
+                                staffDecoyCount(enchant) == 1 ? "" : "s",
+								staffDistractionDuration(enchant),
+                                staffDecoyCount(enchant + enchantMagnitude() * FP_FACTOR) > staffDecoyCount(enchant) ? "increase to" : "remain at",
+                                staffDecoyCount(enchant + enchantMagnitude() * FP_FACTOR),
+                                staffDecoyCount(enchant + enchantMagnitude() * FP_FACTOR) == 1 ? "it" : "they",
+								staffDistractionDuration(enchant + enchantMagnitude() * FP_FACTOR));
+						break;
                     case STAFF_PROTECTION:
                         sprintf(buf2, "This staff will shield a creature for up to 20 turns against up to %i damage. (If the staff is enchanted, this will increase to %i damage.)",
                                 staffProtection(enchant) / 10,
@@ -4358,6 +4372,39 @@ static void beckonMonster(creature *monst, pos to, short numCoordinates, pos coo
     }
 }
 
+void summonStaffMinions(bolt *theBolt, short x, short y) {
+    creature *monst;
+
+    short i;
+        monst = generateMonster(theBolt->boltMinion, false, false);
+        monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
+                                 T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
+                                 avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
+
+        // Invalid location (level is full)
+        if (posEq(monst->loc, INVALID_POS)) {
+            killCreature(monst, true); // Administrative death
+            return; // Don't conjure any more
+        }
+
+        monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER | MB_DOES_NOT_RESURRECT | MB_DOES_NOT_TRACK_LEADER);
+
+        if (theBolt->boltEffect == BE_DISTRACTION) {
+            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = staffDistractionDuration(theBolt->magnitude * FP_FACTOR);
+        }
+
+        monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
+        monst->leader = &player;
+        monst->creatureState = MONSTER_ALLY;
+        monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
+
+        pmapAt(monst->loc)->flags |= HAS_MONSTER;
+        //refreshDungeonCell(monst->loc);
+        fadeInMonster(monst);
+
+        monst = NULL;
+}
+
 enum boltEffects boltEffectForItem(const item *theItem) {
     if (theItem->category & (STAFF | WAND)) {
         return boltCatalog[tableForItemCategory(theItem->category)[theItem->kind].power].boltEffect;
@@ -4768,29 +4815,24 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
             break;
         case BE_CONJURATION:
             for (i = 0; i < (staffBladeCount(theBolt->magnitude * FP_FACTOR)); i++) {
-                monst = generateMonster(MK_SPECTRAL_BLADE, true, false);
-                monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
-                                         T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
-                                         avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
-
-                // Invalid location (level is full)
-                if (posEq(monst->loc, INVALID_POS)) {
-                    killCreature(monst, true); // Administrative death
-                    break; // Don't conjure any more
-                }
-
-                monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER | MB_DOES_NOT_TRACK_LEADER);
-                monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
-                monst->leader = &player;
-                monst->creatureState = MONSTER_ALLY;
-                monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
-                pmapAt(monst->loc)->flags |= HAS_MONSTER;
-                //refreshDungeonCell(monst->loc);
-                fadeInMonster(monst);
+                summonStaffMinions(theBolt, x, y);
             }
+
             updateVision(true);
             //refreshSideBar(-1, -1, false);
-            monst = NULL;
+
+            if (autoID) {
+                *autoID = true;
+            }
+            break;
+        case BE_DISTRACTION:
+            for (i = 0; i < (staffDecoyCount(theBolt->magnitude * FP_FACTOR)); i++) {
+                summonStaffMinions(theBolt, x, y);
+            }
+
+            updateVision(true);
+            //refreshSideBar(-1, -1, false);
+
             if (autoID) {
                 *autoID = true;
             }
@@ -6611,6 +6653,8 @@ static boolean useStaffOrWand(item *theItem) {
     } else {
         maxDistance = -1;
     }
+
+    theBolt.boltMinion = theItem->enchant3;
 
     boolean boltKnown = tableForItemCategory(theItem->category)[theItem->kind].identified;
     pos originLoc = player.loc;

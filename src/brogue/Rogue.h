@@ -901,6 +901,7 @@ enum staffKind {
     STAFF_OBSTRUCTION,
     STAFF_DISCORD,
     STAFF_CONJURATION,
+    STAFF_DISTRACTION,
     STAFF_HEALING,
     NUMBER_GOOD_STAFF_KINDS = STAFF_HEALING,
     STAFF_HASTE,
@@ -929,6 +930,7 @@ enum boltType {
     BOLT_OBSTRUCTION,
     BOLT_DISCORD,
     BOLT_CONJURATION,
+    BOLT_DISTRACTION,
     BOLT_HEALING,
     BOLT_HASTE,
     BOLT_SLOW_2,
@@ -1064,6 +1066,8 @@ enum monsterTypes {
     MK_PHOENIX,
     MK_PHOENIX_EGG,
     MK_ANCIENT_SPIRIT,
+
+    MK_DECOY,
 
     NUMBER_MONSTER_KINDS
 };
@@ -1414,6 +1418,7 @@ typedef struct item {
     short charges;
     short enchant1;
     short enchant2;
+    short enchant3;
     short timesEnchanted;
     enum monsterTypes vorpalEnemy;
     short strengthRequired;
@@ -1839,6 +1844,7 @@ enum boltEffects {
     BE_OBSTRUCTION,
     BE_DISCORD,
     BE_CONJURATION,
+    BE_DISTRACTION,
     BE_HEALING,
     BE_HASTE,
     BE_SHIELDING,
@@ -1865,6 +1871,7 @@ typedef struct bolt {
     const color *foreColor;
     const color *backColor;
     short boltEffect;
+    short boltMinion;
     short magnitude;
     short pathDF;
     short targetDF;
@@ -3485,6 +3492,8 @@ extern "C" {
     short staffBlinkDistance(fixpt enchant);
     short staffHasteDuration(fixpt enchant);
     short staffBladeCount(fixpt enchant);
+    short staffDecoyCount(fixpt enchant);
+    short staffDistractionDuration(fixpt enchant);
     short staffDiscordDuration(fixpt enchant);
     int staffProtection(fixpt enchant);
     short staffEntrancementDuration(fixpt enchant);
