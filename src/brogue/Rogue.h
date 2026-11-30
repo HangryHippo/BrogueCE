@@ -1407,6 +1407,7 @@ typedef struct item {
     short charges;
     short enchant1;
     short enchant2;
+    short enchant3;
     short timesEnchanted;
     enum monsterTypes vorpalEnemy;
     short strengthRequired;
@@ -1859,12 +1860,21 @@ typedef struct bolt {
     const color *foreColor;
     const color *backColor;
     short boltEffect;
+    short boltMinion;
     short magnitude;
     short pathDF;
     short targetDF;
     unsigned long forbiddenMonsterFlags;
     unsigned long flags;
 } bolt;
+
+typedef struct staffMinionType {
+    char minionName[30];
+    enum monsterTypes minionID;
+    short minLevel;
+    short maxLevel;
+    short minionFrequency;
+} staffMinionType;
 
 // Level profiles, affecting what rooms get chosen and how they're connected:
 typedef struct dungeonProfile {
@@ -2403,6 +2413,7 @@ typedef struct gameConstants {
     const int numberBoltKinds;                      // size of boltKinds table
     const int numberBlueprints;                     // size of blueprintCatalog table
     const int numberHordes;                         // size of the horde table
+    const int numberStaffMinions;                   // size of the staff minions table
 
     const int numberMeteredItems;                   // size of the metered items table
     const int numberCharmKinds;                     // size of the charms table
@@ -3382,6 +3393,7 @@ extern "C" {
     boolean itemCanBeCalled(const item *theItem);
     void call(item *theItem);
     short chooseVorpalEnemy(void);
+    short chooseSummoningStaffMinion(void);
     void describeMonsterClass(char *buf, const short classID, boolean conjunctionAnd);
     void identify(item *theItem);
     void updateIdentifiableItem(item *theItem);
