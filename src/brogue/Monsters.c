@@ -1970,10 +1970,10 @@ void decrementMonsterStatus(creature *monst) {
                 break;
         }
     }
-// Disabled until a compelling cooldown based timeslipping monster is implemented
-//    if ((monst->timeslippingGate > 0) && !monst->status[STATUS_TIMESLIPPING]) {
-//        monst->timeslippingGate--;
-//    }
+// Still awaiting a compelling cooldown based timeslipping monster to be implemented
+    if ((monst->timeslippingGate > 0) && !monst->status[STATUS_TIMESLIPPING]) {
+        monst->timeslippingGate--;
+    }
 
     if (monsterCanSubmergeNow(monst) && !(monst->bookkeepingFlags & MB_SUBMERGED)) {
         if (rand_percent(20)) {
@@ -3441,11 +3441,11 @@ void monstersTurn(creature *monst) {
 
         // timeslipping effect
         if ((monst->info.abilityFlags & MA_TIMESLIPS) // only imps currently
-            && (monst->timeslippingGate == 0)
+            && !monst->timeslippingGate
             && !player.status[STATUS_TIMESLIPPING]) {
             
-            monst->status[STATUS_TIMESLIPPING] = monst->maxStatus[STATUS_TIMESLIPPING] = 5;
-            monst->timeslippingGate = 1;
+            monst->status[STATUS_TIMESLIPPING] = monst->maxStatus[STATUS_TIMESLIPPING] = TIMESLIPPING_MONSTER_DURATION;
+            monst->timeslippingGate = TIMESLIPPING_MONSTER_COOLDOWN;
         }
 
         // if the monster is adjacent to an ally and not adjacent to the player, attack the ally
