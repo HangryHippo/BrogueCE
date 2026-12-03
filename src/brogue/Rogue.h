@@ -1141,6 +1141,10 @@ enum tileFlags {
 
 #define XPXP_NEEDED_FOR_TELEPATHIC_BOND     1400 // XPXP required to enable telepathic awareness with the ally
 
+// BrogueSE: Used for "electrified water".
+#define WATER_SHOCK_FALLOFF_PERCENT         100  // per-ring multiplier applied to damage (geometric)
+#define WATER_SHOCK_MAX_RINGS               128  // safety cap on precomputed falloff table
+
 #define ROOM_MIN_WIDTH                      4
 #define ROOM_MAX_WIDTH                      20
 #define ROOM_MIN_HEIGHT                     3
@@ -1248,6 +1252,7 @@ boolean cellHasTerrainFlag(pos loc, unsigned long flagMask);
 boolean cellHasTMFlag(pos loc, unsigned long flagMask);
 
 boolean cellHasTerrainType(pos loc, enum tileType terrain);
+boolean isElectrifiableLiquidTile(pos loc); // iOS port (Brogue SE): deep/shallow water; shared by electrified-water and the tracks/traces spoor system
 
 static inline boolean coordinatesAreInMap(short x, short y) {
     return (x >= 0 && x < DCOLS && y >= 0 && y < DROWS);

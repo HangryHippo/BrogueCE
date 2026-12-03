@@ -4846,6 +4846,224 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
     }
 }
 
+// iOS port (iBrogue): spawn a bad/cloud potion's shatter signature at (x,y) and refresh the cell.
+// Returns true for the cloud/explosion/terrain kinds, false otherwise. Shared by throwItem and the
+// bolt-detonation hook in updateBolt so the kind->DF mapping lives in one place. The kind-specific
+// message is DEFERRED (stored in shatterMsg, printed below) so a fire detonation can suppress it.
+static boolean detonatePotionAtLoc(item *theItem, short x, short y) {
+    const char *shatterMsg = NULL;
+    switch (theItem->kind) {
+        case POTION_POISON:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_POISON_GAS_CLOUD_POTION], true, false);
+            shatterMsg = "the flask shatters and a deadly purple cloud billows out!";
+            break;
+        case POTION_CONFUSION:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_CONFUSION_GAS_CLOUD_POTION], true, false);
+            shatterMsg = "the flask shatters and a multi-hued cloud billows out!";
+            break;
+        case POTION_PARALYSIS:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_PARALYSIS_GAS_CLOUD_POTION], true, false);
+            shatterMsg = "the flask shatters and a cloud of pink gas billows out!";
+            break;
+        case POTION_INCINERATION:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_INCINERATION_POTION], true, false);
+            shatterMsg = "the flask shatters and its contents burst violently into flame!";
+            break;
+        case POTION_DARKNESS:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_DARKNESS_POTION], true, false);
+            shatterMsg = "the flask shatters and the lights in the area start fading.";
+            break;
+        case POTION_DESCENT:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_HOLE_POTION], true, false);
+            shatterMsg = "as the flask shatters, the ground vanishes!";
+            break;
+        case POTION_LICHEN:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_LICHEN_PLANTED], true, false);
+            shatterMsg = "the flask shatters and deadly spores spill out!";
+            break;
+            /*
+        case POTION_HALLUCINATION:
+            spawnDungeonFeature(x, y, &dungeonFeatureCatalog[DF_FUNGUS_FOREST], true, false);
+            shatterMsg = "the flask shatters and a luminescent fungal forest blooms forth!";
+            break;
+            */
+        default:
+            return false;
+    }
+
+    if (shatterMsg) {
+        message(shatterMsg, 0);
+    }
+
+    autoIdentify(theItem);
+
+    refreshDungeonCell((pos){ x, y });
+    return true;
+}
+
+// TM_ALLOWS_SUBMERGING includes deep water, shallow water, sloshing water, luminescent water, bog,
+// lava, cooling lava, and the sacrificial pit. T_LAVA_INSTA_DEATH includes lava, cooling lava, and
+// the sacrificial pit. So, this should apply electrification to bog and water type tiles only.
+boolean isElectrifiableLiquidTile(pos loc) {
+    return cellHasTMFlag(loc, TM_ALLOWS_SUBMERGING) && !cellHasTerrainFlag(loc, T_LAVA_INSTA_DEATH);
+}
+
+// Used for water/bog electrification. Should also electrify submerged creatures.
+static boolean creatureContactsWater(creature *monst) {
+    return monst
+        && !(monst->status[STATUS_LEVITATING])
+        && !(monst->info.flags & MONST_FLIES)
+        && isElectrifiableLiquidTile(monst->loc);
+}
+
+// BrogueSE: Spread an electric bolt's charge through the connected body of water and shock every
+// creature standing in it. `sources` are the in-water tiles the bolt directly struck.
+static void electrifyWater(bolt *theBolt, creature *caster, const pos *sources, short numSources) {
+    short i, j, r, d, nx, ny, qHead = 0, qTail = 0, maxRing = 0, cutoffRing = 0;
+    char buf[COLS];
+    fixpt ringMult[WATER_SHOCK_MAX_RINGS];
+    const color *boltColor = theBolt->backColor;
+    const short maxRoll = staffDamageHigh(theBolt->magnitude * FP_FACTOR);
+
+    if (numSources <= 0) {
+        return;
+    }
+
+    // Precompute the geometric falloff multiplier per ring, and find the furthest ring that can
+    // still deal at least 1 damage even on a maximum roll. Beyond that the spread (and flash) stop.
+    ringMult[0] = FP_FACTOR;
+    for (r = 1; r < WATER_SHOCK_MAX_RINGS; r++) {
+        ringMult[r] = ringMult[r - 1] * WATER_SHOCK_FALLOFF_PERCENT / 100;
+        if ((long long) maxRoll * ringMult[r] / FP_FACTOR >= 1) {
+            cutoffRing = r;
+        } else {
+            break;
+        }
+    }
+
+    // Multi-source breadth-first flood fill over connected water tiles (8-connected). The distance
+    // grid records each tile's ring distance to the nearest strike point ("nearest source wins").
+    short **dist = allocGrid();
+    pos *queue = malloc(sizeof(pos) * DCOLS * DROWS);
+    fillGrid(dist, -1);
+
+    for (i = 0; i < numSources; i++) {
+        if (isElectrifiableLiquidTile(sources[i]) && dist[sources[i].x][sources[i].y] < 0) {
+            dist[sources[i].x][sources[i].y] = 0;
+            queue[qTail++] = sources[i];
+        }
+    }
+
+    while (qHead < qTail) {
+        pos cur = queue[qHead++];
+        d = dist[cur.x][cur.y];
+        if (d >= cutoffRing) {
+            continue; // a creature one ring further out could not take >=1 damage; don't expand
+        }
+        for (nx = cur.x - 1; nx <= cur.x + 1; nx++) {
+            for (ny = cur.y - 1; ny <= cur.y + 1; ny++) {
+                if (coordinatesAreInMap(nx, ny)
+                    && dist[nx][ny] < 0
+                    && isElectrifiableLiquidTile((pos){ nx, ny })) {
+
+                    dist[nx][ny] = d + 1;
+                    if (d + 1 > maxRing) {
+                        maxRing = d + 1;
+                    }
+                    queue[qTail++] = (pos){ nx, ny };
+                }
+            }
+        }
+    }
+
+    // Cosmetic shockwave: flash the conducting tiles ring by ring, dimming with distance. Purely
+    // visual; it consumes no RNG and is decoupled from the (deterministic) damage resolution below.
+    boolean witnessed = false;
+    for (r = 1; r <= maxRing; r++) {
+        boolean ringInView = false;
+        for (i = 0; i < DCOLS; i++) {
+            for (j = 0; j < DROWS; j++) {
+                if (dist[i][j] == r && playerCanSee(i, j)) {
+                    short intensity = (short) ((long long) 70 * ringMult[r] / FP_FACTOR);
+                    hiliteCell(i, j, boltColor, max(15, intensity), false);
+                    ringInView = witnessed = true;
+                }
+            }
+        }
+        if (ringInView && !rogue.playbackFastForward) {
+            if (pauseAnimation(16, PAUSE_BEHAVIOR_DEFAULT)) {
+                break;
+            }
+        }
+    }
+    for (i = 0; i < DCOLS; i++) {
+        for (j = 0; j < DROWS; j++) {
+            if (dist[i][j] > 0 && playerCanSee(i, j)) {
+                refreshDungeonCell((pos){ i, j });
+            }
+        }
+    }
+
+    if (witnessed) {
+        sprintf(buf, "the water crackles with electricity");
+        combatMessage(buf, boltColor);
+    }
+
+    // Resolve damage. Iterate creatures in monster-list order (then the player) so the RNG draws
+    // are deterministic for save/replay. Each shocked creature rolls its own lightning damage,
+    // scaled by the falloff for its distance. Sources (ring 0) already took the direct bolt hit.
+    for (creatureIterator it = iterateCreatures(monsters); hasNextCreature(it);) {
+        creature *monst = nextCreature(&it);
+        if (monst->info.flags & MONST_INVULNERABLE) {
+            continue;
+        }
+        d = dist[monst->loc.x][monst->loc.y];
+        if (d >= 1 && creatureContactsWater(monst)) {
+            short dmg = (short) ((long long) staffDamage(theBolt->magnitude * FP_FACTOR) * ringMult[d] / FP_FACTOR);
+            if (dmg >= 1) {
+                if (inflictDamage(caster, monst, dmg, boltColor, false)) {
+                    killCreature(monst, false);
+                }
+            }
+        }
+    }
+    d = dist[player.loc.x][player.loc.y];
+    if (d >= 1 && creatureContactsWater(&player)) {
+        short dmg = (short) ((long long) staffDamage(theBolt->magnitude * FP_FACTOR) * ringMult[d] / FP_FACTOR);
+        if (dmg >= 1) {
+            inflictDamage(caster, &player, dmg, boltColor, false);
+            if (player.currentHP <= 0) {
+                gameOver("Electrocuted in water", true);
+            }
+        }
+    }
+
+    // Handle potions shattering from the shockwave.
+    item *theItem, *nextItem;
+    short x, y;
+    for (theItem=floorItems->nextItem; theItem != NULL; theItem = nextItem) {
+        nextItem = theItem->nextItem;
+        x = theItem->loc.x;
+        y = theItem->loc.y;
+        d = dist[x][y];
+        if (isElectrifiableLiquidTile((pos){ x, y })) {
+            short dmg = (short) ((long long) staffDamage(theBolt->magnitude * FP_FACTOR) * ringMult[d] / FP_FACTOR);
+            if (dmg >= 1 && theItem->category == POTION) {
+                if (!detonatePotionAtLoc(theItem, x, y)) {
+                    sprintf(buf, "the shockwave shatters the flask releasing harmless %s liquid.", potionTable[theItem->kind].flavor);
+                    message(buf, 0);
+                }
+                removeItemFromChain(theItem, floorItems);
+                pmap[x][y].flags &= ~(HAS_ITEM | ITEM_DETECTED);
+                deleteItem(theItem);
+            }
+        }
+    }
+
+    free(queue);
+    freeGrid(dist);
+}
+
 // returns whether the bolt effect should autoID any staff or wand it came from, if it came from a staff or wand
 // For the return bolt for beckoning, `reverseBoltDir` should be true, and `beckonCoordinatesLen`/
 // `beckonCoordinates` should specify the list of coordinates for the original beckoning bolt.
@@ -4869,6 +5087,10 @@ static boolean zapInner(pos originLoc, pos targetLoc, bolt *theBolt, boolean hid
     boolean boltInView;
     const color *boltColor;
     fixpt boltLightRadius;
+    // (BrogueSE): electrified water — tiles where this electric bolt directly struck a creature standing in water;
+    // seeds the post-bolt flood-fill shock. See electrifyWater().
+    pos electricStrikes[MAX_BOLT_LENGTH];
+    short numElectricStrikes = 0;
 
     enum displayGlyph theChar;
     color foreColor, backColor, multColor;
@@ -4983,6 +5205,23 @@ static boolean zapInner(pos originLoc, pos targetLoc, bolt *theBolt, boolean hid
                 autoIdentify(rogue.armor);
             }
             continue;
+        }
+
+        // (BrogueSE): electrified water — note when an electric damage bolt directly hits a
+        // creature standing in water, so the connected body can be shocked once the bolt resolves.
+        // Checked before updateBolt() (which may kill/remove the creature). Submerged creatures can't
+        // be struck directly here (they seed nothing), but they are still shocked by the flood below.
+        if ((theBolt->flags & BF_ELECTRIC)
+            && theBolt->boltEffect == BE_DAMAGE
+            && numElectricStrikes < MAX_BOLT_LENGTH) {
+
+            creature *waterMonst = monsterAtLoc((pos){ x, y });
+            if (waterMonst
+                && !(waterMonst->bookkeepingFlags & MB_SUBMERGED)
+                && creatureContactsWater(waterMonst)) {
+
+                electricStrikes[numElectricStrikes++] = (pos){ x, y };
+            }
         }
 
         if (updateBolt(theBolt, shootingMonst, x, y, boltInView, alreadyReflected, &autoID, &lightingChanged, numCells, listOfCoordinates)) {
@@ -5206,6 +5445,13 @@ static boolean zapInner(pos originLoc, pos targetLoc, bolt *theBolt, boolean hid
             }
         }
     }
+
+    // (BrogueSE): electrified water — once the bolt has fully resolved, spread the charge
+    // through any body of water it struck and shock everything else standing in it.
+    if (numElectricStrikes > 0) {
+        electrifyWater(theBolt, shootingMonst, electricStrikes, numElectricStrikes);
+    }
+
     return autoID;
 }
 
@@ -6230,6 +6476,7 @@ static void throwItem(item *theItem, creature *thrower, pos targetLoc, short max
     }
 
     if ((theItem->category & POTION) && (hitSomethingSolid || !cellHasTerrainFlag((pos){ x, y }, T_AUTO_DESCENT))) {
+        /*
         if (theItem->kind == POTION_CONFUSION || theItem->kind == POTION_POISON
             || theItem->kind == POTION_PARALYSIS || theItem->kind == POTION_INCINERATION
             || theItem->kind == POTION_DARKNESS || theItem->kind == POTION_LICHEN
@@ -6280,7 +6527,8 @@ static void throwItem(item *theItem, creature *thrower, pos targetLoc, short max
             //  monst = monsterAtLoc((pos){ x, y });
             //  applyInstantTileEffectsToCreature(monst);
             //}
-        } else {
+        */
+        if (!detonatePotionAtLoc(theItem, x, y)) {
             if (cellHasTerrainFlag((pos){ x, y }, T_OBSTRUCTS_PASSABILITY)) {
                 strcpy(buf2, "against");
             } else if (tileCatalog[pmap[x][y].layers[highestPriorityLayer(x, y, false)]].mechFlags & TM_STAND_IN_TILE) {
