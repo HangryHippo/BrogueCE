@@ -4396,7 +4396,11 @@ void printSeed(void) {
     char buf[COLS];
     char mode[14] = "";
 
-    if (rogue.mode == GAME_MODE_EASY) {
+    if (rogue.mode == GAME_MODE_HARD) {
+        strcpy(mode,"hard mode; ");
+    } else if (rogue.mode == GAME_MODE_CASUAL) {
+        strcpy(mode,"casual mode; ");
+    } else if (rogue.mode == GAME_MODE_EASY) {
         strcpy(mode,"easy mode; ");
     } else if (WIZARD_MODE) {
         strcpy(mode,"wizard mode; ");

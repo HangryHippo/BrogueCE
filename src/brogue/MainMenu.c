@@ -52,6 +52,10 @@ static void drawMenuFlames(signed short flames[COLS][(ROWS + MENU_FLAME_ROW_PADD
         strcpy(gameModeString, "Wizard Mode");
     } else if (rogue.mode == GAME_MODE_EASY) {
         strcpy(gameModeString, "Easy Mode");
+    } else if (rogue.mode == GAME_MODE_CASUAL) {
+        strcpy(gameModeString, "Casual Mode");
+    } else if (rogue.mode == GAME_MODE_HARD) {
+        strcpy(gameModeString, "Hard Mode");
     }
     gameModeStringLength = strLenWithoutEscapes(gameModeString);
 
@@ -434,8 +438,18 @@ static void chooseGameMode(void) {
     encodeMessageColor(goldColorEscape, 0, &yellow);
     encodeMessageColor(whiteColorEscape, 0, &white);
 
-    snprintf(textBuf, TEXT_MAX_LENGTH, "%sNormal Mode%s\n", goldColorEscape, whiteColorEscape);
+    snprintf(textBuf, TEXT_MAX_LENGTH, "%sHard Mode%s\n", goldColorEscape, whiteColorEscape);
+    append(textBuf, "Unfairly difficult. For players who need to be saved from themselves. "
+                    "Degenerate strategies and tactics are unwelcome here.\n\n", TEXT_MAX_LENGTH);
+
+    snprintf(tmpBuf, TEXT_MAX_LENGTH, "%sNormal Mode%s\n", goldColorEscape, whiteColorEscape);
+    append(textBuf, tmpBuf, TEXT_MAX_LENGTH);
     append(textBuf, "Punishingly difficult. Maliciously alluring. Perfectly normal.\n\n", TEXT_MAX_LENGTH);
+
+    snprintf(tmpBuf, TEXT_MAX_LENGTH, "%sCasual Mode%s\n", goldColorEscape, whiteColorEscape);
+    append(textBuf, tmpBuf, TEXT_MAX_LENGTH);
+    append(textBuf, "Play a relaxed game of Brogue. "
+                    "Curse removal and magic detection are generously granted.\n\n", TEXT_MAX_LENGTH);
 
     snprintf(tmpBuf, TEXT_MAX_LENGTH, "%sEasy Mode%s\n", goldColorEscape, whiteColorEscape);
     append(textBuf, tmpBuf, TEXT_MAX_LENGTH);
@@ -448,21 +462,26 @@ static void chooseGameMode(void) {
                     "death. Summon monsters and make them friend or foe. Conjure any item out of thin air. "
                     "(Your score is not saved.)", TEXT_MAX_LENGTH);
 
-    brogueButton buttons[3];
-    initializeMainMenuButton(&(buttons[0]), "      %sW%sizard       ", 'w', 'W', NG_NOTHING);
-    initializeMainMenuButton(&(buttons[1]), "       %sE%sasy        ", 'e', 'E', NG_NOTHING);
-    initializeMainMenuButton(&(buttons[2]), "      %sN%sormal       ", 'n', 'N', NG_NOTHING);
+    brogueButton buttons[5];
+    initializeMainMenuButton(&(buttons[0]), "      %sC%sasual       ", 'c', 'C', NG_NOTHING);
+    initializeMainMenuButton(&(buttons[1]), "      %sN%sormal       ", 'n', 'N', NG_NOTHING);
+    initializeMainMenuButton(&(buttons[2]), "      %sH%sard         ", 'h', 'H', NG_NOTHING);
+    initializeMainMenuButton(&(buttons[3]), "      %sW%sizard       ", 'w', 'W', NG_NOTHING);
+    initializeMainMenuButton(&(buttons[4]), "       %sE%sasy        ", 'e', 'E', NG_NOTHING);
     const SavedDisplayBuffer rbuf = saveDisplayBuffer();
-    gameMode = printTextBox(textBuf, 10, 5, 66, &white, &black, buttons, 3);
+    gameMode = printTextBox(textBuf, 10, 5, 66, &white, &black, buttons, 5);
     restoreDisplayBuffer(&rbuf);
     if (gameMode == 0) {
-        rogue.mode = GAME_MODE_WIZARD;
+        rogue.mode = GAME_MODE_CASUAL;
     } else if (gameMode == 1) {
-        rogue.mode = GAME_MODE_EASY;
-    } else if (gameMode == 2) {
         rogue.mode = GAME_MODE_NORMAL;
+    } else if (gameMode == 2) {
+        rogue.mode = GAME_MODE_HARD;
+    } else if (gameMode == 3) {
+        rogue.mode = GAME_MODE_WIZARD;
+    } else if (gameMode == 4) {
+        rogue.mode = GAME_MODE_EASY;   
     }
-
     rogue.nextGame = NG_NOTHING;
 }
 

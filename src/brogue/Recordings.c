@@ -1165,6 +1165,10 @@ static void getDefaultFilePath(char *defaultPath, boolean gameOver) {
         strcat(defaultPath, " (wizard)");
     } else if (rogue.mode == GAME_MODE_EASY) {
         strcat(defaultPath, " (easy)");
+    } else if (rogue.mode == GAME_MODE_HARD) {
+        strcat(defaultPath, " (hard)");
+    } else if (rogue.mode == GAME_MODE_CASUAL) {
+        strcat(defaultPath, " (casual)");
     }
 }
 
