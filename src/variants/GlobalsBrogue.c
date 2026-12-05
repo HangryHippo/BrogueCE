@@ -286,6 +286,24 @@ const blueprint blueprintCatalog_Brogue[] = {
         {0,         0,          0,              {4, 6},     4,          0,          -1,         MK_GUARDIAN,    1,              0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {0, 2},     0,          0,          -1,         MK_WINGED_GUARDIAN, 1,          0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {2,3},      2,          (SCROLL | POTION), -1,  0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
+    // Ogre armory -- a few equippables, including one good one, in a crappy makeshift hideout -- gsr
+	{"Ogre armory",
+    {9, 20},           {70, 150},	1500,     12,			DP_OGRE_ARMORY,   (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR | BP_PURGE_LIQUIDS | BP_SURROUND_WITH_WALLS),	{
+//		{0,			MARBLE_FLOOR,DUNGEON,		{0,0},		0,			0,			-1,			0,				0,				0,			0,			(MF_EVERYWHERE)},
+        {0,         OGRE_DOORWAY,DUNGEON,       {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN)},
+        {0,			OGRE_FLOOR,  DUNGEON,		{0,0},		0,			0,			-1,			0,				0,				0,			0,			(MF_EVERYWHERE)},
+        {0,         OGRE_TABLE,  DUNGEON,       {1,1},	    1,			(WEAPON|ARMOR),	-1,      0,              2,              0,          0,	        (MF_REQUIRE_GOOD_RUNIC | MF_GENERATE_ITEM | MF_NOT_IN_HALLWAY)},
+        {0,         OGRE_TABLE,  DUNGEON,       {1,3},	    1,			(WEAPON|ARMOR),	-1,      0,              2,              0,          0,	        (MF_GENERATE_ITEM | MF_NOT_IN_HALLWAY)},
+        {0,         OGRE_TABLE,  DUNGEON,       {0,3},      0,          0,			-1,			0,				0,				0,			0,			(MF_NOT_IN_HALLWAY)},
+        {0,         OGRE_WALL,   DUNGEON,       {0,0},      0,          0,			-1,			0,				0,				0,			0,			(MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
+        {DF_BONES,  0,	               0,       {3,5},		3,			0,			-1,			0,				1,				0,			0,			0},
+        {DF_HAY,	0,			       0,		{1,2},  	1,			0,			-1,			0,				1,				0,			0,			(MF_NOT_IN_HALLWAY)},
+        {0,			0,	               0,    	{2,8},		1,			0,	        -1,   MK_OGRE,              2,              0,			0,	        (MF_GENERATE_HORDE)},
+        {0,			0,	               0,   	{0,1},		1,			0,	        -1, MK_OGRE_SHAMAN,         2,              0,			0,	        (MF_GENERATE_HORDE)},
+        {0,         STATUE_INERT,DUNGEON,       {6,12},     0,          0,          -1,         0,              2,              0,          0,          (MF_NOT_IN_HALLWAY)},
+        {0,			TORCH_WALL,	 DUNGEON,		{5,6},		0,			0,			 0,			0,				1,				0,			0,			(MF_BUILD_IN_WALLS)}}},
+
+
 
     // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",

@@ -680,6 +680,11 @@ enum tileType {
     MUD_WALL,
     MUD_DOORWAY,
 
+    OGRE_FLOOR,
+    OGRE_WALL,
+    OGRE_DOORWAY,
+    OGRE_TABLE,
+
     NUMBER_TILETYPES,
 };
 
@@ -1785,6 +1790,7 @@ enum dungeonProfileTypes {
 
     DP_GOBLIN_WARREN,
     DP_SENTINEL_SANCTUARY,
+    DP_OGRE_ARMORY,
 
     NUMBER_DUNGEON_PROFILES,
 };
@@ -2683,6 +2689,7 @@ enum machineTypes {
     MT_REWARD_ASTRAL_PORTAL,
     MT_REWARD_GOBLIN_WARREN,
     MT_REWARD_SENTINEL_SANCTUARY,
+    MT_REWARD_OGRE_ARMORY,
 
     // Amulet holder:
     MT_AMULET_AREA,
