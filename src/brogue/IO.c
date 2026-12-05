@@ -5088,9 +5088,18 @@ unsigned long printCarriedItemDetails(item *theItem,
         buttons[b].hotkey[0] = DROP_KEY;
         b++;
 
-        sprintf(buttons[b].text, "   %st%shrow   ", goldColorEscape, whiteColorEscape);
-        buttons[b].hotkey[0] = THROW_KEY;
-        b++;
+        if (rogue.mode == GAME_MODE_HARD) {
+            if ((theItem->category == POTION)
+                    || (theItem->kind == DART || theItem->kind == INCENDIARY_DART || theItem->kind == JAVELIN)) {
+                        sprintf(buttons[b].text, "   %st%shrow   ", goldColorEscape, whiteColorEscape);
+                        buttons[b].hotkey[0] = THROW_KEY;
+                        b++;
+            }
+        } else {
+            sprintf(buttons[b].text, "   %st%shrow   ", goldColorEscape, whiteColorEscape);
+            buttons[b].hotkey[0] = THROW_KEY;
+            b++;
+        }
 
         if (itemCanBeCalled(theItem)) {
             sprintf(buttons[b].text, "   %sc%sall    ", goldColorEscape, whiteColorEscape);

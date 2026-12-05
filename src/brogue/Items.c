@@ -6380,6 +6380,13 @@ void throwCommand(item *theItem, boolean autoThrow) {
         return;
     }
 
+    // Hard mode: projectile items and potions only
+    if ((rogue.mode == GAME_MODE_HARD) 
+        && !((theItem->category & POTION) 
+            || (theItem->kind == DART || theItem->kind == INCENDIARY_DART || theItem->kind == JAVELIN))) {
+        return;
+    }
+
     //
     // Change quantity to 1 to generate name of item ("a" and not "some, the, etc")
     //
