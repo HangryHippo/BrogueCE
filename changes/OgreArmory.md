@@ -1,0 +1,1 @@
+Added the ogre armory, modified and ported from gBrogue.

@@ -680,6 +680,10 @@ enum tileType {
     MUD_WALL,
     MUD_DOORWAY,
 
+    OGRE_FLOOR,
+    OGRE_WALL,
+    OGRE_DOORWAY,
+
     NUMBER_TILETYPES,
 };
 
@@ -1785,6 +1789,7 @@ enum dungeonProfileTypes {
 
     DP_GOBLIN_WARREN,
     DP_SENTINEL_SANCTUARY,
+    DP_OGRE_ARMORY,
 
     NUMBER_DUNGEON_PROFILES,
 };
@@ -2042,6 +2047,7 @@ enum hordeFlags {
     HORDE_MACHINE_THIEF             = Fl(16),   // monsters that can be generated in the key thief area machines
     HORDE_MACHINE_GOBLIN_WARREN     = Fl(17),   // can spawn in goblin warrens
     HORDE_SACRIFICE_TARGET          = Fl(18),   // can be the target of an assassination challenge; leader will get scary light.
+    HORDE_MACHINE_OGRE_ARMORY       = Fl(19),   // can spawn in ogre armories
 
     HORDE_MACHINE_ONLY              = (HORDE_MACHINE_BOSS | HORDE_MACHINE_WATER_MONSTER
                                        | HORDE_MACHINE_CAPTIVE | HORDE_MACHINE_STATUE
@@ -2049,7 +2055,7 @@ enum hordeFlags {
                                        | HORDE_MACHINE_KENNEL | HORDE_VAMPIRE_FODDER
                                        | HORDE_MACHINE_LEGENDARY_ALLY | HORDE_MACHINE_THIEF
                                        | HORDE_MACHINE_GOBLIN_WARREN
-                                       | HORDE_SACRIFICE_TARGET),
+                                       | HORDE_SACRIFICE_TARGET | HORDE_MACHINE_OGRE_ARMORY),
 };
 
 enum monsterBehaviorFlags {
@@ -2683,6 +2689,7 @@ enum machineTypes {
     MT_REWARD_ASTRAL_PORTAL,
     MT_REWARD_GOBLIN_WARREN,
     MT_REWARD_SENTINEL_SANCTUARY,
+    MT_REWARD_OGRE_ARMORY,
 
     // Amulet holder:
     MT_AMULET_AREA,
