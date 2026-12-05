@@ -1040,6 +1040,8 @@ const gameConstants rapidBrogueGameConst = {
     .armorDelayToAutoID = 250,
     .ringDelayToAutoID = 250,
 
+    .cursedItemDuration = 250,
+
     .fallDamageMin = 8,
     .fallDamageMax = 10,
 

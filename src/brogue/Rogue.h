@@ -196,8 +196,8 @@ typedef struct windowpos {
 
 #define CURSED_ITEM_DURATION    1000
 
-#define INPUT_RECORD_BUFFER_THRESHOLD 1000   // the threshold size before flushing the record buffer to disk
-#define INPUT_RECORD_BUFFER_MAX_SIZE  1100   // the maximum size of the record buffer
+#define INPUT_RECORD_BUFFER     1000        // the threshold size before flushing the record buffer to disk
+#define INPUT_RECORD_BUFFER_MAX_SIZE  1100  // the maximum size of the record buffer
 #define DEFAULT_PLAYBACK_DELAY  50
 
 #define HIGH_SCORES_COUNT       30
@@ -2407,6 +2407,7 @@ typedef struct gameConstants {
     const int weaponKillsToAutoID;                  // number of kills until unknown weapon is IDed
     const int armorDelayToAutoID;                   // number of turns until unknown armor is IDed
     const int ringDelayToAutoID;                    // number of turns until unknown ring is IDed
+    const int cursedItemDuration;                   // number of turns that the cursed debuff lasts
 
     const int numberAutogenerators;                 // size of autoGeneratorCatalog table
     const int numberBoltKinds;                      // size of boltKinds table

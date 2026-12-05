@@ -1036,6 +1036,8 @@ const gameConstants brogueGameConst = {
     .armorDelayToAutoID = 1000,
     .ringDelayToAutoID = 1500,
 
+    .cursedItemDuration = 1000,
+
     .fallDamageMin = 8,
     .fallDamageMax = 10,
 
