@@ -680,6 +680,9 @@ enum tileType {
     MUD_WALL,
     MUD_DOORWAY,
 
+    POWER_GLYPH_OFF,
+    POWER_GLYPH_ON,
+
     NUMBER_TILETYPES,
 };
 
@@ -1140,6 +1143,8 @@ enum tileFlags {
 #define STARVE_DAMAGE_RAMP_AMOUNT           1
 
 #define XPXP_NEEDED_FOR_TELEPATHIC_BOND     1400 // XPXP required to enable telepathic awareness with the ally
+
+#define POWER_GLYPH_BONUS                   5
 
 #define ROOM_MIN_WIDTH                      4
 #define ROOM_MAX_WIDTH                      20
@@ -1776,6 +1781,10 @@ enum dungeonFeatureTypes {
     DF_STENCH_BURN,
     DF_STENCH_SMOLDER,
 
+    // power glyph:
+    DF_POWER_GLYPH_OFF,
+    DF_POWER_GLYPH_ON,
+
     NUMBER_DUNGEON_FEATURES,
 };
 
@@ -1941,6 +1950,7 @@ enum terrainFlagCatalog {
     T_IS_DF_TRAP                    = Fl(19),       // spews gas of type specified in fireType when stepped on
     T_CAUSES_EXPLOSIVE_DAMAGE       = Fl(20),       // is an explosion; deals higher of 15-20 or 50% damage instantly, but not again for five turns
     T_SACRED                        = Fl(21),       // monsters that aren't allies of the player will avoid stepping here
+    T_POWER_GLYPH_BUFF              = Fl(22),       // a player will enjoy a temporary enchantment bonus on their items as long as they stay on this tile
 
     T_OBSTRUCTS_SCENT               = (T_OBSTRUCTS_PASSABILITY | T_OBSTRUCTS_VISION | T_AUTO_DESCENT | T_LAVA_INSTA_DEATH | T_IS_DEEP_WATER | T_SPONTANEOUSLY_IGNITES),
     T_PATHING_BLOCKER               = (T_OBSTRUCTS_PASSABILITY | T_AUTO_DESCENT | T_IS_DF_TRAP | T_LAVA_INSTA_DEATH | T_IS_DEEP_WATER | T_IS_FIRE | T_SPONTANEOUSLY_IGNITES),
@@ -2545,6 +2555,9 @@ typedef struct playerCharacter {
     short wisdomBonus;
     short reaping;
 
+    // glyph of power buff:
+    short powerGlyphBonus;
+
     // feats:
     boolean *featRecord;
 
@@ -2730,7 +2743,8 @@ enum machineTypes {
     MT_KEY_PHANTOM_TRAP_ROOM,
     MT_KEY_WORM_TUNNEL_ROOM,
     MT_KEY_TURRET_TRAP_ROOM,
-    MT_KEY_BOSS_ROOM,
+//    MT_KEY_BOSS_ROOM,
+    MT_KEY_GLYPH_BOSS_ROOM,
 
     // Thematic machines:
     MT_BLOODFLOWER_AREA,
