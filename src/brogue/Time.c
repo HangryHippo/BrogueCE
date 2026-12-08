@@ -129,6 +129,15 @@ void applyInstantTileEffectsToCreature(creature *monst) {
         discover(*x, *y);
     }
 
+    // The player gets any glyph of power bonus before other tile effects are processed.
+    // Think of this tile as a "high ground" advantage, one that only the player enjoys.
+    if ((monst == &player) && cellHasTerrainFlag((pos){ *x, *y }, T_POWER_GLYPH_BUFF)) {
+        rogue.powerGlyphBonus = POWER_GLYPH_BONUS;
+    } else if ((monst == &player) && !cellHasTerrainFlag((pos){ *x, *y}, T_POWER_GLYPH_BUFF)) {
+        rogue.powerGlyphBonus = 0;
+    }
+    recalculateEquipmentBonuses();
+
     // Submerged monsters in terrain that doesn't permit submersion should immediately surface.
     if ((monst->bookkeepingFlags & MB_SUBMERGED) && !cellHasTMFlag((pos){ *x, *y }, TM_ALLOWS_SUBMERGING)) {
         monst->bookkeepingFlags &= ~MB_SUBMERGED;
@@ -1846,7 +1855,7 @@ static void processIncrementalAutoID(void) {
 
 short staffChargeDuration(const item *theItem) {
     // staffs of blinking and obstruction recharge half as fast so they're less powerful
-    return (theItem->kind == STAFF_BLINKING || theItem->kind == STAFF_OBSTRUCTION ? 10000 : 5000) / theItem->enchant1;
+    return (theItem->kind == STAFF_BLINKING || theItem->kind == STAFF_OBSTRUCTION ? 10000 : 5000) / (theItem->enchant1 + rogue.powerGlyphBonus);
 }
 
 // Multiplier can be negative, in which case staffs and charms will be drained instead of recharged.
@@ -1866,7 +1875,7 @@ void rechargeItemsIncrementally(short multiplier) {
 
     for (theItem = packItems->nextItem; theItem != NULL; theItem = theItem->nextItem) {
         if (theItem->category & STAFF) {
-            if (theItem->charges < theItem->enchant1 && rechargeIncrement > 0
+            if ((theItem->charges < (theItem->enchant1)) && rechargeIncrement > 0
                 || theItem->charges > 0 && rechargeIncrement < 0) {
 
                 theItem->enchant2 -= rechargeIncrement;
@@ -1874,7 +1883,7 @@ void rechargeItemsIncrementally(short multiplier) {
             staffRechargeDuration = staffChargeDuration(theItem);
             while (theItem->enchant2 <= 0) {
                 // if it's time to add a staff charge
-                if (theItem->charges < theItem->enchant1) {
+                if (theItem->charges < (theItem->enchant1)) {
                     theItem->charges++;
                 }
                 theItem->enchant2 += randClumpedRange(max(staffRechargeDuration / 3, 1), staffRechargeDuration * 5 / 3, 3);
@@ -1887,7 +1896,7 @@ void rechargeItemsIncrementally(short multiplier) {
                 theItem->enchant2 -= staffRechargeDuration;
             }
         } else if ((theItem->category & CHARM) && (theItem->charges > 0)) {
-            theItem->charges = clamp(theItem->charges - multiplier, 0, charmRechargeDelay(theItem->kind, theItem->enchant1));
+            theItem->charges = clamp(theItem->charges - multiplier, 0, charmRechargeDelay(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus));
             if (theItem->charges == 0) {
                 itemName(theItem, theItemName, false, false, NULL);
                 sprintf(buf, "your %s has recharged.", theItemName);

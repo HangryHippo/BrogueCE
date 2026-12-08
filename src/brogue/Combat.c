@@ -71,6 +71,7 @@ fixpt netEnchant(const item *theItem) {
     if (theItem->category & (WEAPON | ARMOR)) {
         retval += strengthModifier(theItem);
     }
+    retval += rogue.powerGlyphBonus * FP_FACTOR;
     // Clamp all net enchantment values to [-20, 50].
     return clamp(retval, -20 * FP_FACTOR, 50 * FP_FACTOR);
 }

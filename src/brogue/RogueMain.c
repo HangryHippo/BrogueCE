@@ -421,6 +421,8 @@ void initializeRogue(uint64_t seed) {
     = rogue.stealthBonus = rogue.transference = rogue.wisdomBonus = rogue.reaping = 0;
     rogue.lightMultiplier = 1;
 
+    rogue.powerGlyphBonus = 0;
+
     theItem = generateItem(FOOD, RATION);
     theItem = addItemToPack(theItem);
 

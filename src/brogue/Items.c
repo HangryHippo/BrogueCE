@@ -1486,7 +1486,11 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
             sprintf(root, "%s%s", weaponTable[theItem->kind].name, pluralization);
             if (includeDetails) {
                 if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
-                    sprintf(buf, "%s%i %s", (theItem->enchant1 < 0 ? "" : "+"), theItem->enchant1, root);
+                    sprintf(buf, "%s%i%s %s", 
+                        (theItem->enchant1 < 0 ? "" : "+"), 
+                        theItem->enchant1,
+                        (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""),
+                        root);
                     strcpy(root, buf);
                 }
 
@@ -1519,9 +1523,10 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
                     }
 
                 if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
-                    sprintf(buf, "%s%i %s%s [%i]<%i>",
+                    sprintf(buf, "%s%i%s %s%s [%i]<%i>",
                             (theItem->enchant1 < 0 ? "" : "+"),
                             theItem->enchant1,
+                            (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""),
                             root,
                             grayEscapeSequence,
                             theItem->armor/10 + theItem->enchant1,
@@ -1632,10 +1637,14 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
             }
             if (includeDetails) {
                 if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
-                    sprintf(buf, "%s%s [%i/%i]", root, grayEscapeSequence, theItem->charges, theItem->enchant1);
+                    sprintf(buf, "%s%s%s [%i/%i]", root, 
+                        (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""),
+                        grayEscapeSequence, theItem->charges, theItem->enchant1);
                     strcpy(root, buf);
                 } else if (theItem->flags & ITEM_MAX_CHARGES_KNOWN) {
-                    sprintf(buf, "%s%s [?/%i]", root, grayEscapeSequence, theItem->enchant1);
+                    sprintf(buf, "%s%s%s [?/%i]", root,
+                        (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""),
+                        grayEscapeSequence, theItem->enchant1);
                     strcpy(root, buf);
                 }
             }
@@ -1657,7 +1666,11 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
                         pluralization);
             }
             if (includeDetails && ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience)) {
-                sprintf(buf, "%s%i %s", (theItem->enchant1 < 0 ? "" : "+"), theItem->enchant1, root);
+                sprintf(buf, "%s%i%s %s", 
+                    (theItem->enchant1 < 0 ? "" : "+"), 
+                    theItem->enchant1,
+                    (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""),
+                    root);
                 strcpy(root, buf);
             }
             break;
@@ -1665,7 +1678,11 @@ void itemName(const item *theItem, char *root, boolean includeDetails, boolean i
             sprintf(root, "%s charm%s", charmTable[theItem->kind].name, pluralization);
 
             if (includeDetails) {
-                sprintf(buf, "%s%i %s", (theItem->enchant1 < 0 ? "" : "+"), theItem->enchant1, root);
+                sprintf(buf, "%s%i%s %s", 
+                    (theItem->enchant1 < 0 ? "" : "+"), 
+                    theItem->enchant1,
+                    (rogue.powerGlyphBonus == POWER_GLYPH_BONUS ? " (+5)" : ""), 
+                    root);
                 strcpy(root, buf);
 
                 if (theItem->charges) {
@@ -1860,9 +1877,9 @@ static short effectiveRingEnchant(const item *theItem) {
         return 0;
     }
     if (theItem->flags & ITEM_IDENTIFIED) {
-        return theItem->enchant1;
+        return theItem->enchant1 + rogue.powerGlyphBonus;
     } else {
-        return min(theItem->enchant1, theItem->timesEnchanted + 1);
+        return min(theItem->enchant1, theItem->timesEnchanted + 1) + rogue.powerGlyphBonus;
     }
 }
 
@@ -1899,6 +1916,7 @@ void itemDetails(char *buf, const item *theItem) {
     char buf2[1000], buf3[1000], theName[500], goodColorEscape[20], badColorEscape[20], whiteColorEscape[20];
     boolean singular, carried;
     fixpt enchant;
+    int rawEnchant;
     fixpt currentDamage, newDamage;
     short nextLevelState = 0, new, current, accuracyChange, damageChange;
     unsigned long turnsSinceLatestUse;
@@ -1937,6 +1955,7 @@ void itemDetails(char *buf, const item *theItem) {
     strcat(buf, "\n\n");
 
     enchant = netEnchant(theItem);
+    rawEnchant = theItem->enchant1 + rogue.powerGlyphBonus;
 
     itemName(theItem, theName, false, false, NULL);
 
@@ -2033,20 +2052,20 @@ void itemDetails(char *buf, const item *theItem) {
         case ARMOR:
             // enchanted? strength modifier?
             if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
-                if (theItem->enchant1) {
-                    if (theItem->enchant1 > 0) {
+                if (rawEnchant) {
+                    if (rawEnchant > 0) {
                         sprintf(buf2, "\n\nThe %s bear%s an intrinsic enchantment of %s+%i%s",
                                 theName,
                                 (singular ? "s" : ""),
                                 goodColorEscape,
-                                theItem->enchant1,
+                                rawEnchant,
                                 whiteColorEscape);
                     } else {
                         sprintf(buf2, "\n\nThe %s bear%s an intrinsic penalty of %s%i%s",
                                 theName,
                                 (singular ? "s" : ""),
                                 badColorEscape,
-                                theItem->enchant1,
+                                rawEnchant,
                                 whiteColorEscape);
                     }
                 } else {
@@ -2057,9 +2076,9 @@ void itemDetails(char *buf, const item *theItem) {
                 strcat(buf, buf2);
                 if (strengthModifier(theItem)) {
                     sprintf(buf2, ", %s %s %s %s%s%+.2f%s because of your %s strength. ",
-                            (theItem->enchant1 ? "and" : "but"),
+                            (rawEnchant ? "and" : "but"),
                             (singular ? "carries" : "carry"),
-                            (theItem->enchant1 && (theItem->enchant1 > 0) == (strengthModifier(theItem) > 0) ? "an additional" : "a"),
+                            (rawEnchant && (rawEnchant > 0) == (strengthModifier(theItem) > 0) ? "an additional" : "a"),
                             (strengthModifier(theItem) > 0 ? "bonus of " : "penalty of "),
                             (strengthModifier(theItem) > 0 ? goodColorEscape : badColorEscape),
                             strengthModifier(theItem) / (double) FP_FACTOR,
@@ -2070,7 +2089,7 @@ void itemDetails(char *buf, const item *theItem) {
                     strcat(buf, ". ");
                 }
             } else {
-                if ((theItem->enchant1 > 0) && (theItem->flags & ITEM_MAGIC_DETECTED)) {
+                if ((rawEnchant > 0) && (theItem->flags & ITEM_MAGIC_DETECTED)) {
                     sprintf(buf2, "\n\nYou can feel an %saura of benevolent magic%s radiating from the %s. ",
                             goodColorEscape,
                             whiteColorEscape,
@@ -2080,7 +2099,7 @@ void itemDetails(char *buf, const item *theItem) {
                 if (strengthModifier(theItem)) {
                     sprintf(buf2, "\n\nThe %s %s%s a %s%s%+.2f%s because of your %s strength. ",
                             theName,
-                            ((theItem->enchant1 > 0) && (theItem->flags & ITEM_MAGIC_DETECTED) ? "also " : ""),
+                            ((rawEnchant > 0) && (theItem->flags & ITEM_MAGIC_DETECTED) ? "also " : ""),
                             (singular ? "carries" : "carry"),
                             (strengthModifier(theItem) > 0 ? "bonus of " : "penalty of "),
                             (strengthModifier(theItem) > 0 ? goodColorEscape : badColorEscape),
@@ -2091,7 +2110,7 @@ void itemDetails(char *buf, const item *theItem) {
                 }
                 // Is neither of the above two conditionals true? Add a space to compensate for the lack of a trailing space
                 // in the item's description from the itemTable and the lack of a leading space in the next piece of text.
-                if (!((theItem->enchant1 > 0 && (theItem->flags & ITEM_MAGIC_DETECTED)) || strengthModifier(theItem))) {
+                if (!((rawEnchant > 0 && (theItem->flags & ITEM_MAGIC_DETECTED)) || strengthModifier(theItem))) {
                     strcat(buf, " ");
                 }
 
@@ -2533,8 +2552,8 @@ void itemDetails(char *buf, const item *theItem) {
                         break;
                     case STAFF_TUNNELING:
                         sprintf(buf2, "The bolt from this staff will dissolve %i layers of obstruction. (If the staff is enchanted, this will increase to %i layers.)",
-                                theItem->enchant1,
-                                theItem->enchant1 + enchantMagnitude());
+                                rawEnchant,
+                                rawEnchant + enchantMagnitude());
                         break;
                     case STAFF_BLINKING:
                         sprintf(buf2, "This staff enables you to teleport up to %i spaces. (If the staff is enchanted, this will increase to %i spaces.)",
@@ -2549,8 +2568,8 @@ void itemDetails(char *buf, const item *theItem) {
                     case STAFF_HEALING:
                         if (enchant / FP_FACTOR < 10) {
                             sprintf(buf2, "This staff will heal its target by %i%% of its maximum health. (If the staff is enchanted, this will increase to %i%%.)",
-                                    theItem->enchant1 * 10,
-                                    (theItem->enchant1 + enchantMagnitude()) * 10);
+                                    rawEnchant * 10,
+                                    (rawEnchant + enchantMagnitude()) * 10);
                         } else {
                             strcpy(buf2, "This staff will completely heal its target.");
                         }
@@ -2630,14 +2649,14 @@ void itemDetails(char *buf, const item *theItem) {
                 if (theItem->enchant1) {
                     switch (theItem->kind) {
                         case RING_CLAIRVOYANCE:
-                            if (theItem->enchant1 > 0) {
+                            if (rawEnchant > 0) {
                                 sprintf(buf2, "\n\nThis ring provides magical sight with a radius of %i. (If the ring is enchanted, this will increase to %i.)",
-                                        theItem->enchant1 + 1,
-                                        theItem->enchant1 + 1 + enchantMagnitude());
+                                        rawEnchant + 1,
+                                        rawEnchant + 1 + enchantMagnitude());
                             } else {
                                 sprintf(buf2, "\n\nThis ring magically blinds you to a radius of %i. (If the ring is enchanted, this will decrease to %i.)",
-                                        (theItem->enchant1 * -1) + 1,
-                                        (theItem->enchant1 * -1) + 1 - enchantMagnitude());
+                                        (rawEnchant * -1) + 1,
+                                        (rawEnchant * -1) + 1 - enchantMagnitude());
                             }
                             strcat(buf, buf2);
                             break;
@@ -2650,10 +2669,10 @@ void itemDetails(char *buf, const item *theItem) {
                             break;
                         case RING_TRANSFERENCE:
                             sprintf(buf2, "\n\nDealing direct damage to a creature (whether in melee or otherwise) will %s you by %i%% of the damage dealt. (If the ring is enchanted, this will %s to %i%%.)",
-                                    (theItem->enchant1 >= 0 ? "heal" : "harm"),
-                                    abs(theItem->enchant1) * 5,
-                                    (theItem->enchant1 >= 0 ? "increase" : "decrease"),
-                                    abs(theItem->enchant1 + enchantMagnitude()) * 5);
+                                    (rawEnchant>= 0 ? "heal" : "harm"),
+                                    abs(rawEnchant) * 5,
+                                    (rawEnchant >= 0 ? "increase" : "decrease"),
+                                    abs(rawEnchant + enchantMagnitude()) * 5);
                             strcat(buf, buf2);
                             break;
                         case RING_WISDOM:
@@ -2664,10 +2683,10 @@ void itemDetails(char *buf, const item *theItem) {
                             break;
                         case RING_REAPING:
                             sprintf(buf2, "\n\nEach blow that you land with a weapon will %s your staffs and charms by 0-%i turns per point of damage dealt. (If the ring is enchanted, this will %s to 0-%i turns per point of damage.)",
-                                    (theItem->enchant1 >= 0 ? "recharge" : "drain"),
-                                    abs(theItem->enchant1),
-                                    (theItem->enchant1 >= 0 ? "increase" : "decrease"),
-                                    abs(theItem->enchant1 + enchantMagnitude()));
+                                    (rawEnchant >= 0 ? "recharge" : "drain"),
+                                    abs(rawEnchant),
+                                    (rawEnchant >= 0 ? "increase" : "decrease"),
+                                    abs(rawEnchant + enchantMagnitude()));
                             strcat(buf, buf2);
                             break;
                         default:
@@ -2709,83 +2728,83 @@ void itemDetails(char *buf, const item *theItem) {
                 case CHARM_HEALTH:
                     sprintf(buf2, "\n\nWhen used, the charm will heal %i%% of your health and recharge in %i turns. (If the charm is enchanted, it will heal %i%% of your health and recharge in %i turns.)",
                             charmHealing(enchant),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
                             charmHealing(enchant + enchantMagnitude() * FP_FACTOR),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_PROTECTION:
                     sprintf(buf2, "\n\nWhen used, the charm will shield you for up to 20 turns for up to %i%% of your total health and recharge in %i turns. (If the charm is enchanted, it will shield up to %i%% of your total health and recharge in %i turns.)",
                             100 * charmProtection(enchant) / 10 / player.info.maxHP,
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
                             100 * charmProtection(enchant + enchantMagnitude() * FP_FACTOR) / 10 / player.info.maxHP,
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_HASTE:
                     sprintf(buf2, "\n\nWhen used, the charm will haste you for %i turns and recharge in %i turns. (If the charm is enchanted, the haste will last %i turns and it will recharge in %i turns.)",
-                            charmEffectDuration(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmEffectDuration(theItem->kind, theItem->enchant1 + enchantMagnitude()),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmEffectDuration(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmEffectDuration(theItem->kind, rawEnchant + enchantMagnitude()),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_FIRE_IMMUNITY:
                     sprintf(buf2, "\n\nWhen used, the charm will grant you immunity to fire for %i turns and recharge in %i turns. (If the charm is enchanted, the immunity will last %i turns and it will recharge in %i turns.)",
-                            charmEffectDuration(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmEffectDuration(theItem->kind, theItem->enchant1 + enchantMagnitude()),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmEffectDuration(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmEffectDuration(theItem->kind, rawEnchant + enchantMagnitude()),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_INVISIBILITY:
                     sprintf(buf2, "\n\nWhen used, the charm will turn you invisible for %i turns and recharge in %i turns. While invisible, monsters more than two spaces away cannot track you. (If the charm is enchanted, the invisibility will last %i turns and it will recharge in %i turns.)",
-                            charmEffectDuration(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmEffectDuration(theItem->kind, theItem->enchant1 + enchantMagnitude()),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmEffectDuration(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmEffectDuration(theItem->kind, rawEnchant + enchantMagnitude()),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_TELEPATHY:
                     sprintf(buf2, "\n\nWhen used, the charm will grant you telepathy for %i turns and recharge in %i turns. (If the charm is enchanted, the telepathy will last %i turns and it will recharge in %i turns.)",
-                            charmEffectDuration(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmEffectDuration(theItem->kind, theItem->enchant1 + enchantMagnitude()),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmEffectDuration(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmEffectDuration(theItem->kind, rawEnchant + enchantMagnitude()),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_LEVITATION:
                     sprintf(buf2, "\n\nWhen used, the charm will lift you off the ground for %i turns and recharge in %i turns. (If the charm is enchanted, the levitation will last %i turns and it will recharge in %i turns.)",
-                            charmEffectDuration(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmEffectDuration(theItem->kind, theItem->enchant1 + enchantMagnitude()),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmEffectDuration(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmEffectDuration(theItem->kind, rawEnchant + enchantMagnitude()),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_SHATTERING:
                     sprintf(buf2, "\n\nWhen used, the charm will dissolve the nearby walls up to %i spaces away, and recharge in %i turns. (If the charm is enchanted, it will reach up to %i spaces and recharge in %i turns.)",
                             charmShattering(enchant),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
                             charmShattering(enchant + enchantMagnitude() * FP_FACTOR),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_GUARDIAN:
                     sprintf(buf2, "\n\nWhen used, a guardian will materialize for %i turns, and the charm will recharge in %i turns. (If the charm is enchanted, the guardian will last for %i turns and the charm will recharge in %i turns.)",
                             charmGuardianLifespan(enchant),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
                             charmGuardianLifespan(enchant + enchantMagnitude() * FP_FACTOR),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_TELEPORTATION:
                     sprintf(buf2, "\n\nWhen used, the charm will teleport you elsewhere in the dungeon and recharge in %i turns. (If the charm is enchanted, it will recharge in %i turns.)",
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_RECHARGING:
                     sprintf(buf2, "\n\nWhen used, the charm will recharge your staffs (though not your wands or charms), after which it will recharge in %i turns. (If the charm is enchanted, it will recharge in %i turns.)",
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant),
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 case CHARM_NEGATION:
                     // +1 to match the radius used by negationBlast() in useCharm().
                     sprintf(buf2, "\n\nWhen used, the charm will emit a wave of anti-magic up to %i spaces away, negating all magical effects on you and on creatures and dropped items in your field of view. It will recharge in %i turns. (If the charm is enchanted, it will reach up to %i spaces and recharge in %i turns.)",
                             charmNegationRadius(enchant) + 1,
-                            charmRechargeDelay(theItem->kind, theItem->enchant1),
+                            charmRechargeDelay(theItem->kind, rawEnchant),
                             charmNegationRadius(enchant + enchantMagnitude() * FP_FACTOR) + 1,
-                            charmRechargeDelay(theItem->kind, theItem->enchant1 + enchantMagnitude()));
+                            charmRechargeDelay(theItem->kind, rawEnchant + enchantMagnitude()));
                     break;
                 default:
                     break;
@@ -6782,24 +6801,24 @@ static boolean useCharm(item *theItem) {
             message("A shimmering shield coalesces around you.", 0);
             break;
         case CHARM_HASTE:
-            haste(&player, charmEffectDuration(theItem->kind, theItem->enchant1));
+            haste(&player, charmEffectDuration(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus));
             break;
         case CHARM_FIRE_IMMUNITY:
-            player.status[STATUS_IMMUNE_TO_FIRE] = player.maxStatus[STATUS_IMMUNE_TO_FIRE] = charmEffectDuration(theItem->kind, theItem->enchant1);
+            player.status[STATUS_IMMUNE_TO_FIRE] = player.maxStatus[STATUS_IMMUNE_TO_FIRE] = charmEffectDuration(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus);
             if (player.status[STATUS_BURNING]) {
                 extinguishFireOnCreature(&player);
             }
             message("you no longer fear fire.", 0);
             break;
         case CHARM_INVISIBILITY:
-            imbueInvisibility(&player, charmEffectDuration(theItem->kind, theItem->enchant1));
+            imbueInvisibility(&player, charmEffectDuration(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus));
             message("You shiver as a chill runs up your spine.", 0);
             break;
         case CHARM_TELEPATHY:
-            makePlayerTelepathic(charmEffectDuration(theItem->kind, theItem->enchant1));
+            makePlayerTelepathic(charmEffectDuration(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus));
             break;
         case CHARM_LEVITATION:
-            player.status[STATUS_LEVITATING] = player.maxStatus[STATUS_LEVITATING] = charmEffectDuration(theItem->kind, theItem->enchant1);
+            player.status[STATUS_LEVITATING] = player.maxStatus[STATUS_LEVITATING] = charmEffectDuration(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus);
             player.bookkeepingFlags &= ~MB_SEIZED; // break free of holding monsters
             message("you float into the air!", 0);
             break;
@@ -6824,7 +6843,7 @@ static boolean useCharm(item *theItem) {
             break;
     }
 
-    theItem->charges = charmRechargeDelay(theItem->kind, theItem->enchant1);
+    theItem->charges = charmRechargeDelay(theItem->kind, theItem->enchant1 + rogue.powerGlyphBonus);
     recordApplyItemCommand(theItem);
     return true;
 }
