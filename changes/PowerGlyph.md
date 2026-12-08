@@ -1,0 +1,1 @@
+Added the glyph of power. You will enjoy a +5 enchantment bonus on your items while you remain on the glyph.

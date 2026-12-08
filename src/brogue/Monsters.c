@@ -136,6 +136,7 @@ void initializeMonster(creature *monst, boolean itemPossible) {
     monst->xpxp = 0;
     monst->machineHome = 0;
     monst->newPowerCount = monst->totalPowerCount = 0;
+    monst->powerGlyphBonus = 0;
     monst->targetCorpseLoc = INVALID_POS;
     monst->lastSeenPlayerAt = INVALID_POS;
     monst->targetWaypointIndex = -1;

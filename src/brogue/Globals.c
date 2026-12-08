@@ -571,6 +571,12 @@ const floorTileType tileCatalog[NUMBER_TILETYPES] = {
  /*MUD_FLOOR*/                  {G_FLOOR,   &mudBackColor,          &refuseBackColor,   85, 0,  DF_STENCH_SMOLDER,0,0,                      0,  NO_LIGHT,       (T_IS_FLAMMABLE), (TM_VANISHES_UPON_PROMOTION),                                                     "the mud floor",        "Rotting animal matter has been ground into the mud floor; the stench is awful."},
  /*MUD_WALL*/                   {G_WALL,    &mudWallForeColor,      &mudWallBackColor,  0,  0,  DF_PLAIN_FIRE,0,0,                          0,  NO_LIGHT,       (T_OBSTRUCTS_EVERYTHING), (TM_STAND_IN_TILE),                                                       "a mud-covered wall",   "A malodorous layer of clay and fecal matter coats the wall."},
  /*MUD_DOORWAY*/                {G_DOORWAY, &mudWallForeColor,      &refuseBackColor,   25, 50, DF_EMBERS,0,0,                              0,  NO_LIGHT,       (T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS | T_IS_FLAMMABLE), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT), "hanging animal skins", "you push through the animal skins that hang across the threshold."},
+
+ // power glyph test area
+
+ /*POWER_GLYPH_OFF*/            {G_MAGIC_GLYPH,   &gray,              0,                  7, 0, 0,0,DF_POWER_GLYPH_ON,                        0,  NO_LIGHT,                 (0), (TM_IS_WIRED | TM_VISUALLY_DISTINCT), "an inactive glyph of power", "Activate the glyph and stand on it for a power boost."},
+ /*POWER_GLYPH_ON*/             {G_MAGIC_GLYPH,   &yellow,            0,                  7, 0, 0,0,0,                                        0,  BURNING_CREATURE_LIGHT,   (T_POWER_GLYPH_BUFF), (TM_VISUALLY_DISTINCT), "an active glyph of power", "You feel a surge of power as you step on the glyph."}
+
 };
 
 unsigned long terrainFlags(pos p) {
@@ -910,6 +916,11 @@ dungeonFeature dungeonFeatureCatalog[NUMBER_DUNGEON_FEATURES] = {
     // goblin warren:
     {STENCH_SMOKE_GAS,          GAS,        50,     0,      0, "", 0, 0, 0, 0, DF_PLAIN_FIRE},
     {STENCH_SMOKE_GAS,          GAS,        50,     0,      0, "", 0, 0, 0, 0, DF_EMBERS},
+
+     // power glyph:
+    {POWER_GLYPH_OFF,           DUNGEON,    0,      0, 0},
+    {POWER_GLYPH_ON,            DUNGEON,    0,      0, 0, "the glyph of power has been activated."},
+
 };
 
 const dungeonProfile dungeonProfileCatalog[NUMBER_DUNGEON_PROFILES] = {
