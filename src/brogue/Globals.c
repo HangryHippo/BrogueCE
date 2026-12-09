@@ -1610,6 +1610,7 @@ const char armorRunicNames[NUMBER_ARMOR_ENCHANT_KINDS][30] = {
     "burden",
     "vulnerability",
     "immolation",
+    "acrophobia",
 };
 
 itemTable staffTable[NUMBER_STAFF_KINDS] = {

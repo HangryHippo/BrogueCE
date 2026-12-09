@@ -2443,6 +2443,9 @@ void itemDetails(char *buf, const item *theItem) {
                             case A_IMMOLATION:
                                 strcpy(buf2, "10% of the time it absorbs a blow, it will explode in flames. ");
                                 break;
+                            case A_ACROPHOBIA:
+                                strcpy(buf2, "While it is worn, a dreadful vertigo grips you whenever you stand at a chasm's edge, leaving you confused. ");
+                                break;
                             default:
                                 break;
                         }

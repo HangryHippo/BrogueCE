@@ -2041,6 +2041,25 @@ static void decrementPlayerStatus(void) {
         }
     }
 
+    // Ported from BrogueSE
+    if (rogue.armor && (rogue.armor->flags & ITEM_RUNIC) && rogue.armor->enchant2 == A_ACROPHOBIA) {
+        const short chasmDirs[8][2] = {{-1,-1},{0,-1},{1,-1},{-1,0},{1,0},{-1,1},{0,1},{1,1}};
+        boolean nearChasm = false;
+        for (short d = 0; d < 8 && !nearChasm; d++) {
+            short cx = player.loc.x + chasmDirs[d][0], cy = player.loc.y + chasmDirs[d][1];
+            if (coordinatesAreInMap(cx, cy) && cellHasTerrainFlag((pos){ cx, cy }, T_AUTO_DESCENT)) {
+                nearChasm = true;
+            }
+        }
+        if (nearChasm) {
+            if (!(rogue.armor->flags & ITEM_RUNIC_IDENTIFIED)) {
+                autoIdentify(rogue.armor);
+            }
+            player.status[STATUS_CONFUSED] = max(player.status[STATUS_CONFUSED], 5);
+            player.maxStatus[STATUS_CONFUSED] = max(player.maxStatus[STATUS_CONFUSED], player.status[STATUS_CONFUSED]);
+        }
+    }
+
     if (player.status[STATUS_HALLUCINATING] > 0 && !--player.status[STATUS_HALLUCINATING]) {
         displayLevel();
         message("your hallucinations fade.", 0);
