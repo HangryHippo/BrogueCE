@@ -620,7 +620,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
 // .incrementFrequency must be != 0 for frequency biasing
 // .levelScaling != 0 for thresholding
 const meteredItemGenerationTable meteredItemsGenerationTable_SpeedBrogue[] = {
-    { .category = SCROLL, .kind = SCROLL_ENCHANTING, .initialFrequency = 60, .incrementFrequency = 30, .decrementFrequency = 50, .genMultiplier = 4, .genIncrement = 0, .levelScaling = 4 },
+    { .category = SCROLL, .kind = SCROLL_ENCHANTING, .initialFrequency = 60, .incrementFrequency = 30, .decrementFrequency = 50, .genMultiplier = 13, .genIncrement = 0, .levelScaling = 15 },
     { .category = SCROLL, .kind = SCROLL_IDENTIFY },
     { .category = SCROLL, .kind = SCROLL_TELEPORT },
     { .category = SCROLL, .kind = SCROLL_REMOVE_CURSE },
@@ -634,11 +634,11 @@ const meteredItemGenerationTable meteredItemsGenerationTable_SpeedBrogue[] = {
     { .category = SCROLL, .kind = SCROLL_DISCORD },
     { .category = SCROLL, .kind = SCROLL_AGGRAVATE_MONSTER },
     { .category = SCROLL, .kind = SCROLL_SUMMON_MONSTER },
-    { .category = POTION, .kind = POTION_LIFE, .initialFrequency = 0, .incrementFrequency = 34, .decrementFrequency = 150, .genMultiplier = 4, .genIncrement = 3, .levelScaling = 4 },
-    { .category = POTION, .kind = POTION_STRENGTH, .initialFrequency = 40, .incrementFrequency = 17, .decrementFrequency = 50, .genMultiplier = 4, .genIncrement = 3, .levelScaling = 4 },
+    { .category = POTION, .kind = POTION_LIFE, .initialFrequency = 0, .incrementFrequency = 34, .decrementFrequency = 150, .genMultiplier = 13, .genIncrement = 3, .levelScaling = 7 },
+    { .category = POTION, .kind = POTION_STRENGTH, .initialFrequency = 40, .incrementFrequency = 17, .decrementFrequency = 50, .genMultiplier = 13, .genIncrement = 3, .levelScaling = 8 },
     { .category = POTION, .kind = POTION_TELEPATHY },
     { .category = POTION, .kind = POTION_LEVITATION },
-    { .category = POTION, .kind = POTION_DETECT_MAGIC, .levelGuarantee = 2, .itemNumberGuarantee = 1 },
+    { .category = POTION, .kind = POTION_DETECT_MAGIC },
     { .category = POTION, .kind = POTION_HASTE_SELF },
     { .category = POTION, .kind = POTION_FIRE_IMMUNITY },
     { .category = POTION, .kind = POTION_INVISIBILITY },
