@@ -556,11 +556,11 @@ void empowerMonster(creature *monst, boolean isSpectralAlly) {
     monst->info.accuracy += 10;
     monst->info.damage.lowerBound += max(1, monst->info.damage.lowerBound / 10);
     monst->info.damage.upperBound += max(1, monst->info.damage.upperBound / 10);
+    heal(monst, 100, true);
     
     if (isSpectralAlly == false) {
         monst->newPowerCount++;
         monst->totalPowerCount++;
-        heal(monst, 100, true);
 
         if (canSeeMonster(monst)) {
             monsterName(theMonsterName, monst, true);
