@@ -549,21 +549,24 @@ short pickHordeType(short depth, enum monsterTypes summonerType, unsigned long f
     return 0; // should never happen
 }
 
-void empowerMonster(creature *monst) {
+void empowerMonster(creature *monst, boolean isSpectralAlly) {
     char theMonsterName[100], buf[200];
     monst->info.maxHP += 12;
     monst->info.defense += 10;
     monst->info.accuracy += 10;
     monst->info.damage.lowerBound += max(1, monst->info.damage.lowerBound / 10);
     monst->info.damage.upperBound += max(1, monst->info.damage.upperBound / 10);
-    monst->newPowerCount++;
-    monst->totalPowerCount++;
-    heal(monst, 100, true);
+    
+    if (isSpectralAlly == false) {
+        monst->newPowerCount++;
+        monst->totalPowerCount++;
+        heal(monst, 100, true);
 
-    if (canSeeMonster(monst)) {
-        monsterName(theMonsterName, monst, true);
-        sprintf(buf, "%s looks stronger", theMonsterName);
-        combatMessage(buf, &advancementMessageColor);
+        if (canSeeMonster(monst)) {
+            monsterName(theMonsterName, monst, true);
+            sprintf(buf, "%s looks stronger", theMonsterName);
+            combatMessage(buf, &advancementMessageColor);
+        }
     }
 }
 

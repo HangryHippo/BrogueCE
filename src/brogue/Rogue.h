@@ -3209,7 +3209,7 @@ extern "C" {
     void resolvePronounEscapes(char *text, const creature *monst);
     short pickHordeType(short depth, enum monsterTypes summonerType, unsigned long forbiddenFlags, unsigned long requiredFlags);
     creature *cloneMonster(creature *monst, boolean announce, boolean placeClone);
-    void empowerMonster(creature *monst);
+    void empowerMonster(creature *monst, boolean isSpectralAlly);
     unsigned long forbiddenFlagsForMonster(const creatureType *monsterType);
     unsigned long avoidedFlagsForMonster(const creatureType *monsterType);
     boolean monsterCanSubmergeNow(const creature *monst);

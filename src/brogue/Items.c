@@ -4597,7 +4597,7 @@ static boolean updateBolt(bolt *theBolt, creature *caster, short x, short y,
                 if (monst != &player
                     && !(monst->info.flags & (MONST_INANIMATE | MONST_INVULNERABLE))) {
 
-                    empowerMonster(monst);
+                    empowerMonster(monst, false);
                     createFlare(monst->loc.x, monst->loc.y, EMPOWERMENT_LIGHT);
                     if (canSeeMonster(monst) && autoID) {
                         *autoID = true;
@@ -4828,6 +4828,10 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
             pmapAt(monst->loc)->flags |= HAS_MONSTER;
             //refreshDungeonCell(monst->loc);
             fadeInMonster(monst);
+
+            for (i = 0; i < theBolt->magnitude; i++) {
+                empowerMonster(monst, true);
+            }
 
             updateVision(true);
             //refreshSideBar(-1, -1, false);
