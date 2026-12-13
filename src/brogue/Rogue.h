@@ -3500,6 +3500,7 @@ extern "C" {
     short staffBlinkDistance(fixpt enchant);
     short staffHasteDuration(fixpt enchant);
     short staffBladeCount(fixpt enchant);
+    short staffSpectralAllyDuration(fixpt enchant);
     short staffDiscordDuration(fixpt enchant);
     int staffProtection(fixpt enchant);
     short staffEntrancementDuration(fixpt enchant);
