@@ -54,6 +54,7 @@ short staffHasteDuration(fixpt enchant)        {return ((int) (2 + enchant * 4 /
 short staffBladeCount(fixpt enchant)           {return ((int) (enchant * 3 / 2 / FP_FACTOR));}
 short staffDecoyCount(fixpt enchant)           {return ((int) (enchant / 2 / FP_FACTOR));}
 short staffDistractionDuration(fixpt enchant)  {return ((int) (enchant * 10 / FP_FACTOR));}
+short staffSpectralAllyDuration(fixpt enchant) {return ((int) (5 + enchant * 2 / FP_FACTOR));} // arbitrary duration, for now
 short staffDiscordDuration(fixpt enchant)      {return ((int) (enchant * 4 / FP_FACTOR));}
 short staffEntrancementDuration(fixpt enchant) {return ((int) (enchant * 3 / FP_FACTOR));}
 int staffProtection(fixpt enchant) {
