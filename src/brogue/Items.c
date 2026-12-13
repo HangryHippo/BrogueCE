@@ -2298,8 +2298,7 @@ void itemDetails(char *buf, const item *theItem) {
                                         nextLevelState = weaponForceDistance(enchant + enchantMagnitude() * enchantIncrement(theItem));
                                         break;
                                     case W_POISON:
-                                        sprintf(buf2, " with a dose of lethal venom. ");
-                                        strcat(buf, buf2);
+                                        strcat(buf, " with a dose of lethal venom. ");
                                         break;
                                     case W_MERCY:
                                         strcpy(buf2, " by 50% of its maximum health. ");
