@@ -102,7 +102,7 @@ static short dialogCreateItemChooseVorpalEnemy(void) {
 }
 
 // Display a dialog window for the user to chose a staff of summoning minion.
-static short dialogCreateItemChooseStaffOfSummoningMinion() {
+static short dialogCreateItemChooseStaffOfSummoningMinion(void) {
     char buttonText[COLS];
     short i;
     brogueButton buttons[DIALOG_CREATE_ITEM_MAX_BUTTONS];
