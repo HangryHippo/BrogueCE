@@ -947,25 +947,25 @@ const hordeType hordeCatalog_Brogue[] = {
 };
 
 const staffMinionType staffMinionCatalog_Brogue[] = {
-    //name              //monsterTypes          //minLevel  //maxLevel  //frequency (for now it behaves like a simple boolean switch)
-    {"monkey",          MK_MONKEY,              1,          5,          100},
-    {"goblin",          MK_GOBLIN,              3,          8,          100},
-    {"goblin conjurer", MK_GOBLIN_CONJURER,     5,          9,          100},
-    {"goblin mystic",   MK_GOBLIN_MYSTIC,       5,          11,         100},
-    {"ogre",            MK_OGRE,                4,          17,         100},
-    {"wraith",          MK_WRAITH,              11,         20,         100},
-    {"troll",           MK_TROLL,               10,         21,         100},
-    {"naga",            MK_NAGA,                9,          23,         100},
-    {"salamander",      MK_SALAMANDER,          9,          20,         100},
-    {"dar blademaster", MK_DAR_BLADEMASTER,     8,          26,         100},
-    {"dar priestess",   MK_DAR_PRIESTESS,       8,          26,         100},
-    {"dar battlemage",  MK_DAR_BATTLEMAGE,      13,         26,         100},
-    {"centaur",         MK_CENTAUR,             12,         19,         100},
-    {"pixie",           MK_PIXIE,               11,         21,         100},
-    {"imp",             MK_IMP,                 15,         26,         100},
-    {"tentacle horror", MK_TENTACLE_HORROR,     20,         26,         100},
-    {"golem",           MK_GOLEM,               17,         25,         100},
-    {"dragon",          MK_DRAGON,              23,         26,         100},
+    //monsterTypes          //minLevel  //maxLevel  //frequency (for now it behaves like a simple boolean switch)
+    {MK_MONKEY,              1,          5,          100},
+    {MK_GOBLIN,              3,          8,          100},
+    {MK_GOBLIN_CONJURER,     5,          9,          100},
+    {MK_GOBLIN_MYSTIC,       5,          11,         100},
+    {MK_OGRE,                4,          17,         100},
+    {MK_WRAITH,              11,         20,         100},
+    {MK_TROLL,               10,         21,         100},
+    {MK_NAGA,                9,          23,         100},
+    {MK_SALAMANDER,          9,          20,         100},
+    {MK_DAR_BLADEMASTER,     8,          26,         100},
+    {MK_DAR_PRIESTESS,       8,          26,         100},
+    {MK_DAR_BATTLEMAGE,      13,         26,         100},
+    {MK_CENTAUR,             12,         19,         100},
+    {MK_PIXIE,               11,         21,         100},
+    {MK_IMP,                 15,         26,         100},
+    {MK_TENTACLE_HORROR,     20,         26,         100},
+    {MK_GOLEM,               17,         25,         100},
+    {MK_DRAGON,              23,         26,         100},
 };
 
 const char *mainMenuTitle_Brogue =

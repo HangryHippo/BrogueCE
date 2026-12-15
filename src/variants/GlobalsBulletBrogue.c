@@ -958,25 +958,25 @@ const hordeType hordeCatalog_BulletBrogue[] = {
 };
 
 const staffMinionType staffMinionCatalog_BulletBrogue[] = {
-    //name              //monsterType           //minLevel  //maxLevel  //frequency (for now it behaves like a simple boolean switch)
-    {"monkey",          MK_MONKEY,              1,          1,          100},
-    {"goblin",          MK_GOBLIN,              1,          1,          100},
-    {"goblin conjurer", MK_GOBLIN_CONJURER,     1,          2,          100},
-    {"goblin mystic",   MK_GOBLIN_MYSTIC,       1,          2,          100},
-    {"ogre",            MK_OGRE,                1,          2,          100},
-    {"wraith",          MK_WRAITH,              2,          3,          100},
-    {"troll",           MK_TROLL,               2,          3,          100},
-    {"naga",            MK_NAGA,                2,          3,          100},
-    {"salamander",      MK_SALAMANDER,          2,          3,          100},
-    {"dar blademaster", MK_DAR_BLADEMASTER,     2,          3,          100},
-    {"dar priestess",   MK_DAR_PRIESTESS,       2,          3,          100},
-    {"dar battlemage",  MK_DAR_BATTLEMAGE,      2,          3,          100},
-    {"centaur",         MK_CENTAUR,             2,          3,          100},
-    {"pixie",           MK_PIXIE,               2,          3,          100},
-    {"imp",             MK_IMP,                 2,          3,          100},
-    {"tentacle horror", MK_TENTACLE_HORROR,     2,          3,          100},
-    {"golem",           MK_GOLEM,               2,          3,          100},
-    {"dragon",          MK_DRAGON,              2,          3,          100},
+    //monsterType           //minLevel  //maxLevel  //frequency (for now it behaves like a simple boolean switch)
+    {MK_MONKEY,              1,          1,          100},
+    {MK_GOBLIN,              1,          1,          100},
+    {MK_GOBLIN_CONJURER,     1,          2,          100},
+    {MK_GOBLIN_MYSTIC,       1,          2,          100},
+    {MK_OGRE,                1,          2,          100},
+    {MK_WRAITH,              2,          3,          100},
+    {MK_TROLL,               2,          3,          100},
+    {MK_NAGA,                2,          3,          100},
+    {MK_SALAMANDER,          2,          3,          100},
+    {MK_DAR_BLADEMASTER,     2,          3,          100},
+    {MK_DAR_PRIESTESS,       2,          3,          100},
+    {MK_DAR_BATTLEMAGE,      2,          3,          100},
+    {MK_CENTAUR,             2,          3,          100},
+    {MK_PIXIE,               2,          3,          100},
+    {MK_IMP,                 2,          3,          100},
+    {MK_TENTACLE_HORROR,     2,          3,          100},
+    {MK_GOLEM,               2,          3,          100},
+    {MK_DRAGON,              2,          3,          100},
 };
 
 const char *mainMenuTitle_BulletBrogue =

@@ -108,7 +108,7 @@ static short dialogCreateItemChooseStaffOfSummoningMinion(void) {
     brogueButton buttons[DIALOG_CREATE_ITEM_MAX_BUTTONS];
 
     for (i = 0; i < gameConst->numberStaffMinions; i++) {
-        strcpy(buttonText,staffMinionCatalog[i].minionName);
+        strcpy(buttonText, monsterCatalog[staffMinionCatalog[i].minionID].monsterName);
         initializeCreateItemButton(&(buttons[i]), buttonText);
     }
 
