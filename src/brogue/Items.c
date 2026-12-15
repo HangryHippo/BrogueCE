@@ -4389,6 +4389,45 @@ static void beckonMonster(creature *monst, pos to, short numCoordinates, pos coo
     }
 }
 
+void summonStaffMinions(bolt *theBolt, short x, short y) {
+    creature *monst;
+
+    short i;
+        monst = generateMonster(theBolt->boltMinion, false, false);
+        monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
+                                 T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
+                                 avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
+
+        // Invalid location (level is full)
+        if (posEq(monst->loc, INVALID_POS)) {
+            killCreature(monst, true); // Administrative death
+            return; // Don't conjure any more
+        }
+
+        monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER | MB_DOES_NOT_RESURRECT | MB_DOES_NOT_TRACK_LEADER);
+
+        if (theBolt->boltEffect == BE_DISTRACTION) {
+            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = staffDistractionDuration(theBolt->magnitude * FP_FACTOR);
+        } else if (theBolt->boltEffect == BE_SUMMONING) {
+            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = staffSpectralAllyDuration(theBolt->magnitude * FP_FACTOR); // arbitrary duration, for now
+            monst->bookkeepingFlags &= ~MB_DOES_NOT_TRACK_LEADER;
+            for (i = 0; i < theBolt->magnitude; i++) { // low quantity, high quality summoner playstyle
+                empowerMonster(monst, true);
+            }
+        }
+
+        monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
+        monst->leader = &player;
+        monst->creatureState = MONSTER_ALLY;
+        monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
+
+        pmapAt(monst->loc)->flags |= HAS_MONSTER;
+        //refreshDungeonCell(monst->loc);
+        fadeInMonster(monst);
+
+        monst = NULL;
+}
+
 enum boltEffects boltEffectForItem(const item *theItem) {
     if (theItem->category & (STAFF | WAND)) {
         return boltCatalog[tableForItemCategory(theItem->category)[theItem->kind].power].boltEffect;
@@ -4799,97 +4838,34 @@ static void detonateBolt(bolt *theBolt, creature *caster, short x, short y, bool
             break;
         case BE_CONJURATION:
             for (i = 0; i < (staffBladeCount(theBolt->magnitude * FP_FACTOR)); i++) {
-                monst = generateMonster(theBolt->boltMinion, false, false);
-                monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
-                                         T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
-                                         avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
-
-                // Invalid location (level is full)
-                if (posEq(monst->loc, INVALID_POS)) {
-                    killCreature(monst, true); // Administrative death
-                    break; // Don't conjure any more
-                }
-
-                monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER | MB_DOES_NOT_TRACK_LEADER);
-                monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
-                monst->leader = &player;
-                monst->creatureState = MONSTER_ALLY;
-                monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
-
-                pmapAt(monst->loc)->flags |= HAS_MONSTER;
-                //refreshDungeonCell(monst->loc);
-                fadeInMonster(monst);
+                summonStaffMinions(theBolt, x, y);
             }
+
             updateVision(true);
             //refreshSideBar(-1, -1, false);
-            monst = NULL;
+
             if (autoID) {
                 *autoID = true;
             }
             break;
         case BE_SUMMONING:
-            monst = generateMonster(theBolt->boltMinion, false, false);
-            monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = 20; // arbitrary duration, for now
-            monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
-                                     T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
-                                     avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
-
-            // Invalid location (level is full)
-            if (posEq(monst->loc, INVALID_POS)) {
-                killCreature(monst, true); // Administrative death
-                break; // Don't conjure any more
-            }
-
-            monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER);
-            monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
-            monst->bookkeepingFlags |= MB_DOES_NOT_RESURRECT;
-            monst->leader = &player;
-            monst->creatureState = MONSTER_ALLY;
-            monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
-
-            pmapAt(monst->loc)->flags |= HAS_MONSTER;
-            //refreshDungeonCell(monst->loc);
-            fadeInMonster(monst);
-
-            for (i = 0; i < theBolt->magnitude; i++) {
-                empowerMonster(monst, true);
-            }
+            summonStaffMinions(theBolt, x, y);
 
             updateVision(true);
             //refreshSideBar(-1, -1, false);
-            monst = NULL;
+
             if (autoID) {
                 *autoID = true;
             }
             break;
         case BE_DISTRACTION:
             for (i = 0; i < (staffDecoyCount(theBolt->magnitude * FP_FACTOR)); i++) {
-                monst = generateMonster(theBolt->boltMinion, false, false);
-                monst->maxStatus[STATUS_LIFESPAN_REMAINING] = monst->status[STATUS_LIFESPAN_REMAINING] = staffDistractionDuration(theBolt->magnitude * FP_FACTOR);
-                monst->loc = getQualifyingPathLocNear((pos){ x, y }, true,
-                                         T_DIVIDES_LEVEL & avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, HAS_PLAYER,
-                                         avoidedFlagsForMonster(&(monst->info)) & ~T_SPONTANEOUSLY_IGNITES, (HAS_PLAYER | HAS_MONSTER | HAS_STAIRS), false);
-
-                // Invalid location (level is full)
-                if (posEq(monst->loc, INVALID_POS)) {
-                    killCreature(monst, true); // Administrative death
-                    break; // Don't conjure any more
-                }
-
-                monst->bookkeepingFlags |= (MB_FOLLOWER | MB_BOUND_TO_LEADER | MB_DOES_NOT_TRACK_LEADER);
-                monst->bookkeepingFlags &= ~MB_JUST_SUMMONED;
-                monst->leader = &player;
-                monst->creatureState = MONSTER_ALLY;
-                monst->ticksUntilTurn = monst->info.attackSpeed + 1; // So they don't move before the player's next turn.
-
-                pmapAt(monst->loc)->flags |= HAS_MONSTER;
-                //refreshDungeonCell(monst->loc);
-                fadeInMonster(monst);
-
+                summonStaffMinions(theBolt, x, y);
             }
+
             updateVision(true);
             //refreshSideBar(-1, -1, false);
-            monst = NULL;
+
             if (autoID) {
                 *autoID = true;
             }
@@ -6711,11 +6687,7 @@ static boolean useStaffOrWand(item *theItem) {
         maxDistance = -1;
     }
 
-    if ((theItem->category & STAFF) && ((theItem->kind == STAFF_SUMMONING) || (theItem->kind == STAFF_CONJURATION) || theItem->kind == STAFF_DISTRACTION)) {
-        theBolt.boltMinion = theItem->enchant3;
-    } else {
-        theBolt.boltMinion = 0;
-    }
+    theBolt.boltMinion = theItem->enchant3;
 
     boolean boltKnown = tableForItemCategory(theItem->category)[theItem->kind].identified;
     pos originLoc = player.loc;
@@ -6759,7 +6731,8 @@ static boolean useStaffOrWand(item *theItem) {
                     strcat(buf, buf2);
                     strcat(buf, ".)");
                     messageWithColor(buf, &itemMessageColor, 0);
-                } else if (theItem->kind == STAFF_SUMMONING && theItem->vorpalEnemy == 0) {
+                } 
+                if (theItem->kind == STAFF_SUMMONING && theItem->vorpalEnemy == 0) {
                     theItem->vorpalEnemy = 1; // "identifies" the monster species of the staff
                     sprintf(buf, "(You summoned forth %s %s.)",
                         (isVowelish(monsterCatalog[theItem->enchant3].monsterName) ? "an" : "a"),
