@@ -573,10 +573,9 @@ const floorTileType tileCatalog[NUMBER_TILETYPES] = {
  /*MUD_DOORWAY*/                {G_DOORWAY, &mudWallForeColor,      &refuseBackColor,   25, 50, DF_EMBERS,0,0,                              0,  NO_LIGHT,       (T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS | T_IS_FLAMMABLE), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT), "hanging animal skins", "you push through the animal skins that hang across the threshold."},
 
  // ogre armory                 
- /*OGRE_FLOOR*/                 {G_FLOOR,   &wallBackColor,         &graniteBackColor, 85,	0,	0,0,0,				                        0,	NO_LIGHT,		(0), (0),                                                                                           "the hideout floor",	""},
- /*OGRE_WALL*/                  {G_WALL,    &darkGray,			    &wallBackColor,		0,	0,	DF_PLAIN_FIRE,0,0,				            0,	NO_LIGHT,		(T_OBSTRUCTS_EVERYTHING), (TM_STAND_IN_TILE),														"a gritty stone wall",	"Chunks of rock have been haphazardly chipped away."},
- /*OGRE_DOORWAY*/               {G_DOORWAY, &wallBackColor,         &graniteBackColor, 25,	50,	DF_EMBERS,0,0,                              0,	NO_LIGHT,		(T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT),                  "a bead-adorned archway", "you push through strings of stone beads hanging from above."},
- /*OGRE_TABLE*/                 {G_PEDESTAL,&doorForeColor,		    &doorBackColor,		0,  0,	0,0,0,				                        0,	NO_LIGHT,	    (T_OBSTRUCTS_SURFACE_EFFECTS), (TM_VISUALLY_DISTINCT),							                    "a wooden table",	    "an uninviting, ill-crafted table rests here."},
+ /*OGRE_FLOOR*/                 {G_FLOOR,   &gray,                  &carpetBackColor,   85,	0,	0,0,0,				                        0,	NO_LIGHT,		(0), (0),                                                                                           "the hideout floor",	""},
+ /*OGRE_WALL*/                  {G_WALL,    &darkYellow,            &graniteBackColor,	0,	0,	DF_PLAIN_FIRE,0,0,				            0,	NO_LIGHT,		(T_OBSTRUCTS_EVERYTHING), (TM_STAND_IN_TILE),														"a gritty stone wall",	"Chunks of rock have been haphazardly chipped away."},
+ /*OGRE_DOORWAY*/               {G_DOORWAY, &humanBloodColor,       &doorBackColor,     25,	50,	DF_EMBERS,0,0,                              0,	NO_LIGHT,		(T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT),                  "a bead-adorned archway", "you push through strings of stone beads hanging from above."},
 
 };
 
