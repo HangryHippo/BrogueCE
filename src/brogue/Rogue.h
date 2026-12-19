@@ -680,6 +680,9 @@ enum tileType {
     MUD_WALL,
     MUD_DOORWAY,
 
+    TEMPLE_WALL,
+    TEMPLE_DOORWAY,
+
     NUMBER_TILETYPES,
 };
 
@@ -939,7 +942,8 @@ enum boltType {
     BOLT_DISTANCE_ATTACK,
     BOLT_POISON_DART,
     BOLT_ANCIENT_SPIRIT_VINES,
-    BOLT_WHIP
+    BOLT_WHIP,
+    BOLT_THUNDER
 };
 
 enum ringKind {
@@ -1050,6 +1054,7 @@ enum monsterTypes {
     MK_BLACK_JELLY,
     MK_VAMPIRE,
     MK_FLAMEDANCER,
+    MK_DAR_SORCERER,
 
     MK_SPECTRAL_BLADE,
     MK_SPECTRAL_IMAGE,

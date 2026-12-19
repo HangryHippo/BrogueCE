@@ -87,6 +87,7 @@ const bolt boltCatalog_RapidBrogue[] = {
     {"poisoned dart",           "fires a dart",                 "fires strength-sapping darts",             G_WEAPON,&centipedeColor_RapidBrogue,NULL,              BE_ATTACK,      1,              0,          0,          0,                          (BF_TARGET_ENEMIES | BF_NEVER_REFLECTS | BF_NOT_LEARNABLE)},
     {"growing vines",           "releases carnivorous vines into the ground", "conjures carnivorous vines", G_GRASS,&tanColor,      NULL,               BE_NONE,        5,              DF_ANCIENT_SPIRIT_GRASS, DF_ANCIENT_SPIRIT_VINES, (MONST_INANIMATE | MONST_IMMUNE_TO_WEBS),   (BF_TARGET_ENEMIES | BF_NEVER_REFLECTS)},
     {"whip",                    "whips",                        "wields a whip",                            '*',    &tanColor,      NULL,               BE_ATTACK,      1,              0,          0,          MONST_IMMUNE_TO_WEAPONS,    (BF_TARGET_ENEMIES | BF_NEVER_REFLECTS | BF_NOT_LEARNABLE | BF_DISPLAY_CHAR_ALONG_LENGTH)},
+    {"thunderbolt",             "shoots a thunderbolt",         "can hurl thunder bolts",                   0,      NULL,           &lightningColor_RapidBrogue,    BE_DAMAGE,      8,              0,          0,          0,                          (BF_PASSES_THRU_CREATURES | BF_TARGET_ENEMIES | BF_ELECTRIC)},
 };
 
     //name              feat description                                         initial value
@@ -286,6 +287,18 @@ const blueprint blueprintCatalog_RapidBrogue[] = {
         {0,         0,          0,              {4, 6},     4,          0,          -1,         MK_GUARDIAN,    1,              0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {0, 2},     0,          0,          -1,         MK_WINGED_GUARDIAN, 1,          0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {2,3},      2,          (SCROLL | POTION), -1,  0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
+    {"Dar temple",
+    {4, 6},           {100, 200}, 15,      10,          DP_DAR_TEMPLE,   (BP_ROOM | BP_REWARD | BP_PURGE_INTERIOR | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR),    {
+        {0,         TEMPLE_DOORWAY,DUNGEON,     {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN)},
+        {0,         TEMPLE_WALL,   DUNGEON,     {0,0},      0,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
+        {0,         PEDESTAL,      DUNGEON,     {1,1},      1,          (SCROLL),   SCROLL_ENCHANTING, MK_DAR_SORCERER, 2,   0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_MONSTER_SLEEPING | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,         PEDESTAL,      DUNGEON,     {1,1},      1,          (POTION),   POTION_LIFE, MK_DAR_SORCERER, 2,         0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_MONSTER_SLEEPING | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {DF_FUNGUS_FOREST, 0,            0,     {3,8},      3,          0,          -1,         0,              2,              0,          0,         0},
+        {0,         STATUE_INERT,  DUNGEON,     {1,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_NOT_IN_HALLWAY)},
+        {DF_SHALLOW_WATER_POOL, TRAP_DOOR_HIDDEN, DUNGEON, {1,3}, 1,    0,          -1,         0,              2,              0,          0,          (MF_NOT_IN_HALLWAY)},
+        {0,         0,                   0,     {2,4},      2,          0,          -1,         0,              2,              HORDE_MACHINE_DAR_TEMPLE,    0,  (MF_GENERATE_HORDE | MF_NOT_IN_HALLWAY | MF_MONSTER_SLEEPING)},
+        {0,         0,                   0,     {2,3},      2,          (SCROLL | POTION), -1,     0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
+        {0,         ALARM_TRAP_HIDDEN,DUNGEON,  {1,3},      1,          0,          -1,         0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
 
     // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
@@ -815,6 +828,7 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_PHYLACTERY,     1,      {MK_LICH},                              {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
     {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN},        {{1,1,1}, {3,4,1}},             0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_SUMMONED_AT_DISTANCE},
     {MK_PHOENIX_EGG,    1,      {MK_PHOENIX},                           {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
+    {MK_DAR_SORCERER,   1,      {MK_DAR_BATTLEMAGE},                    {{1, 1, 1}},                    0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
 
     // captives
     {MK_MONKEY,         1,      {MK_KOBOLD},                            {{1, 2, 1}},                    1,      1,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
@@ -843,6 +857,7 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_BLACK_JELLY,    0,      {0},                                    {{0}},                          2,      4,     50,     0,          0,                  HORDE_MACHINE_BOSS},
     {MK_VAMPIRE,        0,      {0},                                    {{0}},                          4,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
     {MK_FLAMEDANCER,    0,      {0},                                    {{0}},                          4,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
+    {MK_DAR_SORCERER,   1,      {MK_DAR_BLADEMASTER},                   {{1,2,1}},                      4,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
 
     // machine water monsters
     {MK_EEL,            0,      {0},                                    {{0}},                          1,      3,      100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
@@ -941,6 +956,13 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             3,      5,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},10,17,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    1,      3,      10,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN | HORDE_LEADER_CAPTIVE},
+
+    // dar temple
+    {MK_DAR_BLADEMASTER,1,      {MK_DAR_BLADEMASTER},                   {{0, 1, 1}},                    4,       4,     100,    0,              0,              HORDE_MACHINE_DAR_TEMPLE},
+    {MK_DAR_BLADEMASTER,2,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS}, {{0, 1, 1}, {0, 1, 1}},         4,       5,     100,    0,              0,              HORDE_MACHINE_DAR_TEMPLE},
+    {MK_PINK_JELLY,     2,      {MK_PINK_JELLY, MK_DAR_PRIESTESS},      {{0, 1, 1}, {1, 2, 1}},         5,       5,     70,     0,              0,              HORDE_MACHINE_DAR_TEMPLE},
+    {MK_DAR_BLADEMASTER,3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},5,6,100,  0,              0,              HORDE_MACHINE_DAR_TEMPLE},
+    
 };
 
 const char *mainMenuTitle_RapidBrogue =
