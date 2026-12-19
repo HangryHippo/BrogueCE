@@ -930,6 +930,7 @@ const dungeonProfile dungeonProfileCatalog[NUMBER_DUNGEON_PROFILES] = {
 
     {{0,    0,  1,  0,  0,  0,  0,  0}, 0},     // Goblin warrens
     {{0,    5,  0,  1,  0,  0,  0,  0}, 0},     // Sentinel sanctuaries
+    {{0,    0,  1,  5,  0,  0,  0,  0}, 0},     // Dar temple
 };
 
 // radius is in units of 0.01

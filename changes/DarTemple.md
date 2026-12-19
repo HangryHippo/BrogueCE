@@ -1,0 +1,1 @@
+Added the Dar temple, a large dungeon area similar to the goblin warrens and sentinel sanctuary.
