@@ -1878,7 +1878,6 @@ typedef struct bolt {
 } bolt;
 
 typedef struct staffMinionType {
-    char minionName[30];
     enum monsterTypes minionID;
     short minLevel;
     short maxLevel;
