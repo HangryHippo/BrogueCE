@@ -286,8 +286,19 @@ const blueprint blueprintCatalog_Brogue[] = {
         {0,         0,          0,              {4, 6},     4,          0,          -1,         MK_GUARDIAN,    1,              0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {0, 2},     0,          0,          -1,         MK_WINGED_GUARDIAN, 1,          0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {2,3},      2,          (SCROLL | POTION), -1,  0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
-
-    // -- AMULET HOLDER --
+    {"Inferno",
+    {10, 25},           {100, 200},	15,      9,		DP_INFERNO,   (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR | BP_PURGE_LIQUIDS | BP_SURROUND_WITH_WALLS),	{
+        {0,			OBSIDIAN,    DUNGEON,		{0,0},		0,			0,			-1,			0,				0,				0,			0,			(MF_EVERYWHERE)},
+        {0,         OBSIDIAN_WALL,DUNGEON,      {0,0},      0,          0,			-1,			0,				0,				0,			0,			(MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
+        {0,         PEDESTAL,    DUNGEON,       {1,1},	    1,			(POTION),	POTION_LIFE,MK_FLAMEDANCER, 2,              0,          (ITEM_KIND_AUTO_ID), (MF_GENERATE_ITEM | MF_MONSTER_SLEEPING | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,			BRAZIER,	 DUNGEON,		{5,10},		0,			0,			 0,			0,				1,				0,			0,			(MF_NOT_IN_HALLWAY | MF_TREAT_AS_BLOCKING)},
+        {0,			FLAMETHROWER_HIDDEN,DUNGEON,{5,10},		0,			0,			 0,			0,				1,				0,			0,			(MF_NOT_IN_HALLWAY | MF_TREAT_AS_BLOCKING)},
+        {0,         0,                 0,       {2,3},	    2,			(WEAPON|ARMOR),-1,      0,              1,              0,          0,	        (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
+        {0,         LAVA,         LIQUID,       {50,50},    1,          0,           0,         0,              1,              0,          0,          (MF_NOT_IN_HALLWAY)},
+        {0,         0,                 0,       {1,1},      1,          (POTION),   POTION_FIRE_IMMUNITY, 0,    1,              0,          0,          (MF_GENERATE_ITEM | MF_BUILD_ANYWHERE_ON_LEVEL | MF_NOT_IN_HALLWAY)},
+        {0,			0,	               0,   	{3,5},		3,			0,	        -1,         0,              2,              HORDE_MACHINE_INFERNO,0,(MF_GENERATE_HORDE | MF_MONSTER_SLEEPING)}}},
+    
+        // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
     {10, AMULET_LEVEL},{35, 40},   0,      4,          0,                  (BP_PURGE_INTERIOR | BP_OPEN_INTERIOR), {
         {DF_LUMINESCENT_FUNGUS, AMULET_SWITCH, DUNGEON, {1,1}, 1,       AMULET,     -1,         0,              2,              0,          0,          (MF_GENERATE_ITEM | MF_NEAR_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
@@ -941,6 +952,11 @@ const hordeType hordeCatalog_Brogue[] = {
     {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             7,      15,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},10,17,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    3,      7,      10,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN | HORDE_LEADER_CAPTIVE},
+
+    // inferno
+    {MK_WILL_O_THE_WISP,1,      {MK_WILL_O_THE_WISP},                   {{1,2,1}},                     10,     25,     100,     0,              0,              HORDE_MACHINE_INFERNO},
+    {MK_SALAMANDER,     1,      {MK_SALAMANDER},                        {{2,3,1}},                     10,     25,     100,     0,              0,              HORDE_MACHINE_INFERNO},
+    
 };
 
 const char *mainMenuTitle_Brogue =
