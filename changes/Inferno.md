@@ -1,0 +1,1 @@
+Added Inferno, a land of lava and obsidian, filled with fiery monsters.
