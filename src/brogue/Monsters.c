@@ -3392,8 +3392,27 @@ void monstersTurn(creature *monst) {
             monst->ticksUntilTurn = monst->attackSpeed * (monst->info.flags & MONST_CAST_SPELLS_SLOWLY ? 2 : 1);
             return;
         }
-        monst->ticksUntilTurn = monst->attackSpeed;
-        return;
+        
+        // The following 2 blocks pertain to immobile monsters that can attack adjacent players (i.e. seizing monsters).
+        const short attackDirs[8][2] = {{-1,-1},{0,-1},{1,-1},{-1,0},{1,0},{-1,1},{0,1},{1,1}};
+        boolean nearFoe = false;
+        for (short d = 0; d < 8 && !nearFoe; d++) {
+            short cx = monst->loc.x + attackDirs[d][0], cy = monst->loc.y + attackDirs[d][1];
+            closestMonster = monsterAtLoc((pos){ cx, cy });
+            if (coordinatesAreInMap(cx, cy)
+                && closestMonster != NULL
+                && !monstersAreTeammates(monst, closestMonster)
+                && (((attackDirs[d][0] * attackDirs[d][1] != 0) && !diagonalBlocked(monst->loc.x, monst->loc.y, cx, cy, false))
+                    || (attackDirs[d][0] * attackDirs[d][1] == 0))) { // foe is in an unblocked diagonal or a cardinal direction
+                nearFoe = true;
+            }
+        }
+        // Only seizing immobile creatures may attack adjacent foes, for now.
+        // TODO: might want to elaborate on conditions for immobile attacking
+        if (!((monst->info.abilityFlags & MA_SEIZES) && nearFoe == true)) {
+            monst->ticksUntilTurn = monst->attackSpeed;
+            return;
+        }
     }
 
     // discordant monsters
@@ -3902,6 +3921,7 @@ boolean moveMonster(creature *monst, short dx, short dy) {
                 return true;
             } else {
                 // okay we're moving!
+                if (monst->info.flags & MONST_IMMOBILE) return false; // immobile monsters may attack but may not move
                 setMonsterLocation(monst, (pos){ newX, newY });
                 monst->ticksUntilTurn = monst->movementSpeed;
                 return true;
