@@ -2443,7 +2443,16 @@ boolean monsterSummons(creature *monst) {
                 }
             }
         }
-        if (monst->info.abilityFlags & MA_ENTER_SUMMONS) {
+        if (monst->info.abilityFlags & MA_HATCHES) {
+            if (!rand_range(0, 7)) { 
+                if (monst->info.monsterID == MK_SPIDER_HATCHLING_EGG && rand_range(0, 7)) {
+                    return false; // longer gestation period because a lot of time is spent stuck in spiderwebs
+                }
+                summonMinions(monst);
+                killCreature(monst, false); // the "egg" is destroyed in the process
+                return true;
+            }
+        } else if (monst->info.abilityFlags & MA_ENTER_SUMMONS) {
             if (!rand_range(0, 7)) {
                 summonMinions(monst);
                 return true;

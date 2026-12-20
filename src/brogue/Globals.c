@@ -930,6 +930,7 @@ const dungeonProfile dungeonProfileCatalog[NUMBER_DUNGEON_PROFILES] = {
 
     {{0,    0,  1,  0,  0,  0,  0,  0}, 0},     // Goblin warrens
     {{0,    5,  0,  1,  0,  0,  0,  0}, 0},     // Sentinel sanctuaries
+    {{0,    0,  0,  1,  0,  0,  0,  0}, 0},     // Spider lairs
 };
 
 // radius is in units of 0.01
@@ -1141,6 +1142,15 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
         (MONST_IMMUNE_TO_FIRE| MONST_IMMUNE_TO_WEBS | MONST_NEVER_SLEEPS | MONST_IMMOBILE | MONST_INANIMATE | MONST_WILL_NOT_USE_STAIRS | MONST_NO_POLYMORPH | MONST_ALWAYS_HUNTING | MONST_IMMUNE_TO_WEAPONS), (MA_CAST_SUMMON | MA_ENTER_SUMMONS)},
     {0, "mangrove dryad",G_ANCIENT_SPIRIT,   &tanColor,      70,     60,     175,    {2, 8, 2},      6,  100,    100,    DF_ASH_BLOOD,   0,    true,       0,      0,              {BOLT_ANCIENT_SPIRIT_VINES},
         (MONST_IMMUNE_TO_WEBS | MONST_ALWAYS_USE_ABILITY | MONST_MAINTAINS_DISTANCE | MONST_NO_POLYMORPH | MONST_MALE | MONST_FEMALE), (0)},
+    
+    // new content
+    {0, "spider queen",         G_SPIDER,   &red,       40, 70,     90,     {3, 4, 2},      20, 100,    200,    DF_GREEN_BLOOD,     0,    false,    0,  0,  {BOLT_SPIDERWEB},
+        (MONST_IMMUNE_TO_WEBS | MONST_CAST_SPELLS_SLOWLY | MONST_ALWAYS_USE_ABILITY | MONST_FEMALE), (MA_POISONS | MA_CAST_SUMMON | MA_AVOID_CORRIDORS)},
+    {0, "spider egg",           G_EGG,      &white,     50, 0,      0,      {0, 0, 0},      0,  100,    150,    DF_GREEN_BLOOD,     0,    false,    0,  0,  {0},
+        (MONST_IMMUNE_TO_WEBS | MONST_NEVER_SLEEPS | MONST_IMMOBILE | MONST_INANIMATE | MONST_WILL_NOT_USE_STAIRS | MONST_NO_POLYMORPH | MONST_ALWAYS_HUNTING), (MA_CAST_SUMMON | MA_HATCHES)},
+    {0, "spider hatchling",     G_SPIDER,   &orange,    1,  0,      90,     {1, 1, 1},      0,  100,    100,    DF_GREEN_BLOOD,     0,    false,    0,  0,  {0},
+        (MONST_IMMUNE_TO_WEBS)},
+    
 };
 
 const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
@@ -1365,7 +1375,19 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"This mangrove dryad is as old as the earth, and $HISHER gnarled figure houses an ancient power. When angered, $HESHE can call upon the forces of nature to bind $HISHER foes and tear them to shreds.",
         "absorbing", "Absorbing",
         {"whips", "lashes", "thrashes", "lacerates", {0}}},
-};
+
+    {"The spider queen prowls around its colony laying eggs, casting webs for $HISHER enemies, and attacking them with deadly poison.",
+        "draining", "Feeding",
+        {"bites", "stings", {0}}},
+    {"Cradled in a silken sac, the spider egg is pulsating with arachnid life.",
+        "draining", "Feeding",
+        {"bites", "stings", {0}},
+        {0},
+        "bursts into a cluster of spider hatchlings!"},
+    {"The newly born spider hatchling appears lean and hungry.",
+        "draining", "Feeding",
+        {"bites", "stings", {0}}},
+    };
 
 const mutation mutationCatalog[NUMBER_MUTATORS] = {
     //Title         textColor       healthFactor    moveSpdMult attackSpdMult   defMult damMult DF% DFtype  light   monstFlags  abilityFlags    forbiddenFlags      forbiddenAbilities      canBeNegated

@@ -1065,6 +1065,10 @@ enum monsterTypes {
     MK_PHOENIX_EGG,
     MK_ANCIENT_SPIRIT,
 
+    MK_SPIDER_QUEEN,
+    MK_SPIDER_HATCHLING_EGG,
+    MK_SPIDER_HATCHLING,
+
     NUMBER_MONSTER_KINDS
 };
 
@@ -1785,6 +1789,7 @@ enum dungeonProfileTypes {
 
     DP_GOBLIN_WARREN,
     DP_SENTINEL_SANCTUARY,
+    DP_SPIDER_LAIR,
 
     NUMBER_DUNGEON_PROFILES,
 };
@@ -2042,6 +2047,7 @@ enum hordeFlags {
     HORDE_MACHINE_THIEF             = Fl(16),   // monsters that can be generated in the key thief area machines
     HORDE_MACHINE_GOBLIN_WARREN     = Fl(17),   // can spawn in goblin warrens
     HORDE_SACRIFICE_TARGET          = Fl(18),   // can be the target of an assassination challenge; leader will get scary light.
+    HORDE_MACHINE_SPIDER_LAIR       = Fl(19),   // can spawn in spider lairs
 
     HORDE_MACHINE_ONLY              = (HORDE_MACHINE_BOSS | HORDE_MACHINE_WATER_MONSTER
                                        | HORDE_MACHINE_CAPTIVE | HORDE_MACHINE_STATUE
@@ -2049,7 +2055,7 @@ enum hordeFlags {
                                        | HORDE_MACHINE_KENNEL | HORDE_VAMPIRE_FODDER
                                        | HORDE_MACHINE_LEGENDARY_ALLY | HORDE_MACHINE_THIEF
                                        | HORDE_MACHINE_GOBLIN_WARREN
-                                       | HORDE_SACRIFICE_TARGET),
+                                       | HORDE_SACRIFICE_TARGET | HORDE_MACHINE_SPIDER_LAIR),
 };
 
 enum monsterBehaviorFlags {
@@ -2121,6 +2127,7 @@ enum monsterAbilityFlags {
     MA_ATTACKS_STAGGER              = Fl(16),   // monster attacks will push the player backward by one space if there is room
     MA_AVOID_CORRIDORS              = Fl(17),   // monster will avoid corridors when hunting
     MA_REFLECT_100                  = Fl(18),   // monster reflects 100% of bolts directly back at the caster
+    MA_HATCHES                      = Fl(19),   // monster "hatches" by casting its minions, then dying (spider egg)
 
     SPECIAL_HIT                     = (MA_HIT_HALLUCINATE | MA_HIT_STEAL_FLEE | MA_HIT_DEGRADE_ARMOR | MA_POISONS
                                        | MA_TRANSFERENCE | MA_CAUSES_WEAKNESS | MA_HIT_BURN | MA_ATTACKS_STAGGER),
@@ -2683,6 +2690,7 @@ enum machineTypes {
     MT_REWARD_ASTRAL_PORTAL,
     MT_REWARD_GOBLIN_WARREN,
     MT_REWARD_SENTINEL_SANCTUARY,
+    MT_REWARD_SPIDER_LAIR,
 
     // Amulet holder:
     MT_AMULET_AREA,

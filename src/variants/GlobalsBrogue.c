@@ -287,6 +287,16 @@ const blueprint blueprintCatalog_Brogue[] = {
         {0,         0,          0,              {0, 2},     0,          0,          -1,         MK_WINGED_GUARDIAN, 1,          0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {2,3},      2,          (SCROLL | POTION), -1,  0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
 
+    {"Spider lair",
+    {9, 16},           {100, 200}, 15, 7,           DP_SPIDER_LAIR, (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR | BP_PURGE_LIQUIDS | BP_SURROUND_WITH_WALLS), {
+        {DF_WEB_SMALL, CHASM,   LIQUID,         {40,80},    1,          0,          -1,         0,              1,              0,          0,          (MF_NOT_IN_HALLWAY | MF_PERMIT_BLOCKING)},
+        {0,             0,          0,          {5,8},      5,          0,          -1,         0,              2,              HORDE_MACHINE_SPIDER_LAIR,    0,  (MF_GENERATE_HORDE | MF_NOT_IN_HALLWAY | MF_MONSTER_SLEEPING)},
+        {DF_BONES,      0,          0,          {7,12},     1,          0,          -1,         0,              1,              0,          0,          0},
+        {0,         PEDESTAL,   DUNGEON,        {1,1},      1,          (SCROLL),   SCROLL_ENCHANTING, MK_SPIDER_QUEEN, 2,      0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_MONSTER_SLEEPING | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,         PEDESTAL,   DUNGEON,        {1,1},      1,          (POTION),   POTION_LIFE, MK_SPIDER_QUEEN, 2,            0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_MONSTER_SLEEPING | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,             0,          0,          {2,3},      2,          (WEAPON|ARMOR), -1,     0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
+        {0,         TORCH_WALL, DUNGEON,        {5,10},      0,          0,          0,          0,              1,              0,          0,          (MF_BUILD_IN_WALLS)}}},
+
     // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
     {10, AMULET_LEVEL},{35, 40},   0,      4,          0,                  (BP_PURGE_INTERIOR | BP_OPEN_INTERIOR), {
@@ -815,6 +825,8 @@ const hordeType hordeCatalog_Brogue[] = {
     {MK_PHYLACTERY,     1,      {MK_LICH},                              {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
     {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN},        {{1,1,1}, {3,4,1}},             0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_SUMMONED_AT_DISTANCE},
     {MK_PHOENIX_EGG,    1,      {MK_PHOENIX},                           {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
+    {MK_SPIDER_QUEEN,   1,      {MK_SPIDER_HATCHLING_EGG},              {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
+    {MK_SPIDER_HATCHLING_EGG,1, {MK_SPIDER_HATCHLING},                  {{3,5,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
 
     // captives
     {MK_MONKEY,         1,      {MK_KOBOLD},                            {{1, 2, 1}},                    1,      5,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
@@ -843,7 +855,8 @@ const hordeType hordeCatalog_Brogue[] = {
     {MK_BLACK_JELLY,    0,      {0},                                    {{0}},                          5,      15,     50,     0,          0,                  HORDE_MACHINE_BOSS},
     {MK_VAMPIRE,        0,      {0},                                    {{0}},                          10,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
     {MK_FLAMEDANCER,    0,      {0},                                    {{0}},                          10,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
-
+    {MK_SPIDER_QUEEN,   0,      {0},                                    {{0}},                          9,      16,     50,     0,          0,                  HORDE_MACHINE_BOSS},
+    
     // machine water monsters
     {MK_EEL,            0,      {0},                                    {{0}},                          2,      7,      100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
     {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    5,      15,     100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
@@ -941,6 +954,10 @@ const hordeType hordeCatalog_Brogue[] = {
     {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             7,      15,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},10,17,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    3,      7,      10,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN | HORDE_LEADER_CAPTIVE},
+
+    // spider lair
+    {MK_SPIDER,         0,      {0},                                    {{0}},                          9,      12,     100,    0,              0,              HORDE_MACHINE_SPIDER_LAIR},
+    {MK_SPIDER,         1,      {MK_SPIDER},                            {{1, 2, 1}},                    13,     16,     100,    0,              0,              HORDE_MACHINE_SPIDER_LAIR},
 };
 
 const char *mainMenuTitle_Brogue =

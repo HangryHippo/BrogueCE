@@ -1,0 +1,1 @@
+Added the spider lair, a dusty old quarter of the dungeon, filled with cobwebs and... spiders!
