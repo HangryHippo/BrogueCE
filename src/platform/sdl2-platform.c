@@ -351,6 +351,7 @@ static int fontIndex(enum displayGlyph glyph) {
     if (glyph == G_UP_ARROW) return 0x90;
     if (glyph == G_DOWN_ARROW) return 0x91;
     if (glyph == G_LEFT_TRIANGLE) return 0x8e;
+    if (glyph == G_WILD_SWAMP_VINE) return 0xa7;
 
     if (glyph < 128) {
         // ASCII characters map directly
@@ -384,6 +385,7 @@ static int fontIndex(enum displayGlyph glyph) {
             case U_CIRCLE_BARS: return 0x8c;
             case U_FILLED_CIRCLE_BARS: return 0x8d;
             case U_LEFT_TRIANGLE: return 0x8e;
+            case U_SECTION: return 0xa7;
 
             default:
                 brogueAssert(code < 256);

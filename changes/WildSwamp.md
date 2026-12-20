@@ -1,0 +1,1 @@
+Added the wild swamp, a new area filled with wetlands creatures and vegetation.

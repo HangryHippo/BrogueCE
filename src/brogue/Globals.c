@@ -164,6 +164,7 @@ const color altarBackColor =        {35,    18,     18,     0,      0,          
 const color greenAltarBackColor =   {18,    25,     18,     0,      0,          0,          0,      false};
 const color goldAltarBackColor =    {25,    24,     12,     0,      0,          0,          0,      false};
 const color pedestalBackColor =     {10,    5,      20,     0,      0,          0,          0,      false};
+const color mossColor =             {0,     25,      0,     0,      10,         0,          0,      false};
 
 // monster colors
 const color goblinColor =           {44,    33,     22,     0,      0,          0,          0,      false};
@@ -571,6 +572,10 @@ const floorTileType tileCatalog[NUMBER_TILETYPES] = {
  /*MUD_FLOOR*/                  {G_FLOOR,   &mudBackColor,          &refuseBackColor,   85, 0,  DF_STENCH_SMOLDER,0,0,                      0,  NO_LIGHT,       (T_IS_FLAMMABLE), (TM_VANISHES_UPON_PROMOTION),                                                     "the mud floor",        "Rotting animal matter has been ground into the mud floor; the stench is awful."},
  /*MUD_WALL*/                   {G_WALL,    &mudWallForeColor,      &mudWallBackColor,  0,  0,  DF_PLAIN_FIRE,0,0,                          0,  NO_LIGHT,       (T_OBSTRUCTS_EVERYTHING), (TM_STAND_IN_TILE),                                                       "a mud-covered wall",   "A malodorous layer of clay and fecal matter coats the wall."},
  /*MUD_DOORWAY*/                {G_DOORWAY, &mudWallForeColor,      &refuseBackColor,   25, 50, DF_EMBERS,0,0,                              0,  NO_LIGHT,       (T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS | T_IS_FLAMMABLE), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT), "hanging animal skins", "you push through the animal skins that hang across the threshold."},
+
+ // wild swamp
+ /*WILD_SWAMP_VINE*/            {G_WILD_SWAMP_VINE,&darkTurquoise,   &deadGrassColor,    0,  0,  DF_PLAIN_FIRE,0,0,                         0,  NO_LIGHT,       (T_IS_FLAMMABLE | T_OBSTRUCTS_VISION | T_OBSTRUCTS_PASSABILITY), (TM_VANISHES_UPON_PROMOTION | TM_CONNECTS_LEVEL | TM_PROMOTES_ON_PLAYER_ENTRY),"a swamp vine",                "the overgrown vine no longer blocks the way."},
+ /*WILD_SWAMP_WALL*/            {G_WALL,    &deadGrassColor,         &mossColor,         0,  0,  0,0,0,                                     0,  NO_LIGHT,       (T_OBSTRUCTS_EVERYTHING), (TM_STAND_IN_TILE),                                                                                                   "a moss-covered stone wall",   "the stone wall is overgrown with moss."},
 };
 
 unsigned long terrainFlags(pos p) {
@@ -930,6 +935,7 @@ const dungeonProfile dungeonProfileCatalog[NUMBER_DUNGEON_PROFILES] = {
 
     {{0,    0,  1,  0,  0,  0,  0,  0}, 0},     // Goblin warrens
     {{0,    5,  0,  1,  0,  0,  0,  0}, 0},     // Sentinel sanctuaries
+    {{0,    0,  0,  1,  0,  0,  0,  0}, 0},     // Wild swamps
 };
 
 // radius is in units of 0.01
@@ -1141,6 +1147,11 @@ creatureType monsterCatalog[NUMBER_MONSTER_KINDS] = {
         (MONST_IMMUNE_TO_FIRE| MONST_IMMUNE_TO_WEBS | MONST_NEVER_SLEEPS | MONST_IMMOBILE | MONST_INANIMATE | MONST_WILL_NOT_USE_STAIRS | MONST_NO_POLYMORPH | MONST_ALWAYS_HUNTING | MONST_IMMUNE_TO_WEAPONS), (MA_CAST_SUMMON | MA_ENTER_SUMMONS)},
     {0, "mangrove dryad",G_ANCIENT_SPIRIT,   &tanColor,      70,     60,     175,    {2, 8, 2},      6,  100,    100,    DF_ASH_BLOOD,   0,    true,       0,      0,              {BOLT_ANCIENT_SPIRIT_VINES},
         (MONST_IMMUNE_TO_WEBS | MONST_ALWAYS_USE_ABILITY | MONST_MAINTAINS_DISTANCE | MONST_NO_POLYMORPH | MONST_MALE | MONST_FEMALE), (0)},
+
+    // wild swamp -- uses spider poison damage profile
+    {0, "maneater", G_VINE, &darkYellow, 20,   0,      0,      {3, 4, 2},      6,  100,    200,    DF_GREEN_BLOOD,0,    false,      0,    0, {0},
+        (MONST_IMMUNE_TO_WEBS | MONST_NEVER_SLEEPS | MONST_ALWAYS_HUNTING | MONST_INANIMATE | MONST_IMMOBILE | MONST_WILL_NOT_USE_STAIRS | MONST_ALWAYS_USE_ABILITY ), (MA_SEIZES | MA_POISONS)},
+        
 };
 
 const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
@@ -1365,6 +1376,11 @@ const monsterWords monsterText[NUMBER_MONSTER_KINDS] = {
     {"This mangrove dryad is as old as the earth, and $HISHER gnarled figure houses an ancient power. When angered, $HESHE can call upon the forces of nature to bind $HISHER foes and tear them to shreds.",
         "absorbing", "Absorbing",
         {"whips", "lashes", "thrashes", "lacerates", {0}}},
+    
+    {"This carnivorous plant snares any nearby wandering prey, whereupon it secretes digestive toxins that slowly break its prey down.",
+        "absorbing", "Absorbing",
+        {"whips", "lashes", {0}}},
+
 };
 
 const mutation mutationCatalog[NUMBER_MUTATORS] = {
@@ -1668,6 +1684,10 @@ const monsterBehavior monsterBehaviorCatalog[32] = {
     {"",                                false},         // MONST_FEMALE
     {"",                                false},         // MONST_NOT_LISTED_IN_SIDEBAR
     {"moves only when activated",       false},         // MONST_GETS_TURN_ON_ACTIVATION
+    {"",                                false},         // MONST_ALWAYS_USE_ABILITY
+    {"",                                false},         // MONST_NO_POLYMORPH
+    {"attacks adjacent foes",           false},         // MONST_IMMOBILE_ATTACKS
+    
 };
 
 const monsterAbility monsterAbilityCatalog[32] = {
@@ -1721,6 +1741,9 @@ const char monsterBehaviorFlagDescriptions[32][COLS] = {
     "",                                         // MONST_FEMALE
     "",                                         // MONST_NOT_LISTED_IN_SIDEBAR
     "moves only when activated",                // MONST_GETS_TURN_ON_ACTIVATION
+    "",                                         // MONST_ALWAYS_USE_ABILITY
+    "",                                         // MONST_NO_POLYMORPH
+    "attacks adjacent foes",                    // MONST_IMMOBILE_ATTACKS
 };
 
 const char monsterAbilityFlagDescriptions[32][COLS] = {

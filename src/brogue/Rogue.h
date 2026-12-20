@@ -349,7 +349,8 @@ enum displayGlyph {
     G_PIPES,
     G_SAC_ALTAR,
     G_ORB_ALTAR,
-    G_LEFT_TRIANGLE
+    G_LEFT_TRIANGLE,
+    G_WILD_SWAMP_VINE
 };
 
 enum graphicsModes {
@@ -679,6 +680,9 @@ enum tileType {
     MUD_FLOOR,
     MUD_WALL,
     MUD_DOORWAY,
+
+    WILD_SWAMP_VINE,
+    WILD_SWAMP_WALL,
 
     NUMBER_TILETYPES,
 };
@@ -1064,6 +1068,8 @@ enum monsterTypes {
     MK_PHOENIX,
     MK_PHOENIX_EGG,
     MK_ANCIENT_SPIRIT,
+
+    MK_MANEATER,
 
     NUMBER_MONSTER_KINDS
 };
@@ -1785,6 +1791,7 @@ enum dungeonProfileTypes {
 
     DP_GOBLIN_WARREN,
     DP_SENTINEL_SANCTUARY,
+    DP_WILD_SWAMP,
 
     NUMBER_DUNGEON_PROFILES,
 };
@@ -2042,6 +2049,8 @@ enum hordeFlags {
     HORDE_MACHINE_THIEF             = Fl(16),   // monsters that can be generated in the key thief area machines
     HORDE_MACHINE_GOBLIN_WARREN     = Fl(17),   // can spawn in goblin warrens
     HORDE_SACRIFICE_TARGET          = Fl(18),   // can be the target of an assassination challenge; leader will get scary light.
+    HORDE_MACHINE_WILD_SWAMP        = Fl(19),   // can spawn in wild swamps
+    HORDE_MACHINE_WILD_SWAMP_GUARDS = Fl(20),   // spawns as wild swamp reward guards
 
     HORDE_MACHINE_ONLY              = (HORDE_MACHINE_BOSS | HORDE_MACHINE_WATER_MONSTER
                                        | HORDE_MACHINE_CAPTIVE | HORDE_MACHINE_STATUE
@@ -2049,7 +2058,7 @@ enum hordeFlags {
                                        | HORDE_MACHINE_KENNEL | HORDE_VAMPIRE_FODDER
                                        | HORDE_MACHINE_LEGENDARY_ALLY | HORDE_MACHINE_THIEF
                                        | HORDE_MACHINE_GOBLIN_WARREN
-                                       | HORDE_SACRIFICE_TARGET),
+                                       | HORDE_SACRIFICE_TARGET | HORDE_MACHINE_WILD_SWAMP | HORDE_MACHINE_WILD_SWAMP_GUARDS),
 };
 
 enum monsterBehaviorFlags {
@@ -2085,6 +2094,7 @@ enum monsterBehaviorFlags {
     MONST_ALWAYS_USE_ABILITY        = Fl(29),   // monster will never fail to use special ability if eligible (no random factor)
                                                 // summoning does NOT respect MONST_ALWAYS_USE_ABILITY
     MONST_NO_POLYMORPH              = Fl(30),   // monster cannot result from a polymorph spell (liches, phoenixes and Warden of Yendor)
+    // MONST_IMMOBILE_ATTACKS          = Fl(31),   // monster can perform melee attacks on adjacent foes while it has MONST_IMMOBILE
 
     NEGATABLE_TRAITS                = (MONST_INVISIBLE | MONST_DEFEND_DEGRADE_WEAPON | MONST_IMMUNE_TO_WEAPONS | MONST_FLIES
                                        | MONST_FLITS | MONST_IMMUNE_TO_FIRE | MONST_REFLECT_50 | MONST_FIERY | MONST_MAINTAINS_DISTANCE),
@@ -2683,6 +2693,7 @@ enum machineTypes {
     MT_REWARD_ASTRAL_PORTAL,
     MT_REWARD_GOBLIN_WARREN,
     MT_REWARD_SENTINEL_SANCTUARY,
+    MT_REWARD_WILD_SWAMP,
 
     // Amulet holder:
     MT_AMULET_AREA,

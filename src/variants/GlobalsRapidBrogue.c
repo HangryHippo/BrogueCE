@@ -286,6 +286,17 @@ const blueprint blueprintCatalog_RapidBrogue[] = {
         {0,         0,          0,              {4, 6},     4,          0,          -1,         MK_GUARDIAN,    1,              0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {0, 2},     0,          0,          -1,         MK_WINGED_GUARDIAN, 1,          0,          0,          MF_TREAT_AS_BLOCKING},
         {0,         0,          0,              {2,3},      2,          (SCROLL | POTION), -1,  0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
+    {"Wild swamp",
+    {2, 5},            {100, 200}, 15, 9,              DP_WILD_SWAMP, (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_PURGE_INTERIOR | BP_PURGE_LIQUIDS | BP_SURROUND_WITH_WALLS), {
+        {0,         WILD_SWAMP_WALL,DUNGEON,    {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
+        {0,         WILD_SWAMP_VINE,DUNGEON,    {40,60},    1,          0,          -1,         0,              1,              0,          0,          (MF_NOT_IN_HALLWAY)},
+        {0,         WILD_SWAMP_VINE,DUNGEON,    {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING)},
+        {DF_SWAMP,  0,          0,              {50,50},    0,          0,          -1,         0,              0,              0,          0,          0},
+        {0,         PEDESTAL, DUNGEON,          {1,1},      1,          (SCROLL),   SCROLL_ENCHANTING,0,        2,              HORDE_MACHINE_WILD_SWAMP_GUARDS,(ITEM_KIND_AUTO_ID),  (MF_GENERATE_HORDE | MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,         PEDESTAL, DUNGEON,          {1,1},      1,          (POTION),   POTION_LIFE,0,              2,              HORDE_MACHINE_WILD_SWAMP_GUARDS,(ITEM_KIND_AUTO_ID),  (MF_GENERATE_HORDE | MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
+        {0,         0,          0,              {5,8},      5,          0,          -1,         0,              2,              HORDE_MACHINE_WILD_SWAMP,0,(MF_GENERATE_HORDE | MF_NOT_IN_HALLWAY | MF_MONSTER_SLEEPING)},
+        {0,         0,          0,              {5,8},      1,          0,          -1,         0,              2,              HORDE_MACHINE_WILD_SWAMP_GUARDS,0,(MF_GENERATE_HORDE | MF_NOT_IN_HALLWAY)},
+        {0,         0,          0,              {2,3},      2,          (WEAPON|ARMOR), -1,     0,              1,              0,          0,          (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
 
     // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
@@ -941,6 +952,23 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             3,      5,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},10,17,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    1,      3,      10,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN | HORDE_LEADER_CAPTIVE},
+
+    // wild swamp
+    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,      50,    0,              0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_MONKEY,         1,      {MK_MONKEY},                            {{2,4,1}},                      2,      4,      20,    0,              0,              HORDE_MACHINE_WILD_SWAMP},        
+    {MK_TOAD,           0,      {0},                                    {{0}},                          2,      4,     100,    0,              0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_EEL,            0,      {0},                                    {{0}},                          1,      5,     100,    MUD,            0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    3,      5,      70,    MUD,            0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_CENTIPEDE,      0,      {0},                                    {{0}},                          3,      5,     100,    0,              0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_VAMPIRE_BAT,    0,      {0},                                    {{0}},                          2,      4,     100,    0,              0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_VAMPIRE_BAT,    1,      {MK_VAMPIRE_BAT},                       {{1, 2, 1}},                    2,      4,     100,    0,              0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_BOG_MONSTER,    0,      {0},                                    {{0}},                          3,      5,     100,    MUD,            0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_BOG_MONSTER,    1,      {MK_BOG_MONSTER},                       {{2, 4, 1}},                    4,      6,     100,    MUD,            0,              HORDE_MACHINE_WILD_SWAMP},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          4,      5,     100,    MUD,            0,              HORDE_MACHINE_WILD_SWAMP},
+
+    // wild swamp guardians -- separate from normal spawns
+    {MK_MANEATER,       1,      {MK_MANEATER},                          {{4,6,1}},                      2,      5,     100,    0,              0,              HORDE_MACHINE_WILD_SWAMP_GUARDS},
+
 };
 
 const char *mainMenuTitle_RapidBrogue =
