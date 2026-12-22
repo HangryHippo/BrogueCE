@@ -2492,7 +2492,7 @@ void itemDetails(char *buf, const item *theItem) {
                         FP_DIV(staffChargeDuration(theItem), 10 * ringWisdomMultiplier(new * FP_FACTOR)));
                 strcat(buf, buf2);
             } else {
-                strcat(buf, " ");
+                strcat(buf, "\n\n");
             }
 
             if (theItem->lastUsed[0] > 0 && theItem->lastUsed[1] > 0 && theItem->lastUsed[2] > 0) {
