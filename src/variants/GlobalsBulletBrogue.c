@@ -1051,6 +1051,8 @@ const gameConstants bulletBrogueGameConst = {
     .armorDelayToAutoID = 120,
     .ringDelayToAutoID = 120,
 
+    .cursedItemDuration = 125,
+
     .fallDamageMin = 8,
     .fallDamageMax = 10,
 
