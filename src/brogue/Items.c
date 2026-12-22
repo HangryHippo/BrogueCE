@@ -2032,17 +2032,18 @@ void itemDetails(char *buf, const item *theItem) {
         case WEAPON:
         case ARMOR:
             // enchanted? strength modifier?
+            strcat(buf, "\n\n");    // start a new paragraph unconditionally to prevent formatting issues
             if ((theItem->flags & ITEM_IDENTIFIED) || rogue.playbackOmniscience) {
                 if (theItem->enchant1) {
                     if (theItem->enchant1 > 0) {
-                        sprintf(buf2, "\n\nThe %s bear%s an intrinsic enchantment of %s+%i%s",
+                        sprintf(buf2, "The %s bear%s an intrinsic enchantment of %s+%i%s",
                                 theName,
                                 (singular ? "s" : ""),
                                 goodColorEscape,
                                 theItem->enchant1,
                                 whiteColorEscape);
                     } else {
-                        sprintf(buf2, "\n\nThe %s bear%s an intrinsic penalty of %s%i%s",
+                        sprintf(buf2, "The %s bear%s an intrinsic penalty of %s%i%s",
                                 theName,
                                 (singular ? "s" : ""),
                                 badColorEscape,
@@ -2050,7 +2051,7 @@ void itemDetails(char *buf, const item *theItem) {
                                 whiteColorEscape);
                     }
                 } else {
-                    sprintf(buf2, "\n\nThe %s bear%s no intrinsic enchantment",
+                    sprintf(buf2, "The %s bear%s no intrinsic enchantment",
                             theName,
                             (singular ? "s" : ""));
                 }
@@ -2071,14 +2072,14 @@ void itemDetails(char *buf, const item *theItem) {
                 }
             } else {
                 if ((theItem->enchant1 > 0) && (theItem->flags & ITEM_MAGIC_DETECTED)) {
-                    sprintf(buf2, "\n\nYou can feel an %saura of benevolent magic%s radiating from the %s. ",
+                    sprintf(buf2, "You can feel an %saura of benevolent magic%s radiating from the %s. ",
                             goodColorEscape,
                             whiteColorEscape,
                             theName);
                     strcat(buf, buf2);
                 }
                 if (strengthModifier(theItem)) {
-                    sprintf(buf2, "\n\nThe %s %s%s a %s%s%+.2f%s because of your %s strength. ",
+                    sprintf(buf2, "The %s %s%s a %s%s%+.2f%s because of your %s strength. ",
                             theName,
                             ((theItem->enchant1 > 0) && (theItem->flags & ITEM_MAGIC_DETECTED) ? "also " : ""),
                             (singular ? "carries" : "carry"),
@@ -2088,11 +2089,6 @@ void itemDetails(char *buf, const item *theItem) {
                             whiteColorEscape,
                             (strengthModifier(theItem) > 0 ? "excess" : "inadequate"));
                     strcat(buf, buf2);
-                }
-                // Is neither of the above two conditionals true? Add a space to compensate for the lack of a trailing space
-                // in the item's description from the itemTable and the lack of a leading space in the next piece of text.
-                if (!((theItem->enchant1 > 0 && (theItem->flags & ITEM_MAGIC_DETECTED)) || strengthModifier(theItem))) {
-                    strcat(buf, " ");
                 }
 
                 if (theItem->category & WEAPON) {
