@@ -250,6 +250,8 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
                            * ((theItem->flags & ITEM_ATTACKS_STAGGER) ? 2 : 1)
                            / ((theItem->flags & ITEM_ATTACKS_QUICKLY) ? 2 : 1)
                            / ((theItem->flags & ITEM_ATTACKS_EXTEND) ? 2 : 1)
+                           // swords buffed to have the runic generation chance of daggers
+                           + ((itemKind == SWORD ? (weaponTable[SWORD].range.lowerBound - weaponTable[DAGGER].range.lowerBound) : 0))
                            > theItem->damage.lowerBound) {
                     // give it a good runic; lower damage items are more likely to be runic
                     theItem->enchant2 = rand_range(0, NUMBER_GOOD_WEAPON_ENCHANT_KINDS - 1);

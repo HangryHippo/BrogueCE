@@ -1,0 +1,1 @@
+Daggers no longer spawn and are now only a starting item. Swords now have the same runic spawn chance and proc chance of daggers.
