@@ -321,9 +321,16 @@ short runicWeaponChance(const item *theItem, boolean customEnchantLevel, fixpt e
         enchantLevel = netEnchant(theItem);
     }
 
-    // Innately high-damage weapon types are less likely to trigger runic effects.
-    adjustedBaseDamage = (tableForItemCategory(theItem->category)[theItem->kind].range.lowerBound
-                          + tableForItemCategory(theItem->category)[theItem->kind].range.upperBound) / 2;
+    // Swords receive the dagger's proc chance to have it fill a niche of high runic proc rate for non-mace weapons,
+    // since daggers no longer spawn anymore. Also makes it competitive with other weapon types, especially axes.
+    if (theItem->kind == SWORD) {
+        adjustedBaseDamage = (tableForItemCategory(theItem->category)[DAGGER].range.lowerBound
+                          + tableForItemCategory(theItem->category)[DAGGER].range.upperBound) / 2;
+    } else {
+        // Innately high-damage weapon types are less likely to trigger runic effects.
+        adjustedBaseDamage = (tableForItemCategory(theItem->category)[theItem->kind].range.lowerBound
+                            + tableForItemCategory(theItem->category)[theItem->kind].range.upperBound) / 2;
+    }
 
     if (theItem->flags & ITEM_ATTACKS_STAGGER) {
         adjustedBaseDamage /= 2; // Normalize as though they attacked once per turn instead of every other turn.
