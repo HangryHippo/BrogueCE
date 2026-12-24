@@ -495,15 +495,9 @@ static short dialogCreateItemChooseStaffOfSummoningMinion(void) {
         return 0;
     }
 
-    //for (i = 0; i < gameConst->numberStaffMinions; i++) {
-    //    strcpy(buttonText, monsterCatalog[staffMinionCatalog[i].minionID].monsterName);
-    //    initializeCreateItemButton(&(buttons[i]), buttonText);
-    //}
-    //return dialogSelectEntryFromList(buttons, i, "Choose a staff of summoning minion:");
-
     selectedMonster+= monsterOffset; 
 
-    // Choose a mutation // a future consideration?
+// Choosing mutations as a future consideration?
 //    if (!(theMonster->info.flags & MONST_NEVER_MUTATED) && !(theMonster->info.abilityFlags & MA_NEVER_MUTATED)) {
 //         dialogCreateMonsterChooseMutation(theMonster);
 //  }

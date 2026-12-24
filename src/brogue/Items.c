@@ -342,9 +342,6 @@ item *makeItemInto(item *theItem, unsigned long itemCategory, short itemKind) {
                 theItem->enchant3 = MK_SPECTRAL_BLADE;
             } else if (itemKind == STAFF_SUMMONING) {
                 theItem->enchant3 = chooseSummoningStaffMinion();
-            } else if (itemKind == STAFF_DISTRACTION) {
-                theItem->enchant3 = MK_DECOY;
-            }
             break;
         case WAND:
             if (itemKind < 0) {
@@ -6668,11 +6665,7 @@ static boolean useStaffOrWand(item *theItem) {
         maxDistance = -1;
     }
 
-    if ((theItem->category & STAFF) && ((theItem->kind == STAFF_SUMMONING) || (theItem->kind == STAFF_CONJURATION) || theItem->kind == STAFF_DISTRACTION)) {
-        theBolt.boltMinion = theItem->enchant3;
-    } else {
-        theBolt.boltMinion = 0;
-    }
+    theBolt.boltMinion = theItem->enchant3;
 
     boolean boltKnown = tableForItemCategory(theItem->category)[theItem->kind].identified;
     pos originLoc = player.loc;
