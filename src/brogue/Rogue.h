@@ -1065,6 +1065,8 @@ enum monsterTypes {
     MK_PHOENIX_EGG,
     MK_ANCIENT_SPIRIT,
 
+    MK_ANCIENT_DRAGON,
+
     NUMBER_MONSTER_KINDS
 };
 

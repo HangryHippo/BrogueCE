@@ -805,7 +805,8 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_KRAKEN,         1,      {MK_KRAKEN},                            {{5, 10, 2}},                   7,     DEEPEST_LEVEL,    100,        DEEP_WATER},
     {MK_TENTACLE_HORROR,2,      {MK_TENTACLE_HORROR, MK_REVENANT},      {{1, 3, 1}, {2, 4, 1}},         8,     DEEPEST_LEVEL,    20},
     {MK_DRAGON,         1,      {MK_DRAGON},                            {{3, 5, 1}},                    8,     DEEPEST_LEVEL,    20},
-
+    {MK_ANCIENT_DRAGON, 0,      {0},                                    {{0}},                          9,     DEEPEST_LEVEL,    20},
+    
     // summons
     {MK_GOBLIN_CONJURER,1,      {MK_SPECTRAL_BLADE},                    {{3, 5, 1}},                    0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_DIES_ON_LEADER_DEATH},
     {MK_OGRE_SHAMAN,    1,      {MK_OGRE},                              {{1, 1, 1}},                    0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
@@ -815,7 +816,8 @@ const hordeType hordeCatalog_RapidBrogue[] = {
     {MK_PHYLACTERY,     1,      {MK_LICH},                              {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
     {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN},        {{1,1,1}, {3,4,1}},             0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_SUMMONED_AT_DISTANCE},
     {MK_PHOENIX_EGG,    1,      {MK_PHOENIX},                           {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
-
+    {MK_ANCIENT_DRAGON, 1,      {MK_DRAGON},                            {{2,3,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_SUMMONED_AT_DISTANCE},
+    
     // captives
     {MK_MONKEY,         1,      {MK_KOBOLD},                            {{1, 2, 1}},                    1,      1,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    1,      2,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
