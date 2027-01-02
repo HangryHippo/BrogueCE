@@ -40,8 +40,8 @@
 #include "Globals.h"
 #include "GlobalsSpeedBrogue.h"
 
-#define AMULET_LEVEL            13         // how deep before the amulet appears
-#define DEEPEST_LEVEL           20         // how deep the universe goes
+#define AMULET_LEVEL            16         // how deep before the amulet appears
+#define DEEPEST_LEVEL           25         // how deep the universe goes
 
 const color dominationColor_SpeedBrogue =       {0,     0,      100,    80,     25,         0,          0,      true};
 const color beckonColor_SpeedBrogue =           {10,    10,     10,     5,      5,          5,          50,     true};
@@ -93,7 +93,7 @@ const bolt boltCatalog_SpeedBrogue[] = {
 const feat featTable_SpeedBrogue[] = {
     {"Pure Mage",       "Ascend without using a weapon.",                           true},
     {"Pure Warrior",    "Ascend without using a staff, wand or charm.",             true},
-    {"Companion",       "Explore 6 new depths with an ally.",                       false},
+    {"Companion",       "Explore 8 new depths with an ally.",                       false},
     {"Specialist",      "Enchant an item to +16.",                                  false},
     {"Jellymancer",     "Obtain 90 jelly allies simultaneously.",                   false},
     {"Dragonslayer",    "Slay a dragon with a melee attack.",                       false},
@@ -102,7 +102,7 @@ const feat featTable_SpeedBrogue[] = {
 };
 
 // Number of lumenstones on each level past amulet
-const short lumenstoneDistribution_SpeedBrogue[DEEPEST_LEVEL - AMULET_LEVEL] = {4, 4, 4, 4, 4, 4, 1};
+const short lumenstoneDistribution_SpeedBrogue[DEEPEST_LEVEL - AMULET_LEVEL] = {3, 3, 3, 3, 3, 3, 3, 3, 1};
 
 // Relative generation probabilities of item categories
 //                                                        (GOLD,  SCROLL, POTION, STAFF,  WAND,   WEAPON, ARMOR,  FOOD,   RING,   CHARM,    AMULET,   GEM,    KEY)
@@ -112,62 +112,62 @@ const autoGenerator autoGeneratorCatalog_SpeedBrogue[] = {
 //   terrain                    layer   DF                          Machine                     reqDungeon  reqLiquid   >=Depth <=Depth          freq    minIncp minSlope    maxNumber
     // Ordinary features of the dungeon
     {0,                         0,      DF_GRANITE_COLUMN,          0,                          FLOOR,      NOTHING,    1,      DEEPEST_LEVEL,  60,     100,    0,          4},
-    {0,                         0,      DF_CRYSTAL_WALL,            0,                          WALL,       NOTHING,    7,      DEEPEST_LEVEL,  15,     -325,   50,         5},
-    {0,                         0,      DF_LUMINESCENT_FUNGUS,      0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  15,     -370,   140,         14},
-    {0,                         0,      DF_GRASS,                   0,                          FLOOR,      NOTHING,    0,      5,              0,      1100,   -180,        10},
-    {0,                         0,      DF_DEAD_GRASS,              0,                          FLOOR,      NOTHING,    2,      5,              0,      -160,   140,         10},
-    {0,                         0,      DF_DEAD_GRASS,              0,                          FLOOR,      NOTHING,    5,      7,              0,      1410,   -190,        10},
-    {0,                         0,      DF_BONES,                   0,                          FLOOR,      NOTHING,    6,      DEEPEST_LEVEL-1,30,     0,      0,          4},
+    {0,                         0,      DF_CRYSTAL_WALL,            0,                          WALL,       NOTHING,    9,      DEEPEST_LEVEL,  15,     -330,   40,         5},
+    {0,                         0,      DF_LUMINESCENT_FUNGUS,      0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  15,     -340,   110,        14},
+    {0,                         0,      DF_GRASS,                   0,                          FLOOR,      NOTHING,    0,      6,             0,      1010,   -135,        10},
+    {0,                         0,      DF_DEAD_GRASS,              0,                          FLOOR,      NOTHING,    2,      5,              0,      -200,   120,        10},
+    {0,                         0,      DF_DEAD_GRASS,              0,                          FLOOR,      NOTHING,    5,      8,             0,      1200,   -120,        10},
+    {0,                         0,      DF_BONES,                   0,                          FLOOR,      NOTHING,    7,      DEEPEST_LEVEL-1,30,     0,      0,          4},
     {0,                         0,      DF_RUBBLE,                  0,                          FLOOR,      NOTHING,    0,      DEEPEST_LEVEL-1,30,     0,      0,          4},
-    {0,                         0,      DF_FOLIAGE,                 0,                          FLOOR,      NOTHING,    0,      4,              15,     880,   -220,       10},
-    {0,                         0,      DF_FUNGUS_FOREST,           0,                          FLOOR,      NOTHING,    7,      DEEPEST_LEVEL,  30,     -685,   105,         12},
-    {0,                         0,      DF_BUILD_ALGAE_WELL,        0,                          FLOOR,      DEEP_WATER, 5,      DEEPEST_LEVEL,  50,     0,      0,          2},
-    {STATUE_INERT,              DUNGEON,0,                          0,                          WALL,       NOTHING,    3,      DEEPEST_LEVEL-1,5,      -100,   70,         3},
-    {STATUE_INERT,              DUNGEON,0,                          0,                          FLOOR,      NOTHING,    5,      DEEPEST_LEVEL-1,50,     0,      0,          3},
-    {TORCH_WALL,                DUNGEON,0,                          0,                          WALL,       NOTHING,    3,      DEEPEST_LEVEL-1,5,      -380,   200,         12},
+    {0,                         0,      DF_FOLIAGE,                 0,                          FLOOR,      NOTHING,    0,      4,              15,     992,   -664,        10},
+    {0,                         0,      DF_FUNGUS_FOREST,           0,                          FLOOR,      NOTHING,    8,      DEEPEST_LEVEL,  30,     -604,   78,         12},
+    {0,                         0,      DF_BUILD_ALGAE_WELL,        0,                          FLOOR,      DEEP_WATER, 6,      DEEPEST_LEVEL,  50,     0,      0,          2},
+    {STATUE_INERT,              DUNGEON,0,                          0,                          WALL,       NOTHING,    3,      DEEPEST_LEVEL-1,5,      -98,    54,         3},
+    {STATUE_INERT,              DUNGEON,0,                          0,                          FLOOR,      NOTHING,    6,      DEEPEST_LEVEL-1,50,     0,      0,          3},
+    {TORCH_WALL,                DUNGEON,0,                          0,                          WALL,       NOTHING,    3,      DEEPEST_LEVEL-1,5,      -196,   108,        12},
 
     // Pre-revealed traps
-    {GAS_TRAP_POISON,           DUNGEON,0,                          0,                          FLOOR,      NOTHING,    1,      2,              20,     0,      0,          1},
-    {NET_TRAP,                  DUNGEON,0,                          0,                          FLOOR,      NOTHING,    1,      3,              20,     0,      0,          1},
-    {0,                         0,      0,                          MT_PARALYSIS_TRAP_AREA,     FLOOR,      NOTHING,    1,      3,              20,     0,      0,          1},
+    {GAS_TRAP_POISON,           DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      2,              20,     0,      0,          1},
+    {NET_TRAP,                  DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      3,              20,     0,      0,          1},
+    {0,                         0,      0,                          MT_PARALYSIS_TRAP_AREA,     FLOOR,      NOTHING,    2,      3,              20,     0,      0,          1},
     {ALARM_TRAP,                DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      4,              20,     0,      0,          1},
-    {GAS_TRAP_CONFUSION,        DUNGEON,0,                          0,                          FLOOR,      NOTHING,    1,      5,              20,     0,      0,          1},
-    {FLAMETHROWER,              DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      6,              20,     0,      0,          1},
-    {FLOOD_TRAP,                DUNGEON,0,                          0,                          FLOOR,      NOTHING,    5,      7,              20,     0,      0,          1},
+    {GAS_TRAP_CONFUSION,        DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      6,             20,     0,      0,          1},
+    {FLAMETHROWER,              DUNGEON,0,                          0,                          FLOOR,      NOTHING,    2,      7,             20,     0,      0,          1},
+    {FLOOD_TRAP,                DUNGEON,0,                          0,                          FLOOR,      NOTHING,    6,      8,             20,     0,      0,          1},
 
     // Hidden traps
-    {GAS_TRAP_POISON_HIDDEN,    DUNGEON,0,                          0,                          FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {NET_TRAP_HIDDEN,           DUNGEON,0,                          0,                          FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {0,                         0,      0,                          MT_PARALYSIS_TRAP_HIDDEN_AREA, FLOOR,   NOTHING,    4,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {ALARM_TRAP_HIDDEN,         DUNGEON,0,                          0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,  20,     100,    0,          2},
-    {TRAP_DOOR_HIDDEN,          DUNGEON,0,                          0,                          FLOOR,      NOTHING,    5,      DEEPEST_LEVEL-1,  20,     100,    0,          2},
-    {GAS_TRAP_CONFUSION_HIDDEN, DUNGEON,0,                          0,                          FLOOR,      NOTHING,    6,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {FLAMETHROWER_HIDDEN,       DUNGEON,0,                          0,                          FLOOR,      NOTHING,    7,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {FLOOD_TRAP_HIDDEN,         DUNGEON,0,                          0,                          FLOOR,      NOTHING,    8,      DEEPEST_LEVEL-1,  20,     100,    0,          3},
-    {0,                         0,      0,                          MT_SWAMP_AREA,              FLOOR,      NOTHING,    1,      DEEPEST_LEVEL-1,  30,     0,      0,          2},
-    {0,                         0,      DF_SUNLIGHT,                0,                          FLOOR,      NOTHING,    0,      3,              15,     650,    -300,       10},
-    {0,                         0,      DF_DARKNESS,                0,                          FLOOR,      NOTHING,    1,      8,              15,     550,    -100,        10},
-    {STEAM_VENT,                DUNGEON,0,                          0,                          FLOOR,      NOTHING,    8,      DEEPEST_LEVEL-1,  30,     100,    0,          3},
+    {GAS_TRAP_POISON_HIDDEN,    DUNGEON,0,                          0,                          FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {NET_TRAP_HIDDEN,           DUNGEON,0,                          0,                          FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {0,                         0,      0,                          MT_PARALYSIS_TRAP_HIDDEN_AREA, FLOOR,   NOTHING,    4,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {ALARM_TRAP_HIDDEN,         DUNGEON,0,                          0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,20,     100,    0,          2},
+    {TRAP_DOOR_HIDDEN,          DUNGEON,0,                          0,                          FLOOR,      NOTHING,    5,      DEEPEST_LEVEL-1,20,     100,    0,          2},
+    {GAS_TRAP_CONFUSION_HIDDEN, DUNGEON,0,                          0,                          FLOOR,      NOTHING,    6,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {FLAMETHROWER_HIDDEN,       DUNGEON,0,                          0,                          FLOOR,      NOTHING,    8,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {FLOOD_TRAP_HIDDEN,         DUNGEON,0,                          0,                          FLOOR,      NOTHING,    9,      DEEPEST_LEVEL-1,20,     100,    0,          3},
+    {0,                         0,      0,                          MT_SWAMP_AREA,              FLOOR,      NOTHING,    1,      DEEPEST_LEVEL-1,30,     0,      0,          2},
+    {0,                         0,      DF_SUNLIGHT,                0,                          FLOOR,      NOTHING,    0,      3,              15,     500,    -250,       10},
+    {0,                         0,      DF_DARKNESS,                0,                          FLOOR,      NOTHING,    1,      9,              15,     497,    -83,        10},
+    {STEAM_VENT,                DUNGEON,0,                          0,                          FLOOR,      NOTHING,    9,      DEEPEST_LEVEL-1,30,     100,    0,          3},
     {CRYSTAL_WALL,              DUNGEON,0,                          0,                          WALL,       NOTHING,    DEEPEST_LEVEL,DEEPEST_LEVEL,100,0,      0,          600},
 
     // Dewars
-    {DEWAR_CAUSTIC_GAS,         DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  2,      0,      0,          2},
-    {DEWAR_CONFUSION_GAS,       DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  2,      0,      0,          2},
-    {DEWAR_PARALYSIS_GAS,       DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  2,      0,      0,          2},
-    {DEWAR_METHANE_GAS,         DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  2,      0,      0,          2},
+    {DEWAR_CAUSTIC_GAS,         DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,2,      0,      0,          2},
+    {DEWAR_CONFUSION_GAS,       DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,2,      0,      0,          2},
+    {DEWAR_PARALYSIS_GAS,       DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,2,      0,      0,          2},
+    {DEWAR_METHANE_GAS,         DUNGEON,DF_CARPET_AREA,             0,                          FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,2,      0,      0,          2},
 
     // Flavor machines
     {0,                         0,      DF_LUMINESCENT_FUNGUS,      0,                          FLOOR,      NOTHING,    DEEPEST_LEVEL,DEEPEST_LEVEL,100,0,      0,          200},
-    {0,                         0,      0,                          MT_BLOODFLOWER_AREA,        FLOOR,      NOTHING,    1,      15,              25,     150,    -20,        3},
+    {0,                         0,      0,                          MT_BLOODFLOWER_AREA,        FLOOR,      NOTHING,    1,      18,             25,     146,    -17,        3},
     {0,                         0,      0,                          MT_SHRINE_AREA,             FLOOR,      NOTHING,    3,      AMULET_LEVEL,   7,      0,      0,          1},
     {0,                         0,      0,                          MT_IDYLL_AREA,              FLOOR,      NOTHING,    1,      3,              15,     0,      0,          1},
-    {0,                         0,      0,                          MT_REMNANT_AREA,            FLOOR,      NOTHING,    5,      DEEPEST_LEVEL,  15,     0,      0,          2},
+    {0,                         0,      0,                          MT_REMNANT_AREA,            FLOOR,      NOTHING,    6,      DEEPEST_LEVEL,  15,     0,      0,          2},
     {0,                         0,      0,                          MT_DISMAL_AREA,             FLOOR,      NOTHING,    4,      DEEPEST_LEVEL,  12,     0,      0,          5},
-    {0,                         0,      0,                          MT_BRIDGE_TURRET_AREA,      FLOOR,      NOTHING,    3,      DEEPEST_LEVEL,  6,      0,      0,          2},
-    {0,                         0,      0,                          MT_LAKE_PATH_TURRET_AREA,   FLOOR,      NOTHING,    3,      DEEPEST_LEVEL,  6,      0,      0,          2},
-    {0,                         0,      0,                          MT_TRICK_STATUE_AREA,       FLOOR,      NOTHING,    3,      DEEPEST_LEVEL,  15,     0,      0,          3},
-    {0,                         0,      0,                          MT_SENTINEL_AREA,           FLOOR,      NOTHING,    6,      DEEPEST_LEVEL,  10,     0,      0,          2},
-    {0,                         0,      0,                          MT_WORM_AREA,               FLOOR,      NOTHING,    6,      DEEPEST_LEVEL,  12,     0,      0,          3},
+    {0,                         0,      0,                          MT_BRIDGE_TURRET_AREA,      FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,6,      0,      0,          2},
+    {0,                         0,      0,                          MT_LAKE_PATH_TURRET_AREA,   FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,6,      0,      0,          2},
+    {0,                         0,      0,                          MT_TRICK_STATUE_AREA,       FLOOR,      NOTHING,    3,      DEEPEST_LEVEL-1,15,     0,      0,          3},
+    {0,                         0,      0,                          MT_SENTINEL_AREA,           FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,10,     0,      0,          2},
+    {0,                         0,      0,                          MT_WORM_AREA,               FLOOR,      NOTHING,    4,      DEEPEST_LEVEL-1,12,     0,      0,          3},
 };
 
 const blueprint blueprintCatalog_SpeedBrogue[] = {
@@ -180,8 +180,8 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
 
     // -- REWARD ROOMS --
 
-    {"Mixed item library -- can check one item out at a time",
-    {1, 6},           {30, 50},   30,     6,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+{"Mixed item library -- can check one item out at a time",
+    {1, 7},           {30, 50},   30,     6,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)},
         {0,         ALTAR_CAGE_OPEN,DUNGEON,    {1,1},      1,          WAND,       -1,         0,              2,              0,          (ITEM_IS_KEY | ITEM_KIND_AUTO_ID | ITEM_PLAYER_AVOIDS), (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_IMPREGNABLE)},
@@ -189,7 +189,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         ALTAR_CAGE_OPEN,DUNGEON,    {2,3},      2,          (STAFF|RING|CHARM),-1,  0,              2,              0,          (ITEM_IS_KEY | ITEM_KIND_AUTO_ID | ITEM_MAX_CHARGES_KNOWN | ITEM_PLAYER_AVOIDS),    (MF_GENERATE_ITEM | MF_NO_THROWING_WEAPONS | MF_TREAT_AS_BLOCKING | MF_IMPREGNABLE)},
         {0,         STATUE_INERT,DUNGEON,       {2,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)}}},
     {"Single item category library -- can check one item out at a time",
-    {1, 6},           {30, 50},   15,     5,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+    {1, 7},           {30, 50},   15,     5,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)},
         {0,         ALTAR_CAGE_OPEN,DUNGEON,    {3,4},      3,          (RING),     -1,         0,              2,              0,          (ITEM_IS_KEY | ITEM_KIND_AUTO_ID | ITEM_MAX_CHARGES_KNOWN | ITEM_PLAYER_AVOIDS),    (MF_GENERATE_ITEM | MF_TREAT_AS_BLOCKING | MF_ALTERNATIVE | MF_IMPREGNABLE)},
@@ -204,7 +204,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)},
         {0,         STATUE_INERT,DUNGEON,       {2,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)}}},
     {"Guaranteed good permanent item on a glowing pedestal (runic weapon/armor or 2 staffs)",
-    {3, 8},           {10, 30},   30,     6,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+    {3, 9},           {10, 30},   30,     6,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         STATUE_INERT,DUNGEON,       {2,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)},
         {0,         PEDESTAL,   DUNGEON,        {1,1},      1,          (WEAPON),   -1,         0,              2,              0,          ITEM_IDENTIFIED,(MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_REQUIRE_GOOD_RUNIC | MF_NO_THROWING_WEAPONS | MF_TREAT_AS_BLOCKING)},
@@ -212,30 +212,30 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         PEDESTAL,   DUNGEON,        {2,2},      2,          (STAFF),    -1,         0,              2,              0,          (ITEM_KIND_AUTO_ID | ITEM_MAX_CHARGES_KNOWN),   (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)}}},
     {"Guaranteed good consumable item on glowing pedestals (scrolls of enchanting, potion of life)",
-    {5, AMULET_LEVEL},{10, 30},   30,     5,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+    {6, AMULET_LEVEL},{10, 30},   30,     5,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         STATUE_INERT,DUNGEON,       {1,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)},
         {0,         PEDESTAL,   DUNGEON,        {1,1},      1,          (SCROLL),   SCROLL_ENCHANTING, 0,       2,              0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING)},
         {0,         PEDESTAL,   DUNGEON,        {1,1},      1,          (POTION),   POTION_LIFE,0,              2,              0,          (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)}}},
     {"Commutation altars",
-    {7, AMULET_LEVEL},{10, 30},   50,     4,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+    {8, AMULET_LEVEL},{10, 30},   50,     4,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         STATUE_INERT,DUNGEON,       {1,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)},
         {DF_MAGIC_PIPING,COMMUTATION_ALTAR,DUNGEON,{2,2},   2,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)}}},
     {"Resurrection altar",
-    {7, AMULET_LEVEL},{10, 30},   30,     4,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
+    {8, AMULET_LEVEL},{10, 30},   30,     4,          0,                  (BP_ROOM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR | BP_IMPREGNABLE | BP_REWARD), {
         {0,         CARPET,     DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         STATUE_INERT,DUNGEON,       {1,3},      0,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_BUILD_IN_WALLS | MF_IMPREGNABLE)},
         {DF_MACHINE_FLOOR_TRIGGER_REPEATING, RESURRECTION_ALTAR,DUNGEON, {1,1}, 1, 0, -1,       0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_FAR_FROM_ORIGIN)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_BUILD_VESTIBULE)}}},
     {"Outsourced item -- same item possibilities as in the good permanent item reward room (plus charms), but directly adopted by 1-2 key machines.",
-    {3, 9},           {0, 0},     20,     4,          0,                  (BP_REWARD | BP_NO_INTERIOR_FLAG),  {
-        {0,         0,          0,              {1,1},      1,          (WEAPON),   -1,         0,              0,              0,          ITEM_IDENTIFIED,(MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_REQUIRE_GOOD_RUNIC | MF_NO_THROWING_WEAPONS | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
-        {0,         0,          0,              {1,1},      1,          (ARMOR),    -1,         0,              0,              0,          ITEM_IDENTIFIED,(MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_REQUIRE_GOOD_RUNIC | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
-        {0,         0,          0,              {2,2},      2,          (STAFF),    -1,         0,              0,              0,          ITEM_KIND_AUTO_ID, (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
-        {0,         0,          0,              {1,2},      1,          (CHARM),    -1,         0,              0,              0,          ITEM_KIND_AUTO_ID, (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)}}},
+    {3, 10},           {0, 0},     20,     4,          0,                  (BP_REWARD | BP_NO_INTERIOR_FLAG),  {
+        {0,         0,          0,              {1,1},      1,          (WEAPON),   -1,         0,              0,              0,          (ITEM_IDENTIFIED | ITEM_PLAYER_AVOIDS),(MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_REQUIRE_GOOD_RUNIC | MF_NO_THROWING_WEAPONS | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
+        {0,         0,          0,              {1,1},      1,          (ARMOR),    -1,         0,              0,              0,          (ITEM_IDENTIFIED | ITEM_PLAYER_AVOIDS),(MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_REQUIRE_GOOD_RUNIC | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
+        {0,         0,          0,              {2,2},      2,          (STAFF),    -1,         0,              0,              0,          (ITEM_KIND_AUTO_ID | ITEM_PLAYER_AVOIDS), (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)},
+        {0,         0,          0,              {1,2},      1,          (CHARM),    -1,         0,              0,              0,          (ITEM_KIND_AUTO_ID | ITEM_PLAYER_AVOIDS), (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_BUILD_ANYWHERE_ON_LEVEL)}}},
     {"Dungeon -- two allies chained up for the taking",
     {3, AMULET_LEVEL}, {30, 80},   12,     5,          0,                  (BP_ROOM | BP_REWARD),  {
         {0,         VOMIT,      SURFACE,        {2,2},      2,          0,          -1,         0,              2,              (HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE), 0, (MF_GENERATE_HORDE | MF_TREAT_AS_BLOCKING)},
@@ -252,7 +252,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {DF_BONES,  0,          0,              {3,5},      3,          0,          -1,         0,              1,              0,          0,          0},
         {0,         TORCH_WALL, DUNGEON,        {2,3},      2,          0,          0,          0,              1,              0,          0,          (MF_BUILD_IN_WALLS)}}},
     {"Vampire lair -- allies locked in cages and chained in a hidden room with a vampire in a coffin; vampire has one cage key.",
-    {5, AMULET_LEVEL},{50, 80},   5,      4,          0,                  (BP_ROOM | BP_REWARD | BP_SURROUND_WITH_WALLS | BP_PURGE_INTERIOR), {
+    {6, AMULET_LEVEL},{50, 80},   5,      4,          0,                  (BP_ROOM | BP_REWARD | BP_SURROUND_WITH_WALLS | BP_PURGE_INTERIOR), {
         {DF_AMBIENT_BLOOD,0,    0,              {1,2},      1,          0,          -1,         0,              2,              (HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE), 0, (MF_GENERATE_HORDE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
         {DF_AMBIENT_BLOOD,MONSTER_CAGE_CLOSED,DUNGEON,{2,4},2,          0,          -1,         0,              2,              (HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE), 0, (MF_GENERATE_HORDE | MF_TREAT_AS_BLOCKING | MF_IMPREGNABLE | MF_NOT_IN_HALLWAY)},
         {DF_TRIGGER_AREA,COFFIN_CLOSED,0,       {1,1},      1,          KEY,        KEY_CAGE,   MK_VAMPIRE,     1,              0,          (ITEM_IS_KEY | ITEM_PLAYER_AVOIDS),(MF_GENERATE_ITEM | MF_SKELETON_KEY | MF_MONSTER_TAKE_ITEM | MF_MONSTERS_DORMANT | MF_FAR_FROM_ORIGIN | MF_KEY_DISPOSABLE)},
@@ -262,7 +262,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {DF_LUMINESCENT_FUNGUS, ALTAR_KEYHOLE, DUNGEON, {1,1}, 1,       KEY,        KEY_PORTAL, 0,              2,              0,          (ITEM_IS_KEY | ITEM_PLAYER_AVOIDS),(MF_GENERATE_ITEM | MF_NOT_IN_HALLWAY | MF_NEAR_ORIGIN | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_KEY_DISPOSABLE)},
         {DF_LUMINESCENT_FUNGUS, PORTAL, DUNGEON,{1,1},      1,          0,          -1,         0,              2,              HORDE_MACHINE_LEGENDARY_ALLY,0, (MF_GENERATE_HORDE | MF_MONSTERS_DORMANT | MF_FAR_FROM_ORIGIN)}}},
     {"Goblin warren",
-    {3, 8},           {100, 200}, 15,     9,          DP_GOBLIN_WARREN,   (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR),    {
+    {3, 9},           {100, 200}, 15,     9,          DP_GOBLIN_WARREN,   (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR),    {
         {0,         MUD_FLOOR,  DUNGEON,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         MUD_DOORWAY,DUNGEON,        {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN)},
         {0,         MUD_WALL,   DUNGEON,        {1,1},      100,        0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
@@ -273,7 +273,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {DF_HAY,    0,          0,              {10, 15},   1,          0,          -1,         0,              1,              0,          0,          (MF_NOT_IN_HALLWAY)},
         {DF_JUNK,   0,          0,              {7, 12},    1,          0,          -1,         0,              1,              0,          0,          (MF_NOT_IN_HALLWAY)}}},
     {"Sentinel sanctuary",
-    {5, 12},           {100, 200}, 15,  10,           DP_SENTINEL_SANCTUARY, (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR), {
+    {6, 14},           {100, 200}, 15,  10,           DP_SENTINEL_SANCTUARY, (BP_ROOM | BP_REWARD | BP_MAXIMIZE_INTERIOR | BP_REDESIGN_INTERIOR), {
         {0,         MARBLE_FLOOR,DUNGEON,       {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         CRYSTAL_WALL,DUNGEON,       {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_BUILD_IN_WALLS | MF_EVERYWHERE)},
         {0,         PEDESTAL, DUNGEON, {1,1},   1,          (SCROLL),   SCROLL_ENCHANTING,0,    2,              0,              (ITEM_KIND_AUTO_ID),    (MF_GENERATE_ITEM | MF_ALTERNATIVE | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
@@ -287,7 +287,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
 
     // -- AMULET HOLDER --
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
-    {5, AMULET_LEVEL},{35, 40},   0,      4,          0,                  (BP_PURGE_INTERIOR | BP_OPEN_INTERIOR), {
+    {6, AMULET_LEVEL},{35, 40},   0,      4,          0,                  (BP_PURGE_INTERIOR | BP_OPEN_INTERIOR), {
         {DF_LUMINESCENT_FUNGUS, AMULET_SWITCH, DUNGEON, {1,1}, 1,       AMULET,     -1,         0,              2,              0,          0,          (MF_GENERATE_ITEM | MF_NEAR_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
         {0,         FUNGUS_FOREST,SURFACE,      {2,3},      0,          0,          -1,         0,              2,              0,          0,          MF_NOT_IN_HALLWAY},
         {0,         STATUE_INSTACRACK,DUNGEON,  {1,1},      1,          0,          -1,         MK_WARDEN_OF_YENDOR,1,          0,          0,          (MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_MONSTERS_DORMANT | MF_FAR_FROM_ORIGIN | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_IMPREGNABLE)},
@@ -299,13 +299,13 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
     {1, AMULET_LEVEL}, {1, 1},     100,        1,      0,                  (BP_VESTIBULE), {
         {0,         LOCKED_DOOR, DUNGEON,       {1,1},      1,          KEY,        KEY_DOOR,   0,              1,              0,          (ITEM_IS_KEY | ITEM_PLAYER_AVOIDS), (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_GENERATE_ITEM | MF_OUTSOURCE_ITEM_TO_MACHINE | MF_KEY_DISPOSABLE | MF_IMPREGNABLE)}}},
     {"Plain secret door",
-    {1, AMULET_LEVEL}, {1, 1},     1,      1,          0,                  (BP_VESTIBULE), {
+    {2, AMULET_LEVEL}, {1, 1},     1,      1,          0,                  (BP_VESTIBULE), {
         {0,         SECRET_DOOR, DUNGEON,       {1,1},      1,          0,          0,          0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING)}}},
     {"Lever and either an exploding wall or a portcullis",
     {2, AMULET_LEVEL}, {1, 1},     8,      3,          0,                  (BP_VESTIBULE), {
         {0,         WORM_TUNNEL_OUTER_WALL,DUNGEON,{1,1},   1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_IMPREGNABLE | MF_ALTERNATIVE)},
         {0,         PORTCULLIS_CLOSED,DUNGEON,  {1,1},      1,          0,          0,          0,              3,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING | MF_IMPREGNABLE | MF_ALTERNATIVE)},
-        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL)}}},
+        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_IMPREGNABLE)}}},
     {"Flammable barricade in the doorway -- burn the wooden barricade to enter",
     {1, 3},            {1, 1},     10,     3,          0,                  (BP_VESTIBULE), {
         {0,         WOODEN_BARRICADE,DUNGEON,   {1,1},      1,          0,          0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_BUILD_AT_ORIGIN)},
@@ -367,7 +367,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         MACHINE_PARALYSIS_VENT_HIDDEN,DUNGEON,{1,1},1,      0,          -1,         0,              2,              0,          0,          (MF_FAR_FROM_ORIGIN | MF_NOT_IN_HALLWAY)},
         {0,         RAT_TRAP_WALL_DORMANT,DUNGEON,{10,20},  5,          0,          -1,         MK_RAT,         1,              0,          0,          (MF_MONSTERS_DORMANT | MF_BUILD_IN_WALLS | MF_NOT_ON_LEVEL_PERIMETER)}}},
     {"Fun with fire -- trigger the fire trap and coax the fire over to the wooden barricade surrounding the altar and key",
-    {2, 5},           {80, 100},  10,     6,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR), {
+    {2, 6},           {80, 100},  10,     6,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR), {
         {DF_SURROUND_WOODEN_BARRICADE,ALTAR_INERT,DUNGEON,{1,1},1,      0,          -1,         0,              3,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         GRASS,      SURFACE,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE | MF_ALTERNATIVE)},
         {DF_SWAMP,  0,          0,              {4,4},      2,          0,          -1,         0,              2,              0,          0,          (MF_ALTERNATIVE | MF_FAR_FROM_ORIGIN)},
@@ -388,7 +388,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {DF_DEEP_WATER_POOL,0,  0,              {4, 4},     1,          0,          -1,         0,              4,              HORDE_MACHINE_WATER_MONSTER,0,MF_GENERATE_HORDE},
         {DF_GRASS,  FOLIAGE,    SURFACE,        {3, 4},     3,          0,          -1,         0,              1,              0,          0,          0}}},
     {"Thief area -- empty altar, monster with item, permanently fleeing.",
-     {2, AMULET_LEVEL}, {15, 20},   10,     2,          0,                  (BP_ADOPT_ITEM),    {
+    {2, AMULET_LEVEL}, {15, 20},   10,     2,          0,                  (BP_ADOPT_ITEM),    {
         {DF_LUMINESCENT_FUNGUS, ALTAR_INERT,DUNGEON,{1,1},  1,          0,          -1,         0,              2,              HORDE_MACHINE_THIEF,0,          (MF_ADOPT_ITEM | MF_BUILD_AT_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_GENERATE_HORDE | MF_MONSTER_TAKE_ITEM | MF_MONSTER_FLEEING)},
         {0,         STATUE_INERT,0,             {3, 5},     2,          0,          -1,         0,              2,              0,          0,          (MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)}}},
     {"Collapsing floor area -- key on an altar in an area; take key to cause the floor of the area to collapse",
@@ -402,14 +402,14 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         TRAP_DOOR_HIDDEN,DUNGEON,   {30, 40},   1,          0,          -1,         0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {0,         SECRET_DOOR,DUNGEON,        {1,1},      1,          0,          0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_BUILD_AT_ORIGIN)}}},
     {"Levitation challenge -- key on an altar, room filled with pit, levitation or lever elsewhere on level, bridge appears when you grab the key/lever.",
-    {1, 7},           {75, 120},  10,     9,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_OPEN_INTERIOR | BP_SURROUND_WITH_WALLS),  {
+    {1, 8},           {75, 120},  10,     9,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_OPEN_INTERIOR | BP_SURROUND_WITH_WALLS),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              3,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         TORCH_WALL, DUNGEON,        {1,4},      0,          0,          0,          0,              1,              0,          0,          (MF_BUILD_IN_WALLS)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              3,              0,          0,          MF_BUILD_AT_ORIGIN},
         {DF_ADD_DORMANT_CHASM_HALO, CHASM,LIQUID,{120, 120},1,          0,          -1,         0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {DF_ADD_DORMANT_CHASM_HALO, CHASM_WITH_HIDDEN_BRIDGE,LIQUID,{1,1},1,0,      0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_EVERYWHERE)},
         {0,         0,          0,              {1,1},      1,          POTION,     POTION_LEVITATION, 0,       1,              0,          0,          (MF_GENERATE_ITEM | MF_BUILD_ANYWHERE_ON_LEVEL | MF_NOT_IN_HALLWAY | MF_ALTERNATIVE)},
-        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_ALTERNATIVE)}}},
+        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_ALTERNATIVE | MF_IMPREGNABLE)}}},
     {"Web climbing -- key on an altar, room filled with pit, spider at altar to shoot webs, bridge appears when you grab the key",
     {4, AMULET_LEVEL}, {55, 90},   10,     7,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_OPEN_INTERIOR | BP_SURROUND_WITH_WALLS),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         MK_SPIDER,      3,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING | MF_IN_VIEW_OF_ORIGIN)},
@@ -418,16 +418,16 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {DF_ADD_DORMANT_CHASM_HALO, CHASM,LIQUID,   {120, 120}, 1,      0,          -1,         0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {DF_ADD_DORMANT_CHASM_HALO, CHASM_WITH_HIDDEN_BRIDGE,LIQUID,{1,1},1,0,      0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_EVERYWHERE)}}},
     {"Lava moat room -- key on an altar, room filled with lava, levitation/fire immunity/lever elsewhere on level, lava retracts when you grab the key/lever",
-    {2, 7},           {75, 120},  7,      7,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR),  {
+    {2, 8},           {75, 120},  7,      7,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS | BP_OPEN_INTERIOR),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         0,          0,              {1,1},      1,          0,          0,          0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN)},
         {0,         LAVA,       LIQUID,         {60,60},    1,          0,          0,          0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {DF_LAVA_RETRACTABLE, LAVA_RETRACTABLE, LIQUID, {1,1}, 1,       0,          0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_EVERYWHERE)},
         {0,         0,          0,              {1,1},      1,          POTION,     POTION_LEVITATION, 0,       1,              0,          0,          (MF_GENERATE_ITEM | MF_BUILD_ANYWHERE_ON_LEVEL | MF_NOT_IN_HALLWAY | MF_ALTERNATIVE)},
         {0,         0,          0,              {1,1},      1,          POTION,     POTION_FIRE_IMMUNITY, 0,    1,              0,          0,          (MF_GENERATE_ITEM | MF_BUILD_ANYWHERE_ON_LEVEL | MF_NOT_IN_HALLWAY | MF_ALTERNATIVE)},
-        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_ALTERNATIVE)}}},
+        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_ALTERNATIVE | MF_IMPREGNABLE)}}},
     {"Lava moat area -- key on an altar, surrounded with lava, levitation/fire immunity elsewhere on level, lava retracts when you grab the key",
-    {2, 7},           {40, 60},   3,      5,          0,                  (BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_OPEN_INTERIOR | BP_TREAT_AS_BLOCKING),  {
+    {2, 8},           {40, 60},   3,      5,          0,                  (BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_OPEN_INTERIOR | BP_TREAT_AS_BLOCKING),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_BUILD_AT_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         LAVA,       LIQUID,         {60,60},    1,          0,          0,          0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {DF_LAVA_RETRACTABLE, LAVA_RETRACTABLE, LIQUID, {1,1}, 1,       0,          0,          0,              1,              0,          0,          (MF_PERMIT_BLOCKING | MF_EVERYWHERE)},
@@ -440,7 +440,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         TRAP_DOOR_HIDDEN,DUNGEON,   {1,1},      1,          0,          -1,         0,              2,              0,          0,          MF_ALTERNATIVE},
         {0,         0,          0,              {1,1},      1,          SCROLL,     SCROLL_TELEPORT, 0,         2,              0,          0,          (MF_GENERATE_ITEM | MF_NOT_IN_HALLWAY | MF_ALTERNATIVE)},
         {0,         0,          0,              {1,1},      1,          POTION,     POTION_DESCENT, 0,          2,              0,          0,          (MF_GENERATE_ITEM | MF_NOT_IN_HALLWAY | MF_ALTERNATIVE)},
-        {0,         WALL_LEVER_HIDDEN_DORMANT,DUNGEON,{1,1},1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS)},
+        {0,         WALL_LEVER_HIDDEN_DORMANT,DUNGEON,{1,1},1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IMPREGNABLE)},
         {0,         PORTCULLIS_DORMANT,DUNGEON,{1,1},       1,          0,          0,          0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING)}}},
     {"Explosive situation -- key on an altar; take key to cause a methane gas vent to appear and a pilot light to ignite",
     {4, AMULET_LEVEL}, {80, 90},   10,     5,          0,                  (BP_ROOM | BP_PURGE_LIQUIDS | BP_SURROUND_WITH_WALLS | BP_ADOPT_ITEM),  {
@@ -458,7 +458,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         DEAD_GRASS, SURFACE,        {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         PILOT_LIGHT_DORMANT,DUNGEON,{1,1},      1,          0,          -1,         0,              1,              0,          0,          MF_NEAR_ORIGIN | MF_BUILD_IN_WALLS}}},
     {"Statuary -- key on an altar, area full of statues; take key to cause statues to burst and reveal monsters",
-    {5, AMULET_LEVEL},{35, 90},   10,     2,          0,                  (BP_ADOPT_ITEM | BP_NO_INTERIOR_FLAG),  {
+    {6, AMULET_LEVEL},{35, 90},   10,     2,          0,                  (BP_ADOPT_ITEM | BP_NO_INTERIOR_FLAG),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_NEAR_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
         {0,         STATUE_DORMANT,DUNGEON,     {3,5},      3,          0,          -1,         0,              2,              HORDE_MACHINE_STATUE,0, (MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_GENERATE_HORDE | MF_MONSTERS_DORMANT | MF_FAR_FROM_ORIGIN)}}},
     {"Guardian water puzzle -- key held by a guardian, flood trap in the room, glyphs scattered. Lure the guardian into the water to have him drop the key.",
@@ -499,11 +499,11 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         0,          0,              {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_BUILD_AT_ORIGIN)},
         {0,         MACHINE_GLYPH,DUNGEON,      {3,5},      2,          0,          -1,         0,              2,              0,          0,          (MF_TREAT_AS_BLOCKING)}}},
     {"Worms in the walls -- key on altar; take key to cause underworms to burst out of the walls",
-    {6, AMULET_LEVEL}, {7, 7},     7,      2,          0,                  (BP_ADOPT_ITEM),    {
+    {7,AMULET_LEVEL}, {7, 7},     7,      2,          0,                  (BP_ADOPT_ITEM),    {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_NEAR_ORIGIN | MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY)},
         {0,         WALL_MONSTER_DORMANT,DUNGEON,{5,8},     5,          0,          -1,         MK_UNDERWORM,   1,              0,          0,          (MF_MONSTERS_DORMANT | MF_BUILD_IN_WALLS | MF_NOT_ON_LEVEL_PERIMETER)}}},
     {"Mud pit -- key on an altar, room full of mud, take key to cause bog monsters to spawn in the mud",
-    {6, AMULET_LEVEL},{40, 90},   10,     3,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_SURROUND_WITH_WALLS | BP_PURGE_LIQUIDS),  {
+    {7, AMULET_LEVEL},{40, 90},   10,     3,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_SURROUND_WITH_WALLS | BP_PURGE_LIQUIDS),  {
         {DF_SWAMP,      0,      0,              {5,5},      0,          0,          -1,         0,              1,              0,          0,          0},
         {DF_SWAMP,  ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {DF_MUD_DORMANT,0,      0,              {3,4},      3,          0,          -1,         0,              1,              HORDE_MACHINE_MUD,0,    (MF_GENERATE_HORDE | MF_MONSTERS_DORMANT)}}},
@@ -513,9 +513,9 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         ELECTRIC_CRYSTAL_OFF,DUNGEON,{3,4},     3,          0,          -1,         0,              3,              0,          0,          (MF_NOT_IN_HALLWAY | MF_IMPREGNABLE)},
         {0,         SACRED_GLYPH,  DUNGEON,     {1, 1},     1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN)},
         {0,         ALTAR_CAGE_RETRACTABLE,DUNGEON,{1,1},   1,          0,          -1,         0,              3,              0,          0,          (MF_ADOPT_ITEM | MF_IMPREGNABLE | MF_NOT_IN_HALLWAY | MF_FAR_FROM_ORIGIN)},
-        {0,         TURRET_LEVER, DUNGEON,      {7,9},      4,          0,          -1,         MK_SPARK_TURRET,3,              0,          0,          (MF_BUILD_IN_WALLS | MF_MONSTERS_DORMANT)}}},
+        {0,         TURRET_LEVER, DUNGEON,      {7,9},      4,          0,          -1,         MK_SPARK_TURRET,3,              0,          0,          (MF_BUILD_IN_WALLS | MF_MONSTERS_DORMANT | MF_IMPREGNABLE)}}},
     {"Zombie crypt -- key on an altar; coffins scattered around; brazier in the room; take key to cause zombies to burst out of all of the coffins",
-    {6, AMULET_LEVEL},{60, 90},   10,     8,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_SURROUND_WITH_WALLS | BP_PURGE_INTERIOR), {
+    {7, AMULET_LEVEL},{60, 90},   10,     8,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_SURROUND_WITH_WALLS | BP_PURGE_INTERIOR), {
         {0,         DOOR,       DUNGEON,        {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN)},
         {DF_BONES,  0,          0,              {3,4},      2,          0,          -1,         0,              1,              0,          0,          0},
         {DF_ASH,    0,          0,              {3,4},      2,          0,          -1,         0,              1,              0,          0,          0},
@@ -525,7 +525,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         BRAZIER,    DUNGEON,        {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_NEAR_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         COFFIN_CLOSED, DUNGEON,     {6,8},      1,          0,          0,          MK_ZOMBIE,      2,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_NOT_IN_HALLWAY | MF_MONSTERS_DORMANT)}}},
     {"Haunted house -- key on an altar; take key to cause the room to darken, ectoplasm to cover everything and phantoms to appear",
-    {8, AMULET_LEVEL},{45, 150},  10,     4,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS), {
+    {9, AMULET_LEVEL},{45, 150},  10,     4,          0,                  (BP_ROOM | BP_ADOPT_ITEM | BP_PURGE_INTERIOR | BP_SURROUND_WITH_WALLS), {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_FAR_FROM_ORIGIN | MF_TREAT_AS_BLOCKING)},
         {0,         DARK_FLOOR_DORMANT,DUNGEON, {0,0},      0,          0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE)},
         {0,         DARK_FLOOR_DORMANT,DUNGEON, {4,5},      4,          0,          -1,         MK_PHANTOM,     1,              0,          0,          (MF_MONSTERS_DORMANT)},
@@ -537,9 +537,9 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
         {0,         GRANITE,    DUNGEON,        {150,150},  1,          0,          -1,         0,              1,              0,          0,          (MF_TREAT_AS_BLOCKING | MF_REPEAT_UNTIL_NO_PROGRESS)},
         {DF_WORM_TUNNEL_MARKER_DORMANT,GRANITE,DUNGEON,{0,0},0,         0,          -1,         0,              0,              0,          0,          (MF_EVERYWHERE | MF_PERMIT_BLOCKING)},
         {DF_TUNNELIZE,WORM_TUNNEL_OUTER_WALL,DUNGEON,{1,1}, 1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_AT_ORIGIN | MF_PERMIT_BLOCKING)},
-        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL)}}},
+        {0,         WALL_LEVER_HIDDEN,DUNGEON,  {1,1},      1,          0,          -1,         0,              1,              0,          0,          (MF_BUILD_IN_WALLS | MF_IN_PASSABLE_VIEW_OF_ORIGIN | MF_BUILD_ANYWHERE_ON_LEVEL | MF_IMPREGNABLE)}}},
     {"Gauntlet -- key on an altar; take key to cause turrets to emerge",
-    {3, 12},           {35, 90},   10,     2,          0,                  (BP_ADOPT_ITEM | BP_NO_INTERIOR_FLAG),  {
+    {3, 14},           {35, 90},   10,     2,          0,                  (BP_ADOPT_ITEM | BP_NO_INTERIOR_FLAG),  {
         {0,         ALTAR_SWITCH,DUNGEON,       {1,1},      1,          0,          -1,         0,              2,              0,          0,          (MF_ADOPT_ITEM | MF_NEAR_ORIGIN | MF_NOT_IN_HALLWAY | MF_TREAT_AS_BLOCKING)},
         {0,         TURRET_DORMANT,DUNGEON,     {4,6},      4,          0,          -1,         0,              2,              HORDE_MACHINE_TURRET,0, (MF_TREAT_AS_BLOCKING | MF_GENERATE_HORDE | MF_MONSTERS_DORMANT | MF_BUILD_IN_WALLS | MF_IN_VIEW_OF_ORIGIN)}}},
     {"Boss -- key is held by a boss atop a pile of bones in a secret room. A few fungus patches light up the area.",
@@ -620,7 +620,7 @@ const blueprint blueprintCatalog_SpeedBrogue[] = {
 // .incrementFrequency must be != 0 for frequency biasing
 // .levelScaling != 0 for thresholding
 const meteredItemGenerationTable meteredItemsGenerationTable_SpeedBrogue[] = {
-    { .category = SCROLL, .kind = SCROLL_ENCHANTING, .initialFrequency = 60, .incrementFrequency = 30, .decrementFrequency = 50, .genMultiplier = 13, .genIncrement = 0, .levelScaling = 15 },
+    { .category = SCROLL, .kind = SCROLL_ENCHANTING, .initialFrequency = 60, .incrementFrequency = 30, .decrementFrequency = 50, .genMultiplier = 16, .genIncrement = 0, .levelScaling = 15 },
     { .category = SCROLL, .kind = SCROLL_IDENTIFY },
     { .category = SCROLL, .kind = SCROLL_TELEPORT },
     { .category = SCROLL, .kind = SCROLL_REMOVE_CURSE },
@@ -634,8 +634,8 @@ const meteredItemGenerationTable meteredItemsGenerationTable_SpeedBrogue[] = {
     { .category = SCROLL, .kind = SCROLL_DISCORD },
     { .category = SCROLL, .kind = SCROLL_AGGRAVATE_MONSTER },
     { .category = SCROLL, .kind = SCROLL_SUMMON_MONSTER },
-    { .category = POTION, .kind = POTION_LIFE, .initialFrequency = 0, .incrementFrequency = 34, .decrementFrequency = 150, .genMultiplier = 13, .genIncrement = 3, .levelScaling = 7 },
-    { .category = POTION, .kind = POTION_STRENGTH, .initialFrequency = 40, .incrementFrequency = 17, .decrementFrequency = 50, .genMultiplier = 13, .genIncrement = 3, .levelScaling = 8 },
+    { .category = POTION, .kind = POTION_LIFE, .initialFrequency = 0, .incrementFrequency = 34, .decrementFrequency = 150, .genMultiplier = 16, .genIncrement = 3, .levelScaling = 7 },
+    { .category = POTION, .kind = POTION_STRENGTH, .initialFrequency = 40, .incrementFrequency = 17, .decrementFrequency = 50, .genMultiplier = 16, .genIncrement = 3, .levelScaling = 8 },
     { .category = POTION, .kind = POTION_TELEPATHY },
     { .category = POTION, .kind = POTION_LEVITATION },
     { .category = POTION, .kind = POTION_DETECT_MAGIC },
@@ -738,71 +738,71 @@ const charmEffectTableEntry charmEffectTable_SpeedBrogue[] = {
 
 const hordeType hordeCatalog_SpeedBrogue[] = {
     // leader       #members    member list                             member numbers                  minL    maxL    freq    spawnsIn        machine         flags
-    {MK_RAT,            0,      {0},                                    {{0}},                          1,      3,      150},
-    {MK_KOBOLD,         0,      {0},                                    {{0}},                          1,      3,      150},
-    {MK_JACKAL,         0,      {0},                                    {{0}},                          1,      2,      100},
-    {MK_JACKAL,         1,      {MK_JACKAL},                            {{1, 3, 1}},                    2,      4,      50},
-    {MK_EEL,            0,      {0},                                    {{0}},                          1,      9,     100,        DEEP_WATER},
-    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      5,      50},
-    {MK_BLOAT,          0,      {0},                                    {{0}},                          1,      7,     30},
-    {MK_PIT_BLOAT,      0,      {0},                                    {{0}},                          1,      7,     10},
-    {MK_BLOAT,          1,      {MK_BLOAT},                             {{0, 2, 1}},                    7,     13,     30},
-    {MK_PIT_BLOAT,      1,      {MK_PIT_BLOAT},                         {{0, 2, 1}},                    7,     13,     10},
-    {MK_EXPLOSIVE_BLOAT,0,      {0},                                    {{0}},                          5,     13,     10},
-    {MK_GOBLIN,         0,      {0},                                    {{0}},                          2,      5,     100},
-    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          2,      5,     60},
-    {MK_TOAD,           0,      {0},                                    {{0}},                          2,      6,     100},
-    {MK_PINK_JELLY,     0,      {0},                                    {{0}},                          2,      7,     100},
-    {MK_GOBLIN_TOTEM,   1,      {MK_GOBLIN},                            {{2,4,1}},                      3,      7,     100,        0,              MT_CAMP_AREA,   HORDE_NO_PERIODIC_SPAWN},
-    {MK_ARROW_TURRET,   0,      {0},                                    {{0}},                          3,      7,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
-    {MK_MONKEY,         1,      {MK_MONKEY},                            {{2,4,1}},                      3,      7,     20},
-    {MK_VAMPIRE_BAT,    0,      {0},                                    {{0}},                          3,      7,     30},
-    {MK_VAMPIRE_BAT,    1,      {MK_VAMPIRE_BAT},                       {{1,2,1}},                      3,      7,     70,      0,              0,              HORDE_NEVER_OOD},
-    {MK_ACID_MOUND,     0,      {0},                                    {{0}},                          3,      7,     100},
-    {MK_GOBLIN,         3,      {MK_GOBLIN, MK_GOBLIN_MYSTIC, MK_JACKAL},{{2, 3, 1}, {1,2,1}, {1,2,1}}, 3,      6,     40},
-    {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             4,      8,     40},
-    {MK_CENTIPEDE,      0,      {0},                                    {{0}},                          4,      7,     100},
-    {MK_BOG_MONSTER,    0,      {0},                                    {{0}},                          4,      7,     80,     MUD,            0,              HORDE_NEVER_OOD},
-    {MK_OGRE,           0,      {0},                                    {{0}},                          4,      7,     100},
-    {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    4,      11,     70,     DEEP_WATER},
-    {MK_ACID_MOUND,     1,      {MK_ACID_MOUND},                        {{2, 4, 1}},                    5,      7,     30},
-    {MK_SPIDER,         0,      {0},                                    {{0}},                          5,      8,     100},
-    {MK_DAR_BLADEMASTER,1,      {MK_DAR_BLADEMASTER},                   {{0, 1, 1}},                    5,     7,     100},
-    {MK_WILL_O_THE_WISP,0,      {0},                                    {{0}},                          5,     9,     100},
-    {MK_WRAITH,         0,      {0},                                    {{0}},                          5,     9,     100},
-    {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},5,9,80,0,MT_CAMP_AREA,  HORDE_NO_PERIODIC_SPAWN},
-    {MK_SPARK_TURRET,   0,      {0},                                    {{0}},                          6,     9,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
-    {MK_ZOMBIE,         0,      {0},                                    {{0}},                          6,     9,     100},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          6,     10,     100},
-    {MK_OGRE_TOTEM,     1,      {MK_OGRE},                              {{2,4,1}},                      6,     10,     60,     0,          0,                  HORDE_NO_PERIODIC_SPAWN},
-    {MK_BOG_MONSTER,    1,      {MK_BOG_MONSTER},                       {{2,4,1}},                      6,     13,     100,        MUD},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          7,     10,     100,        DEEP_WATER},
-    {MK_SALAMANDER,     0,      {0},                                    {{0}},                          7,     10,     100,        LAVA},
-    {MK_OGRE_SHAMAN,    1,      {MK_OGRE},                              {{1, 3, 1}},                    7,     10,     100},
-    {MK_CENTAUR,        1,      {MK_CENTAUR},                           {{1, 1, 1}},                    7,     11,     100},
-    {MK_ACID_JELLY,     0,      {0},                                    {{0}},                          7,     11,     100},
-    {MK_DART_TURRET,    0,      {0},                                    {{0}},                          8,     11,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
-    {MK_PIXIE,          0,      {0},                                    {{0}},                          7,     11,     80},
-    {MK_FLAME_TURRET,   0,      {0},                                    {{0}},                          7,     12,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
-    {MK_DAR_BLADEMASTER,2,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS}, {{0, 1, 1}, {0, 1, 1}},         8,     9,     100},
-    {MK_PINK_JELLY,     2,      {MK_PINK_JELLY, MK_DAR_PRIESTESS},      {{0, 1, 1}, {1, 2, 1}},         9,     12,     70},
-    {MK_KRAKEN,         0,      {0},                                    {{0}},                          8,     15,     100,        DEEP_WATER},
-    {MK_PHANTOM,        0,      {0},                                    {{0}},                          8,     12,     100},
-    {MK_WRAITH,         1,      {MK_WRAITH},                            {{1, 4, 1}},                    8,     12,     80},
-    {MK_IMP,            0,      {0},                                    {{0}},                          9,     12,     100},
-    {MK_DAR_BLADEMASTER,3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},9,13,100},
-    {MK_FURY,           1,      {MK_FURY},                              {{2, 4, 1}},                    9,     13,     80},
-    {MK_REVENANT,       0,      {0},                                    {{0}},                          10,     14,     100},
-    {MK_GOLEM,          0,      {0},                                    {{0}},                          11,     15,     100},
-    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          11,     DEEPEST_LEVEL-1,        100},
-    {MK_PHYLACTERY,     0,      {0},                                    {{0}},                          11,     DEEPEST_LEVEL-1,        100},
-    {MK_DRAGON,         0,      {0},                                    {{0}},                          12,     DEEPEST_LEVEL-1,        70},
-    {MK_DRAGON,         1,      {MK_DRAGON},                            {{1,1,1}},                      14,     DEEPEST_LEVEL-1,        30},
-    {MK_GOLEM,          3,      {MK_GOLEM, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE}, {{1, 2, 1}, {0,1,1},{0,1,1}},14,DEEPEST_LEVEL-1,   80},
-    {MK_GOLEM,          1,      {MK_GOLEM},                             {{5, 10, 2}},                   15,     DEEPEST_LEVEL-1,    20},
-    {MK_KRAKEN,         1,      {MK_KRAKEN},                            {{5, 10, 2}},                   15,     DEEPEST_LEVEL-1,    100,        DEEP_WATER},
-    {MK_TENTACLE_HORROR,2,      {MK_TENTACLE_HORROR, MK_REVENANT},      {{1, 3, 1}, {2, 4, 1}},         16,     DEEPEST_LEVEL-1,    20},
-    {MK_DRAGON,         1,      {MK_DRAGON},                            {{3, 5, 1}},                    17,     DEEPEST_LEVEL-1,    20},
+    {MK_RAT,            0,      {0},                                    {{0}},                          1,       3,      150},
+    {MK_KOBOLD,         0,      {0},                                    {{0}},                          1,       3,      150},
+    {MK_JACKAL,         0,      {0},                                    {{0}},                          1,       2,      100},
+    {MK_JACKAL,         1,      {MK_JACKAL},                            {{1, 3, 1}},                    2,       4,      50},
+    {MK_EEL,            0,      {0},                                    {{0}},                          2,      10,     100,        DEEP_WATER},
+    {MK_MONKEY,         0,      {0},                                    {{0}},                          2,       5,      50},
+    {MK_BLOAT,          0,      {0},                                    {{0}},                          2,       8,      30},
+    {MK_PIT_BLOAT,      0,      {0},                                    {{0}},                          2,       8,      10},
+    {MK_BLOAT,          1,      {MK_BLOAT},                             {{0, 2, 1}},                    9,      16,     30},
+    {MK_PIT_BLOAT,      1,      {MK_PIT_BLOAT},                         {{0, 2, 1}},                    9,      16,     10},
+    {MK_EXPLOSIVE_BLOAT,0,      {0},                                    {{0}},                          6,      16,     10},
+    {MK_GOBLIN,         0,      {0},                                    {{0}},                          2,       6,     100},
+    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          2,       6,     60},
+    {MK_TOAD,           0,      {0},                                    {{0}},                          2,       6,     100},
+    {MK_PINK_JELLY,     0,      {0},                                    {{0}},                          2,       8,     100},
+    {MK_GOBLIN_TOTEM,   1,      {MK_GOBLIN},                            {{2,4,1}},                      3,       8,     100,        0,              MT_CAMP_AREA,   HORDE_NO_PERIODIC_SPAWN},
+    {MK_ARROW_TURRET,   0,      {0},                                    {{0}},                          3,       8,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
+    {MK_MONKEY,         1,      {MK_MONKEY},                            {{2,4,1}},                      3,       8,     20},
+    {MK_VAMPIRE_BAT,    0,      {0},                                    {{0}},                          3,       8,     30},
+    {MK_VAMPIRE_BAT,    1,      {MK_VAMPIRE_BAT},                       {{1,2,1}},                      3,       8,     70,      0,              0,              HORDE_NEVER_OOD},
+    {MK_ACID_MOUND,     0,      {0},                                    {{0}},                          3,       8,     100},
+    {MK_GOBLIN,         3,      {MK_GOBLIN, MK_GOBLIN_MYSTIC, MK_JACKAL},{{2, 3, 1}, {1,2,1}, {1,2,1}}, 3,       7,     40},
+    {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             4,       9,     40},
+    {MK_CENTIPEDE,      0,      {0},                                    {{0}},                          4,       8,     100},
+    {MK_BOG_MONSTER,    0,      {0},                                    {{0}},                          4,       8,     80,     MUD,            0,              HORDE_NEVER_OOD},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          4,       8,     100},
+    {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    4,      13,     70,     DEEP_WATER},
+    {MK_ACID_MOUND,     1,      {MK_ACID_MOUND},                        {{2, 4, 1}},                    5,       8,     30},
+    {MK_SPIDER,         0,      {0},                                    {{0}},                          5,       9,     100},
+    {MK_DAR_BLADEMASTER,1,      {MK_DAR_BLADEMASTER},                   {{0, 1, 1}},                    6,       8,     100},
+    {MK_WILL_O_THE_WISP,0,      {0},                                    {{0}},                          6,      10,     100},
+    {MK_WRAITH,         0,      {0},                                    {{0}},                          6,      10,     100},
+    {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},6,10,80,0,MT_CAMP_AREA,  HORDE_NO_PERIODIC_SPAWN},
+    {MK_SPARK_TURRET,   0,      {0},                                    {{0}},                          6,      11,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
+    {MK_ZOMBIE,         0,      {0},                                    {{0}},                          6,      11,     100},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          7,      11,     100},
+    {MK_OGRE_TOTEM,     1,      {MK_OGRE},                              {{2,4,1}},                      7,      11,     60,     0,          0,                  HORDE_NO_PERIODIC_SPAWN},
+    {MK_BOG_MONSTER,    1,      {MK_BOG_MONSTER},                       {{2,4,1}},                      7,      16,     100,        MUD},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          8,      12,     100,        DEEP_WATER},
+    {MK_SALAMANDER,     0,      {0},                                    {{0}},                          8,      12,     100,        LAVA},
+    {MK_OGRE_SHAMAN,    1,      {MK_OGRE},                              {{1, 3, 1}},                    9,      12,     100},
+    {MK_CENTAUR,        1,      {MK_CENTAUR},                           {{1, 1, 1}},                    9,      12,     100},
+    {MK_ACID_JELLY,     0,      {0},                                    {{0}},                          9,      12,     100},
+    {MK_DART_TURRET,    0,      {0},                                    {{0}},                          9,      13,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
+    {MK_PIXIE,          0,      {0},                                    {{0}},                          9,      12,     80},
+    {MK_FLAME_TURRET,   0,      {0},                                    {{0}},                          9,      14,     100,        WALL,   0,                      HORDE_NO_PERIODIC_SPAWN},
+    {MK_DAR_BLADEMASTER,2,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS}, {{0, 1, 1}, {0, 1, 1}},         9,      10,     100},
+    {MK_PINK_JELLY,     2,      {MK_PINK_JELLY, MK_DAR_PRIESTESS},      {{0, 1, 1}, {1, 2, 1}},         10,     14,     70},
+    {MK_KRAKEN,         0,      {0},                                    {{0}},                          9,      18,     100,        DEEP_WATER},
+    {MK_PHANTOM,        0,      {0},                                    {{0}},                          9,      14,     100},
+    {MK_WRAITH,         1,      {MK_WRAITH},                            {{1, 4, 1}},                    9,      14,     80},
+    {MK_IMP,            0,      {0},                                    {{0}},                          10,     14,     100},
+    {MK_DAR_BLADEMASTER,3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},11,15,100},
+    {MK_FURY,           1,      {MK_FURY},                              {{2, 4, 1}},                    11,     16,     80},
+    {MK_REVENANT,       0,      {0},                                    {{0}},                          11,     16,     100},
+    {MK_GOLEM,          0,      {0},                                    {{0}},                          12,     18,     100},
+    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          13,     DEEPEST_LEVEL-1,        100},
+    {MK_PHYLACTERY,     0,      {0},                                    {{0}},                          13,     DEEPEST_LEVEL-1,        100},
+    {MK_DRAGON,         0,      {0},                                    {{0}},                          14,     DEEPEST_LEVEL-1,        70},
+    {MK_DRAGON,         1,      {MK_DRAGON},                            {{1,1,1}},                      17,     DEEPEST_LEVEL-1,        30},
+    {MK_GOLEM,          3,      {MK_GOLEM, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE}, {{1, 2, 1}, {0,1,1},{0,1,1}},17,DEEPEST_LEVEL-1,   80},
+    {MK_GOLEM,          1,      {MK_GOLEM},                             {{5, 10, 2}},                   18,     DEEPEST_LEVEL-1,    20},
+    {MK_KRAKEN,         1,      {MK_KRAKEN},                            {{5, 10, 2}},                   18,     DEEPEST_LEVEL-1,    100,        DEEP_WATER},
+    {MK_TENTACLE_HORROR,2,      {MK_TENTACLE_HORROR, MK_REVENANT},      {{1, 3, 1}, {2, 4, 1}},         20,     DEEPEST_LEVEL-1,    20},
+    {MK_DRAGON,         1,      {MK_DRAGON},                            {{3, 5, 1}},                    21,     DEEPEST_LEVEL-1,    20},
 
     // summons
     {MK_GOBLIN_CONJURER,1,      {MK_SPECTRAL_BLADE},                    {{3, 5, 1}},                    0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_DIES_ON_LEADER_DEATH},
@@ -813,117 +813,117 @@ const hordeType hordeCatalog_SpeedBrogue[] = {
     {MK_PHYLACTERY,     1,      {MK_LICH},                              {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
     {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN},        {{1,1,1}, {3,4,1}},             0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED | HORDE_SUMMONED_AT_DISTANCE},
     {MK_PHOENIX_EGG,    1,      {MK_PHOENIX},                           {{1,1,1}},                      0,      0,      100,    0,          0,                  HORDE_IS_SUMMONED},
-    
+
     // captives
     {MK_MONKEY,         1,      {MK_KOBOLD},                            {{1, 2, 1}},                    1,      3,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    2,      4,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_OGRE,           1,      {MK_GOBLIN},                            {{3, 5, 1}},                    2,      5,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_GOBLIN_MYSTIC,  1,      {MK_KOBOLD},                            {{3, 7, 1}},                    3,      6,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_OGRE,           1,      {MK_OGRE},                              {{1, 2, 1}},                    4,      8,     20,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_TROLL,          1,      {MK_TROLL},                             {{1, 2, 1}},                    7,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_CENTAUR,        1,      {MK_TROLL},                             {{1, 2, 1}},                    6,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_TROLL,          2,      {MK_OGRE, MK_OGRE_SHAMAN},              {{2, 3, 1}, {0, 1, 1}},         9,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_DAR_BLADEMASTER,1,      {MK_TROLL},                             {{1, 2, 1}},                    6,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_NAGA,           1,      {MK_SALAMANDER},                        {{1, 2, 1}},                    7,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_SALAMANDER,     1,      {MK_NAGA},                              {{1, 2, 1}},                    7,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_TROLL,          1,      {MK_SALAMANDER},                        {{1, 2, 1}},                    7,     10,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_IMP,            1,      {MK_FURY},                              {{2, 4, 1}},                    9,     13,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_PIXIE,          1,      {MK_IMP, MK_PHANTOM},                   {{1, 2, 1}, {1, 2, 1}},         7,     11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_DAR_BLADEMASTER,1,      {MK_FURY},                              {{2, 4, 1}},                    9,     13,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_DAR_BLADEMASTER,1,      {MK_IMP},                               {{2, 3, 1}},                    9,     13,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_DAR_PRIESTESS,  1,      {MK_FURY},                              {{2, 4, 1}},                    9,     13,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_DAR_BATTLEMAGE, 1,      {MK_IMP},                               {{2, 3, 1}},                    9,     13,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_TENTACLE_HORROR,3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},10,13,10,   0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
-    {MK_GOLEM,          3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},9,13,10,   0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_OGRE,           1,      {MK_GOBLIN},                            {{3, 5, 1}},                    2,      6,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_GOBLIN_MYSTIC,  1,      {MK_KOBOLD},                            {{3, 7, 1}},                    3,      6,      10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_OGRE,           1,      {MK_OGRE},                              {{1, 2, 1}},                    4,      9,      20,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_TROLL,          1,      {MK_TROLL},                             {{1, 2, 1}},                    9,      11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_CENTAUR,        1,      {MK_TROLL},                             {{1, 2, 1}},                    7,      11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_TROLL,          2,      {MK_OGRE, MK_OGRE_SHAMAN},              {{2, 3, 1}, {0, 1, 1}},         10,     11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_DAR_BLADEMASTER,1,      {MK_TROLL},                             {{1, 2, 1}},                    7,      11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_NAGA,           1,      {MK_SALAMANDER},                        {{1, 2, 1}},                    9,      12,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_SALAMANDER,     1,      {MK_NAGA},                              {{1, 2, 1}},                    8,      12,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_TROLL,          1,      {MK_SALAMANDER},                        {{1, 2, 1}},                    8,      11,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_IMP,            1,      {MK_FURY},                              {{2, 4, 1}},                    11,     16,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_PIXIE,          1,      {MK_IMP},                               {{1, 2, 1}},                    9,      12,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_DAR_BLADEMASTER,1,      {MK_FURY},                              {{2, 4, 1}},                    11,     16,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_DAR_BLADEMASTER,1,      {MK_IMP},                               {{2, 3, 1}},                    11,     16,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_DAR_PRIESTESS,  1,      {MK_FURY},                              {{2, 4, 1}},                    11,     16,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_DAR_BATTLEMAGE, 1,      {MK_IMP},                               {{2, 3, 1}},                    11,     16,     10,     0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_TENTACLE_HORROR,3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},12,16,10,   0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
+    {MK_GOLEM,          3,      {MK_DAR_BLADEMASTER, MK_DAR_PRIESTESS, MK_DAR_BATTLEMAGE},{{1,2,1},{1,1,1},{1,1,1}},11,15,10,   0,          0,                  HORDE_LEADER_CAPTIVE | HORDE_NEVER_OOD},
 
     // bosses
-    {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,1,1}, {2,3,1}},1,  5,     50,     0,          0,                  HORDE_MACHINE_BOSS},
-    {MK_BLACK_JELLY,    0,      {0},                                    {{0}},                          3,      8,     50,     0,          0,                  HORDE_MACHINE_BOSS},
-    {MK_VAMPIRE,        0,      {0},                                    {{0}},                          5,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
-    {MK_FLAMEDANCER,    0,      {0},                                    {{0}},                          5,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
+    {MK_GOBLIN_CHIEFTAN,2,      {MK_GOBLIN_MYSTIC, MK_GOBLIN},          {{1,1,1}, {2,3,1}},             2,      10,     50,     0,          0,                  HORDE_MACHINE_BOSS},
+    {MK_BLACK_JELLY,    0,      {0},                                    {{0}},                          5,      15,     50,     0,          0,                  HORDE_MACHINE_BOSS},
+    {MK_VAMPIRE,        0,      {0},                                    {{0}},                          10,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
+    {MK_FLAMEDANCER,    0,      {0},                                    {{0}},                          10,     DEEPEST_LEVEL,  50,  0,     0,                  HORDE_MACHINE_BOSS},
 
     // machine water monsters
-    {MK_EEL,            0,      {0},                                    {{0}},                          1,      4,      100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
-    {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    3,      8,     100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
-    {MK_KRAKEN,         0,      {0},                                    {{0}},                          6,     DEEPEST_LEVEL,  100,    DEEP_WATER, 0,              HORDE_MACHINE_WATER_MONSTER},
-    {MK_KRAKEN,         1,      {MK_EEL},                               {{1, 2, 1}},                    6,     DEEPEST_LEVEL,  80, DEEP_WATER, 0,              HORDE_MACHINE_WATER_MONSTER},
+    {MK_EEL,            0,      {0},                                    {{0}},                          2,      4,     100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
+    {MK_EEL,            1,      {MK_EEL},                               {{2, 4, 1}},                    3,      9,     100,        DEEP_WATER, 0,                  HORDE_MACHINE_WATER_MONSTER},
+    {MK_KRAKEN,         0,      {0},                                    {{0}},                          7,     DEEPEST_LEVEL,  100,    DEEP_WATER, 0,              HORDE_MACHINE_WATER_MONSTER},
+    {MK_KRAKEN,         1,      {MK_EEL},                               {{1, 2, 1}},                    7,     DEEPEST_LEVEL,  80, DEEP_WATER, 0,              HORDE_MACHINE_WATER_MONSTER},
 
     // dungeon captives -- no captors
-    {MK_OGRE,           0,      {0},                                    {{0}},                          2,      7,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          6,     10,     50,     0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          1,      4,      100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          5,     10,     50,     0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          4,      8,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          4,      7,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_WRAITH,         0,      {0},                                    {{0}},                          6,     10,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_GOLEM,          0,      {0},                                    {{0}},                          9,     12,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          10,     AMULET_LEVEL,100,0,         0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
-    {MK_DRAGON,         0,      {0},                                    {{0}},                          12,     AMULET_LEVEL,100,0,         0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          2,      8,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          7,     12,     50,     0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          2,      4,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          6,     12,     50,     0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          4,      9,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          4,      9,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_WRAITH,         0,      {0},                                    {{0}},                          6,     12,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_GOLEM,          0,      {0},                                    {{0}},                          10,    14,     100,        0,          0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          12,     AMULET_LEVEL,100,0,         0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
+    {MK_DRAGON,         0,      {0},                                    {{0}},                          14,     AMULET_LEVEL,100,0,         0,                  HORDE_MACHINE_CAPTIVE | HORDE_LEADER_CAPTIVE},
 
     // machine statue monsters
-    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      3,      100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_OGRE,           0,      {0},                                    {{0}},                          3,      6,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_WRAITH,         0,      {0},                                    {{0}},                          5,     9,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          6,     10,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          7,     11,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_GOLEM,          0,      {0},                                    {{0}},                          11,     15,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
-    {MK_DRAGON,         0,      {0},                                    {{0}},                          15,     DEEPEST_LEVEL,  100,    STATUE_DORMANT, 0,          HORDE_MACHINE_STATUE},
-    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          15,     DEEPEST_LEVEL,  100,    STATUE_DORMANT, 0,          HORDE_MACHINE_STATUE},
+    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      3,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          3,      7,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_WRAITH,         0,      {0},                                    {{0}},                          6,     10,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          7,     11,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          9,     12,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_GOLEM,          0,      {0},                                    {{0}},                          12,    18,     100,        STATUE_DORMANT, 0,              HORDE_MACHINE_STATUE},
+    {MK_DRAGON,         0,      {0},                                    {{0}},                          18,     DEEPEST_LEVEL,  100,    STATUE_DORMANT, 0,          HORDE_MACHINE_STATUE},
+    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          18,     DEEPEST_LEVEL,  100,    STATUE_DORMANT, 0,          HORDE_MACHINE_STATUE},
 
     // machine turrets
-    {MK_ARROW_TURRET,   0,      {0},                                    {{0}},                          3,      7,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
-    {MK_SPARK_TURRET,   0,      {0},                                    {{0}},                          6,     9,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
-    {MK_DART_TURRET,    0,      {0},                                    {{0}},                          8,     11,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
-    {MK_FLAME_TURRET,   0,      {0},                                    {{0}},                          9,     12,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
+    {MK_ARROW_TURRET,   0,      {0},                                    {{0}},                          3,      8,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
+    {MK_SPARK_TURRET,   0,      {0},                                    {{0}},                          6,     11,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
+    {MK_DART_TURRET,    0,      {0},                                    {{0}},                          9,     13,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
+    {MK_FLAME_TURRET,   0,      {0},                                    {{0}},                          10,    14,     100,        TURRET_DORMANT, 0,              HORDE_MACHINE_TURRET},
 
     // machine mud monsters
-    {MK_BOG_MONSTER,    0,      {0},                                    {{0}},                          6,     13,     100,        MACHINE_MUD_DORMANT, 0,         HORDE_MACHINE_MUD},
-    {MK_KRAKEN,         0,      {0},                                    {{0}},                          9,     13,     30,     MACHINE_MUD_DORMANT, 0,         HORDE_MACHINE_MUD},
+    {MK_BOG_MONSTER,    0,      {0},                                    {{0}},                          7,     16,     100,        MACHINE_MUD_DORMANT, 0,         HORDE_MACHINE_MUD},
+    {MK_KRAKEN,         0,      {0},                                    {{0}},                          10,    16,     30,         MACHINE_MUD_DORMANT, 0,         HORDE_MACHINE_MUD},
 
     // kennel monsters
     {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
     {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      4,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          1,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          1,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_OGRE,           0,      {0},                                    {{0}},                          4,      9,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          6,     11,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          7,     12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_SALAMANDER,     0,      {0},                                    {{0}},                          5,      10,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_IMP,            0,      {0},                                    {{0}},                          8,     13,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_PIXIE,          0,      {0},                                    {{0}},                          6,     11,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          5,      AMULET_LEVEL, 100, MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          6,     AMULET_LEVEL, 100, MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_BATTLEMAGE, 0,      {0},                                    {{0}},                          7,     AMULET_LEVEL, 100, MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          2,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          2,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          4,      10,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          7,      12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          8,      14,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_SALAMANDER,     0,      {0},                                    {{0}},                          5,      12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_IMP,            0,      {0},                                    {{0}},                          9,      16,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_PIXIE,          0,      {0},                                    {{0}},                          6,      12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          5,      AMULET_LEVEL, 100,  MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          7,     AMULET_LEVEL, 100,   MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_BATTLEMAGE, 0,      {0},                                    {{0}},                          8,     AMULET_LEVEL, 100,   MONSTER_CAGE_CLOSED, 0,      HORDE_MACHINE_KENNEL | HORDE_LEADER_CAPTIVE},
 
     // vampire bloodbags
-    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      4,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          1,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          1,      5,      100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_OGRE,           0,      {0},                                    {{0}},                          3,      8,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          5,     10,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          5,      10,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_IMP,            0,      {0},                                    {{0}},                          8,     AMULET_LEVEL,100,MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_PIXIE,          0,      {0},                                    {{0}},                          6,     11,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          5,      AMULET_LEVEL,100,MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          6,     AMULET_LEVEL,100,MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
-    {MK_DAR_BATTLEMAGE, 0,      {0},                                    {{0}},                          7,     AMULET_LEVEL,100,MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      4,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          2,      5,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_GOBLIN_MYSTIC,  0,      {0},                                    {{0}},                          2,      5,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          3,      9,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          6,     11,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          5,     12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_IMP,            0,      {0},                                    {{0}},                          9,     AMULET_LEVEL,100,   MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_PIXIE,          0,      {0},                                    {{0}},                          6,     12,     100,        MONSTER_CAGE_CLOSED, 0,         HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          5,     AMULET_LEVEL,100,   MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_PRIESTESS,  0,      {0},                                    {{0}},                          7,     AMULET_LEVEL,100,   MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
+    {MK_DAR_BATTLEMAGE, 0,      {0},                                    {{0}},                          8,     AMULET_LEVEL,100,   MONSTER_CAGE_CLOSED, 0,            HORDE_VAMPIRE_FODDER | HORDE_LEADER_CAPTIVE},
 
     // key thieves
-    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      7,     100,     0,          0,                  HORDE_MACHINE_THIEF},
-    {MK_IMP,            0,      {0},                                    {{0}},                          8,     DEEPEST_LEVEL,  100, 0,      0,                  HORDE_MACHINE_THIEF},
+    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      8,     100,     0,          0,                  HORDE_MACHINE_THIEF},
+    {MK_IMP,            0,      {0},                                    {{0}},                          9,     DEEPEST_LEVEL,  100, 0,      0,                  HORDE_MACHINE_THIEF},
 
     // sacrifice victims
-    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,      100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_GOBLIN,         0,      {0},                                    {{0}},                          2,      5,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_OGRE,           0,      {0},                                    {{0}},                          4,      7,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_TROLL,          0,      {0},                                    {{0}},                          6,     10,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_WRAITH,         0,      {0},                                    {{0}},                          5,     9,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_NAGA,           0,      {0},                                    {{0}},                          7,     10,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          5,     10,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_GOLEM,          0,      {0},                                    {{0}},                          11,     DEEPEST_LEVEL,100,  STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_REVENANT,       0,      {0},                                    {{0}},                          11,     DEEPEST_LEVEL,100,  STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
-    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          11,     DEEPEST_LEVEL,100,  STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_MONKEY,         0,      {0},                                    {{0}},                          1,      3,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_GOBLIN,         0,      {0},                                    {{0}},                          2,      6,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_OGRE,           0,      {0},                                    {{0}},                          4,      8,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_TROLL,          0,      {0},                                    {{0}},                          7,     11,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_WRAITH,         0,      {0},                                    {{0}},                          6,     10,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_NAGA,           0,      {0},                                    {{0}},                          8,     12,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_DAR_BLADEMASTER,0,      {0},                                    {{0}},                          6,     12,     100,        STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_GOLEM,          0,      {0},                                    {{0}},                          12,     DEEPEST_LEVEL,100, STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_REVENANT,       0,      {0},                                    {{0}},                          12,     DEEPEST_LEVEL,100, STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
+    {MK_TENTACLE_HORROR,0,      {0},                                    {{0}},                          12,     DEEPEST_LEVEL,100, STATUE_INSTACRACK, 0,           HORDE_SACRIFICE_TARGET},
 
     // legendary allies
     {MK_UNICORN,        0,      {0},                                    {{0}},                          1,      DEEPEST_LEVEL,  100, 0,     0,                  HORDE_MACHINE_LEGENDARY_ALLY | HORDE_ALLIED_WITH_PLAYER},
@@ -932,12 +932,12 @@ const hordeType hordeCatalog_SpeedBrogue[] = {
     {MK_ANCIENT_SPIRIT, 0,      {0},                                    {{0}},                          1,      DEEPEST_LEVEL,  100,    0,      0,                  HORDE_MACHINE_LEGENDARY_ALLY | HORDE_ALLIED_WITH_PLAYER},
 
     // goblin warren
-    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      5,     100,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
-    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          1,      5,     60,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
-    {MK_GOBLIN_TOTEM,   1,      {MK_GOBLIN},                            {{2,4,1}},                      3,      7,     100,        0,              MT_CAMP_AREA,   HORDE_MACHINE_GOBLIN_WARREN},
-    {MK_GOBLIN,         3,      {MK_GOBLIN, MK_GOBLIN_MYSTIC, MK_JACKAL},{{2, 3, 1}, {1,2,1}, {1,2,1}}, 3,      6,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
-    {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             4,      8,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
-    {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},5,9,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN,         0,      {0},                                    {{0}},                          1,      6,     100,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN_CONJURER,0,      {0},                                    {{0}},                          1,      6,     60,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN_TOTEM,   1,      {MK_GOBLIN},                            {{2,4,1}},                      3,      8,     100,     0,              MT_CAMP_AREA,   HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN,         3,      {MK_GOBLIN, MK_GOBLIN_MYSTIC, MK_JACKAL},{{2, 3, 1}, {1,2,1}, {1,2,1}}, 3,      7,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN_CONJURER,2,      {MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC}, {{0,1,1}, {1,1,1}},             4,      9,     40,      0,              0,              HORDE_MACHINE_GOBLIN_WARREN},
+    {MK_GOBLIN_TOTEM,   4,      {MK_GOBLIN_TOTEM, MK_GOBLIN_CONJURER, MK_GOBLIN_MYSTIC, MK_GOBLIN}, {{1,2,1},{1,2,1},{1,2,1},{3,5,1}},6,10,80,0,MT_CAMP_AREA,  HORDE_MACHINE_GOBLIN_WARREN},
     {MK_GOBLIN,         1,      {MK_GOBLIN},                            {{1, 2, 1}},                    2,      4,      10,     0,              0,              HORDE_MACHINE_GOBLIN_WARREN | HORDE_LEADER_CAPTIVE},
 };
 
@@ -1014,29 +1014,29 @@ const gameConstants speedBrogueGameConst = {
     .amuletLevel = AMULET_LEVEL,
 
     .depthAccelerator = 2,
-    .minimumAltarLevel = 7,
+    .minimumAltarLevel = 8,
     .minimumLavaLevel = 2,
-    .minimumBrimstoneLevel = 9,
-    .mutationsOccurAboveLevel = 5,
+    .minimumBrimstoneLevel = 11,
+    .mutationsOccurAboveLevel = 6,
     .monsterOutOfDepthChance = 10,
 
-    .machinesPerLevelSuppressionMultiplier = 2,
+    .machinesPerLevelSuppressionMultiplier = 3,
     .machinesPerLevelSuppressionOffset = 0,
-    .machinesPerLevelIncreaseFactor = 1,
-    .maxLevelForBonusMachines = 2, // It's "Speed" Brogue, players get a fast start
+    .machinesPerLevelIncreaseFactor = 2,
+    .maxLevelForBonusMachines = 2,
     .deepestLevelForMachines = AMULET_LEVEL,
 
-    .extraItemsPerLevel = 3,
+    .extraItemsPerLevel = 2,
     .goldAdjustmentStartDepth = 4,
 
     .playerTransferenceRatio = 10,
-    .onHitHallucinateDuration = 10,
-    .onHitWeakenDuration = 150,
+    .onHitHallucinateDuration = 12,
+    .onHitWeakenDuration = 180,
     .onHitMercyHealPercent = 50,
 
-    .weaponKillsToAutoID = 10,
-    .armorDelayToAutoID = 500,
-    .ringDelayToAutoID = 750,
+    .weaponKillsToAutoID = 12,
+    .armorDelayToAutoID = 600,
+    .ringDelayToAutoID = 900,
 
     .fallDamageMin = 8,
     .fallDamageMax = 10,
@@ -1054,7 +1054,7 @@ const gameConstants speedBrogueGameConst = {
     .numberMeteredItems = sizeof(meteredItemsGenerationTable_SpeedBrogue) / sizeof(meteredItemGenerationTable),
     .numberHordes = sizeof(hordeCatalog_SpeedBrogue) / sizeof(hordeType),
     .numberFeats = sizeof(featTable_SpeedBrogue) / sizeof(feat),
-    .companionFeatRequiredXP = 4800, // about 6 depths
+    .companionFeatRequiredXP = 6400, // about 8 depths
 
     .mainMenuTitleHeight = MENU_TITLE_HEIGHT,
     .mainMenuTitleWidth = MENU_TITLE_WIDTH
